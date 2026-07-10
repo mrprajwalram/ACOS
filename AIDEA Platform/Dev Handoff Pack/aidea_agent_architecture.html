@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIDEA Agent Architecture</title>
+  <style>
+    :root {
+      --hm-green: #0c7a43;
+      --hm-green-2: #149b57;
+      --hm-yellow: #f2c94c;
+      --hm-yellow-2: #ffde75;
+      --ink: #173126;
+      --muted: #567164;
+      --line: #d8e5dc;
+      --soft: #f5faf7;
+      --soft-2: #fffaf0;
+      --white: #ffffff;
+      --shadow: 0 16px 40px rgba(12, 122, 67, 0.10);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(242, 201, 76, 0.18), transparent 22%),
+        radial-gradient(circle at top left, rgba(20, 155, 87, 0.10), transparent 30%),
+        #fbfdfb;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f7fcf8 60%, #fff9ea 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px 38px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(12, 122, 67, 0.08);
+      color: var(--hm-green);
+      border: 1px solid rgba(12, 122, 67, 0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 980px;
+      margin: 0 0 14px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 18px;
+    }
+    .bullet-panel, .summary-panel, .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .bullet-panel ul {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+    }
+    .metric-stack {
+      display: grid;
+      gap: 12px;
+    }
+    .metric {
+      background: linear-gradient(180deg, #f7fbf8 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .metric .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .metric .value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--hm-green);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .metric .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section {
+      margin: 26px 0;
+    }
+    .section-title {
+      margin-bottom: 14px;
+    }
+    .section-title h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: var(--ink);
+    }
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 1050px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .small-title {
+      margin: 0 0 8px;
+      color: var(--hm-green);
+      font-size: 18px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(20,155,87,0.08);
+      border: 1px solid rgba(20,155,87,0.12);
+      color: var(--hm-green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Diagram */
+    .diagram {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdfb 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    .lane-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .runtime-grid {
+      min-width: 1200px;
+      display: grid;
+      grid-template-columns: 200px 230px 250px 250px 250px;
+      gap: 14px;
+      align-items: start;
+    }
+    .col {
+      display: grid;
+      gap: 12px;
+    }
+    .node {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 14px 14px 12px;
+      position: relative;
+      min-height: 86px;
+    }
+    .node.green { background: linear-gradient(180deg, #f2fbf5 0%, #ffffff 100%); }
+    .node.yellow { background: linear-gradient(180deg, #fff8e4 0%, #ffffff 100%); }
+    .node.soft { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
+    .node h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .node p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .node .tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--hm-green);
+      background: rgba(20,155,87,0.08);
+      border: 1px solid rgba(20,155,87,0.12);
+    }
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+    .connector-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 8px 0;
+    }
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .foundation {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--soft);
+      padding: 14px;
+    }
+    .foundation h4 {
+      margin: 0 0 6px;
+      color: var(--hm-green);
+      font-size: 15px;
+    }
+    .foundation p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .builder-grid {
+      min-width: 1150px;
+      display: grid;
+      grid-template-columns: 220px 1fr 1fr 220px;
+      gap: 14px;
+      align-items: start;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: #f5faf7;
+      color: var(--hm-green);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .footer-note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border: 1px dashed rgba(12, 122, 67, 0.25);
+      background: rgba(20, 155, 87, 0.04);
+      border-radius: 16px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    @media (max-width: 1024px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .foundation-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 16px; }
+      h1 { font-size: 32px; }
+      .foundation-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">AIDEA Platform · Agent Architecture</div>
+      <h1>AIDEA agent architecture and orchestration model</h1>
+      <p class="subtitle">
+        This view shows the <strong>AI agents to be created</strong> for AIDEA and how they are organized inside the platform.
+        It distinguishes between <strong>runtime platform agents</strong> that power consulting engagements and <strong>builder / engineering agents</strong>
+        that can independently build the platform itself.
+      </p>
+      <div class="hero-grid">
+        <div class="bullet-panel">
+          <h3 class="small-title">Recommended design principle</h3>
+          <p>
+            AIDEA should operate as an <strong>orchestrated multi-agent consulting platform</strong>, not a single chatbot.
+            One orchestration layer should control which specialized agent is invoked, what structured inputs are passed,
+            which knowledge sources are used, and where <strong>expert approval</strong> is mandatory.
+          </p>
+          <ul>
+            <li><strong>Runtime agents:</strong> help clients and consultants assess, diagnose, prioritize, simulate and blueprint transformation.</li>
+            <li><strong>Expert review layer:</strong> validates and approves insights before client-facing outputs are finalized.</li>
+            <li><strong>Builder agents:</strong> enable modular independent delivery of the AIDEA product itself.</li>
+            <li><strong>Foundational services:</strong> scoring, knowledge base, benchmarks, calculators, documents and integrations support all agents.</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">Consulting Platform</span>
+            <span class="chip">AI Native Transformation</span>
+            <span class="chip">Expert Audited</span>
+            <span class="chip">Modular Agents</span>
+          </div>
+        </div>
+        <div class="summary-panel">
+          <div class="metric-stack">
+            <div class="metric">
+              <div class="label">Runtime agents</div>
+              <div class="value">15</div>
+              <div class="note">Client- and consultant-facing platform agents</div>
+            </div>
+            <div class="metric">
+              <div class="label">Builder agents</div>
+              <div class="value">17</div>
+              <div class="note">Independent engineering / implementation agents</div>
+            </div>
+            <div class="metric">
+              <div class="label">Control model</div>
+              <div class="value">1</div>
+              <div class="note">Central orchestration and expert approval plane</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>1) Runtime AIDEA agents — how the platform works</h2>
+        <p>
+          The runtime architecture below shows how a client engagement flows through intake, assessment, diagnosis,
+          prioritization, simulation and blueprinting. The orchestration layer activates the right specialist agents,
+          manages handoffs, and routes final outputs into expert review before anything is published as a client deliverable.
+        </p>
+      </div>
+      <div class="diagram">
+        <div class="runtime-grid">
+          <div class="col">
+            <div class="lane-title">Stakeholders</div>
+            <div class="node yellow">
+              <h3>Client stakeholders</h3>
+              <p>CEO, CTO, CIO, CPO, COO, CFO, CISO, engineering, support and delivery leaders.</p>
+              <div class="tag">Input source</div>
+            </div>
+            <div class="node yellow">
+              <h3>Happiest Minds consultants</h3>
+              <p>Consultants, advisors and reviewers who guide the engagement and approve outputs.</p>
+              <div class="tag">Human-in-the-loop</div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Intake & control</div>
+            <div class="node green">
+              <h3>Engagement Intake Agent</h3>
+              <p>Captures company context, industry, objectives, stakeholders and engagement scope.</p>
+              <div class="tag">Starts engagement</div>
+            </div>
+            <div class="node green">
+              <h3>AIDEA Orchestrator Agent</h3>
+              <p>Controls sequencing, invokes specialist agents, manages context, guardrails, state and approvals.</p>
+              <div class="tag">Primary controller</div>
+            </div>
+            <div class="node soft">
+              <h3>Evidence & Traceability Agent</h3>
+              <p>Links every recommendation back to surveys, workshops, assumptions, benchmarks and source evidence.</p>
+              <div class="tag">Cross-cutting</div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Assessment & diagnosis</div>
+            <div class="stack">
+              <div class="node">
+                <h3>Assessment Guidance Agent</h3>
+                <p>Guides stakeholders through maturity surveys and clarifies questions with examples.</p>
+              </div>
+              <div class="node">
+                <h3>Maturity Interpretation Agent</h3>
+                <p>Explains Product 4.0 Maturity Index scores, maturity bands, gaps and benchmark position.</p>
+              </div>
+              <div class="node">
+                <h3>Workshop Synthesis Agent</h3>
+                <p>Converts workshop notes, interviews and pain points into structured themes and findings.</p>
+              </div>
+              <div class="node">
+                <h3>Hotspots & Whitespaces Agent</h3>
+                <p>Identifies value leakage, pain areas and future growth / business model opportunity spaces.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Decision intelligence</div>
+            <div class="stack">
+              <div class="node">
+                <h3>Use Case Discovery Agent</h3>
+                <p>Generates industry- and value-chain-specific transformation use cases.</p>
+              </div>
+              <div class="node">
+                <h3>Prioritization Agent</h3>
+                <p>Ranks use cases using value, complexity, readiness, risk and time-to-value criteria.</p>
+              </div>
+              <div class="node">
+                <h3>Business Case Agent</h3>
+                <p>Builds ROI, payback, benefit and investment logic using calculator outputs.</p>
+              </div>
+              <div class="node">
+                <h3>Risk of Inaction Agent</h3>
+                <p>Quantifies opportunity cost, value-at-risk and downside of delayed or partial transformation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Simulation, blueprint & output</div>
+            <div class="stack">
+              <div class="node">
+                <h3>Simulator Agent</h3>
+                <p>Shows how selected roadmap items change the operating model, outcomes and maturity score.</p>
+              </div>
+              <div class="node">
+                <h3>Blueprint Agent</h3>
+                <p>Generates the transformation roadmap, budget estimate, sequencing and governance model.</p>
+              </div>
+              <div class="node">
+                <h3>Portfolio Recommendation Agent</h3>
+                <p>Maps needs to Rel(AI) Build, ELLIPSE 2.0, ELAIRA, SecAIGenie, CAPTAIN, Unify Apps, MontyCloud DAY2 and DPA / Modus Ven AI.</p>
+              </div>
+              <div class="node green">
+                <h3>Report Narrative Agent</h3>
+                <p>Turns structured insights into executive-ready reports, summaries and presentation narratives.</p>
+              </div>
+              <div class="node yellow">
+                <h3>Expert Review Assistant</h3>
+                <p>Supports consultant validation, edits, overrides and final approval before client release.</p>
+                <div class="tag">Approval gate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="connector-note">Typical orchestration: Intake → Assessment → Diagnosis → Discovery → Prioritization → Business Case → Risk → Simulation → Blueprint → Expert Review → Final Deliverable</div>
+
+        <div class="foundation-grid">
+          <div class="foundation">
+            <h4>Scoring & benchmarking layer</h4>
+            <p>Product 4.0 Maturity Index, weighted scoring, 2x2 framework library, normalization and benchmark datasets.</p>
+          </div>
+          <div class="foundation">
+            <h4>Knowledge layer</h4>
+            <p>Question bank, industry value chain maps, use case library, calculator templates, blueprint templates and case studies.</p>
+          </div>
+          <div class="foundation">
+            <h4>Evidence & data layer</h4>
+            <p>Surveys, workshop notes, document uploads, integration data, assumptions, approvals and audit trails.</p>
+          </div>
+          <div class="foundation">
+            <h4>Experience layer</h4>
+            <p>Client portal, consultant workspace, workshop console, executive dashboard, simulator and report output channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>2) Builder / engineering agents — how the platform can be built independently</h2>
+        <p>
+          These are the recommended engineering agents for an agentic build system such as Claude Code, Codex or a similar autonomous development workflow.
+          Each one owns a clean module boundary so multiple workstreams can proceed in parallel.
+        </p>
+      </div>
+      <div class="diagram">
+        <div class="builder-grid">
+          <div class="col">
+            <div class="lane-title">Control</div>
+            <div class="node green">
+              <h3>Product Architect Agent</h3>
+              <p>Owns platform-wide architecture, module contracts, repo layout, shared models and build standards.</p>
+            </div>
+            <div class="node yellow">
+              <h3>QA Agent</h3>
+              <p>Validates module behavior, integration quality and end-to-end acceptance criteria.</p>
+            </div>
+            <div class="node yellow">
+              <h3>Security Agent</h3>
+              <p>Owns RBAC, tenancy, audit logs, security patterns and policy conformance.</p>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Foundation & UX</div>
+            <div class="module-grid">
+              <div class="node"><h3>Database Agent</h3><p>Schema, migrations, seed data and persistence contracts.</p></div>
+              <div class="node"><h3>UI Shell Agent</h3><p>Global layout, navigation, design system and core pages.</p></div>
+              <div class="node"><h3>Engagement Agent</h3><p>Client and engagement workspace.</p></div>
+              <div class="node"><h3>Assessment Agent</h3><p>Surveys, forms and response capture.</p></div>
+              <div class="node"><h3>Scoring Agent</h3><p>Maturity index, scoring and benchmark service.</p></div>
+              <div class="node"><h3>Framework Agent</h3><p>2x2 and decision framework library.</p></div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Advisory intelligence modules</div>
+            <div class="module-grid">
+              <div class="node"><h3>Use Case Agent</h3><p>Value chain maps and use case discovery engine.</p></div>
+              <div class="node"><h3>Prioritization Agent</h3><p>Use case ranking and portfolio scoring.</p></div>
+              <div class="node"><h3>Calculator Agent</h3><p>Cost-benefit, ROI and business case calculators.</p></div>
+              <div class="node"><h3>Risk Agent</h3><p>Risk of inaction and value-at-risk models.</p></div>
+              <div class="node"><h3>Simulator Agent</h3><p>Scenario simulation and before/after transformation logic.</p></div>
+              <div class="node"><h3>Blueprint Agent</h3><p>Roadmap, sequencing and budget generation.</p></div>
+              <div class="node"><h3>Expert Audit Agent</h3><p>Review, validation, override and approval workflow.</p></div>
+              <div class="node"><h3>Report Agent</h3><p>Executive dashboards, PDF / HTML / PPT-like outputs.</p></div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="lane-title">Shared services</div>
+            <div class="node soft">
+              <h3>Shared API contracts</h3>
+              <p>All builder agents must expose stable DTOs, schema definitions and API contracts.</p>
+            </div>
+            <div class="node soft">
+              <h3>Design system</h3>
+              <p>All UX modules use one visual language and layout system.</p>
+            </div>
+            <div class="node soft">
+              <h3>Test harness</h3>
+              <p>Smoke tests, contract tests and end-to-end verification are mandatory.</p>
+            </div>
+          </div>
+        </div>
+        <div class="connector-note">Recommended build governance: Product Architect Agent assigns scope → module agents build independently → QA & Security validate → integration branch merges into release candidates</div>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="card">
+        <h3 class="small-title">How runtime orchestration should work</h3>
+        <ol style="margin: 8px 0 0 18px; padding: 0; color: var(--ink);">
+          <li><strong>Start engagement:</strong> Intake Agent captures context and initializes engagement state.</li>
+          <li><strong>Collect evidence:</strong> Assessment Guidance + Workshop Synthesis gather structured and unstructured inputs.</li>
+          <li><strong>Interpret maturity:</strong> Maturity Interpretation reads Product 4.0 scoring outputs.</li>
+          <li><strong>Generate opportunities:</strong> Use Case Discovery and Hotspots & Whitespaces identify what to transform.</li>
+          <li><strong>Make decisions:</strong> Prioritization, Business Case and Risk of Inaction determine what should be funded first.</li>
+          <li><strong>Simulate options:</strong> Simulator shows impact of selected roadmap items on org and outcomes.</li>
+          <li><strong>Create roadmap:</strong> Blueprint Agent produces the transformation program and budgeted roadmap.</li>
+          <li><strong>Approve output:</strong> Expert Review Assistant ensures the “Expert Audited” promise is met.</li>
+          <li><strong>Publish narrative:</strong> Report Narrative Agent creates the final client-facing artifacts.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 class="small-title">Key orchestration rules</h3>
+        <ul style="margin: 8px 0 0 18px; padding: 0; color: var(--ink);">
+          <li>No single agent should do everything; the orchestrator should route to specialists.</li>
+          <li>Every agent should have a <strong>clear input contract</strong>, <strong>structured output schema</strong> and <strong>handoff target</strong>.</li>
+          <li>All strategic outputs should pass through <strong>Evidence & Traceability</strong>.</li>
+          <li>All external/client-facing outputs should pass through <strong>Expert Review Assistant</strong>.</li>
+          <li>Agents should be stateless where possible, with engagement state stored in the platform.</li>
+          <li>Simulator, Blueprint and Report agents should consume prior outputs rather than recompute from scratch.</li>
+          <li>Portfolio Recommendation Agent should be a mapping layer, not a generic pitch generator.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>3) Recommended runtime agent catalogue</h2>
+        <p>
+          This catalogue can be used as the basis for PRDs, API contracts or prompt specifications for the platform agent layer.
+        </p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>Primary trigger</th>
+            <th>Inputs</th>
+            <th>Outputs</th>
+            <th>Next handoff</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Engagement Intake Agent</td>
+            <td>New client / new engagement</td>
+            <td>Client profile, scope, objectives</td>
+            <td>Engagement brief, context state</td>
+            <td>AIDEA Orchestrator</td>
+          </tr>
+          <tr>
+            <td>Assessment Guidance Agent</td>
+            <td>Assessment launched</td>
+            <td>Question bank, persona, prior responses</td>
+            <td>Completed assessments, response quality improvement</td>
+            <td>Maturity Interpretation Agent</td>
+          </tr>
+          <tr>
+            <td>Maturity Interpretation Agent</td>
+            <td>Scores calculated</td>
+            <td>Maturity scores, benchmarks</td>
+            <td>Interpretation, gaps, maturity band</td>
+            <td>Use Case Discovery / Hotspots Agent</td>
+          </tr>
+          <tr>
+            <td>Workshop Synthesis Agent</td>
+            <td>Workshop notes uploaded</td>
+            <td>Notes, transcripts, consultant observations</td>
+            <td>Themes, pain points, evidence snippets</td>
+            <td>Hotspots & Whitespaces Agent</td>
+          </tr>
+          <tr>
+            <td>Use Case Discovery Agent</td>
+            <td>Discovery phase</td>
+            <td>Industry, value chain, maturity gaps</td>
+            <td>Use case inventory</td>
+            <td>Prioritization Agent</td>
+          </tr>
+          <tr>
+            <td>Hotspots & Whitespaces Agent</td>
+            <td>Diagnostic phase</td>
+            <td>Pain points, workshop insights, metrics</td>
+            <td>Heatmap, white space opportunities</td>
+            <td>Prioritization Agent</td>
+          </tr>
+          <tr>
+            <td>Prioritization Agent</td>
+            <td>Use cases available</td>
+            <td>Use cases, scoring criteria</td>
+            <td>Ranked opportunity portfolio</td>
+            <td>Business Case Agent</td>
+          </tr>
+          <tr>
+            <td>Business Case Agent</td>
+            <td>Prioritized opportunities</td>
+            <td>Calculator outputs, assumptions, cost factors</td>
+            <td>ROI summary, investment rationale</td>
+            <td>Risk Agent / Simulator Agent</td>
+          </tr>
+          <tr>
+            <td>Risk of Inaction Agent</td>
+            <td>Strategy review</td>
+            <td>Maturity gaps, business case data</td>
+            <td>Value-at-risk and inaction narrative</td>
+            <td>Simulator Agent / Blueprint Agent</td>
+          </tr>
+          <tr>
+            <td>Simulator Agent</td>
+            <td>Roadmap options selected</td>
+            <td>Candidate initiatives, scoring and ROI inputs</td>
+            <td>Scenario comparison, future-state impacts</td>
+            <td>Blueprint Agent</td>
+          </tr>
+          <tr>
+            <td>Blueprint Agent</td>
+            <td>Strategy finalized</td>
+            <td>Priorities, business case, risk and simulation</td>
+            <td>Roadmap, budget, dependencies, governance</td>
+            <td>Portfolio Recommendation Agent</td>
+          </tr>
+          <tr>
+            <td>Portfolio Recommendation Agent</td>
+            <td>Blueprint drafted</td>
+            <td>Transformation needs, capability mapping</td>
+            <td>Recommended HM platforms and enablers</td>
+            <td>Report Narrative / Expert Review</td>
+          </tr>
+          <tr>
+            <td>Evidence & Traceability Agent</td>
+            <td>Any strategic output generation</td>
+            <td>All intermediate artifacts</td>
+            <td>Source mapping and traceability annotations</td>
+            <td>Expert Review Assistant</td>
+          </tr>
+          <tr>
+            <td>Expert Review Assistant</td>
+            <td>Client-facing output ready</td>
+            <td>All deliverables + traceability</td>
+            <td>Approved / edited / rejected draft</td>
+            <td>Report Narrative Agent</td>
+          </tr>
+          <tr>
+            <td>Report Narrative Agent</td>
+            <td>Final packaging</td>
+            <td>Approved insights and structured outputs</td>
+            <td>Executive report, presentation summary</td>
+            <td>Client delivery</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="footer-note">
+        <strong>Recommendation:</strong> If you want, the next step should be to convert this into either <strong>(a) a formal PRD/BRD for the agent layer</strong>,
+        <strong>(b) an architecture slide</strong>, or <strong>(c) a machine-readable agent specification</strong> with prompt contracts, input/output schemas and approval gates.
+      </div>
+    </section>
+  </div>
+</body>
+</html>

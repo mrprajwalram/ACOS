@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIDEA Module-wise Interactive Prototype</title>
+  <style>
+    :root {
+      --hm-green:#006B3F;
+      --hm-green-2:#0A8A4B;
+      --hm-green-3:#E8F5EE;
+      --hm-yellow:#F4C400;
+      --hm-yellow-2:#FFF5CC;
+      --ink:#15251E;
+      --muted:#5D7067;
+      --line:#DCE8E1;
+      --soft:#F6FAF8;
+      --white:#FFFFFF;
+      --red:#B42318;
+      --orange:#B54708;
+      --blue:#1B76D1;
+      --shadow:0 18px 48px rgba(0,107,63,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Segoe UI",Inter,Arial,Helvetica,sans-serif;
+      background:
+        radial-gradient(circle at 92% 4%,rgba(244,196,0,.22),transparent 24%),
+        radial-gradient(circle at 2% 8%,rgba(0,107,63,.12),transparent 25%),
+        linear-gradient(180deg,#fff 0%,#F8FBF9 48%,#fff 100%);
+      color:var(--ink);
+      line-height:1.5;
+    }
+    .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+    aside{
+      position:sticky;top:0;height:100vh;overflow:auto;
+      background:linear-gradient(180deg,#073D28 0%,#075837 100%);
+      color:#fff;padding:24px 18px;border-right:1px solid rgba(255,255,255,.12)
+    }
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px;padding:0 8px}
+    .logo-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--hm-yellow),#fff);display:grid;place-items:center;color:var(--hm-green);font-weight:900;box-shadow:0 12px 24px rgba(0,0,0,.18)}
+    .brand strong{display:block;font-size:20px;letter-spacing:-.4px}.brand span{display:block;font-size:12px;color:rgba(255,255,255,.74);margin-top:2px}
+    .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.58);margin:18px 8px 8px;font-weight:800}
+    .nav-btn{width:100%;border:0;background:transparent;color:rgba(255,255,255,.82);text-align:left;padding:11px 12px;border-radius:14px;cursor:pointer;font-weight:650;display:flex;align-items:center;gap:10px;margin:2px 0;font-size:14px}
+    .nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.12);color:#fff}.nav-btn .dot{width:9px;height:9px;border-radius:50%;background:var(--hm-yellow);opacity:.82;flex:0 0 auto}
+    .side-card{margin-top:20px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);border-radius:18px;padding:16px;color:rgba(255,255,255,.86);font-size:13px}
+    .side-card strong{color:#fff;display:block;margin-bottom:6px}
+    main{padding:28px;max-width:1480px;width:100%;margin:0 auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(0,107,63,.16);background:rgba(232,245,238,.82);color:var(--hm-green);border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:750;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.04)}.btn:hover{border-color:rgba(0,107,63,.28);transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,var(--hm-green),var(--hm-green-2));color:#fff;border-color:transparent}.btn.yellow{background:linear-gradient(135deg,var(--hm-yellow),#FFE579);border-color:#E3B900;color:#3A2D00}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .hero{border:1px solid var(--line);background:linear-gradient(135deg,#fff 0%,#F4FBF7 66%,#FFF8DC 100%);border-radius:30px;padding:36px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero::after{content:"";position:absolute;right:-80px;bottom:-90px;width:300px;height:300px;border-radius:50%;border:38px solid rgba(0,107,63,.06)}
+    h1{font-size:clamp(36px,4.6vw,62px);line-height:.98;letter-spacing:-2px;margin:10px 0 14px;max-width:920px}h2{font-size:30px;letter-spacing:-.7px;margin:0 0 10px}h3{margin:0 0 8px;font-size:20px;letter-spacing:-.25px}p{margin:0}.lead{font-size:18px;color:#2F3B35;max-width:980px}.muted{color:var(--muted)}
+    .hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;position:relative;z-index:1}.stat{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:18px;padding:16px}.stat strong{display:block;color:var(--hm-green);font-size:24px}.stat span{font-size:13px;color:var(--muted)}
+    .section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .section-header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin:28px 0 16px}.section-header p{max-width:820px;color:var(--muted)}
+    .grid{display:grid;gap:16px}.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 12px 30px rgba(0,107,63,.055)}
+    .module-card{cursor:pointer;transition:.18s}.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(0,107,63,.30)}.module-card .num{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--hm-green-3);color:var(--hm-green);font-weight:900;margin-bottom:12px}.module-card.selected{border-color:var(--hm-green);background:linear-gradient(180deg,#F4FBF7 0%,#fff 100%)}
+    .tag{display:inline-flex;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:5px 8px;background:var(--hm-green-3);color:var(--hm-green);margin-top:10px}.tag.warn{background:var(--hm-yellow-2);color:#7A5A00}.tag.red{background:#FEECEB;color:var(--red)}.tag.blue{background:#E8F2FF;color:var(--blue)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:94px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(0,107,63,.16);border-color:rgba(0,107,63,.38)}
+    .progress-wrap{background:#edf4ef;border-radius:999px;overflow:hidden;height:12px}.progress{height:12px;background:linear-gradient(90deg,var(--hm-green),var(--hm-yellow));width:0%;transition:.35s}.score-big{font-size:54px;line-height:1;font-weight:900;color:var(--hm-green);letter-spacing:-2px}.score-label{font-size:13px;color:var(--muted);font-weight:700}.range-row{margin:16px 0}.range-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:13px}.range-top strong{color:var(--ink)}input[type=range]{width:100%;accent-color:var(--hm-green)}
+    .persona-list,.item-list{display:grid;gap:10px}.persona,.list-item{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}.persona strong,.list-item strong{display:block}.persona span,.list-item span{font-size:13px;color:var(--muted)}.status{border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;background:var(--hm-green-3);color:var(--hm-green);white-space:nowrap}.status.pending{background:var(--hm-yellow-2);color:#8A6500}.status.danger{background:#FEECEB;color:var(--red)}
+    .matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}.quadrant{min-height:150px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;position:relative}.quadrant h4{margin:0 0 6px;color:var(--hm-green)}.quadrant p{font-size:13px;color:var(--muted)}.quadrant.active{background:linear-gradient(135deg,#F0FAF4,#FFF7DA);border-color:var(--hm-green);box-shadow:0 12px 26px rgba(0,107,63,.11)}.axis-note{text-align:center;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:#F5FAF7;color:var(--hm-green);font-size:12px;text-transform:uppercase;letter-spacing:.07em}tr:last-child td{border-bottom:0}.check{width:18px;height:18px}
+    .kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.lane{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:14px}.lane h3{font-size:16px;color:var(--hm-green)}.mini-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.mini-card strong{display:block;font-size:14px}.mini-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.phase{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}.phase strong{display:block;color:var(--hm-green);margin-bottom:8px}.phase ul{margin:8px 0 0 18px;padding:0;color:var(--muted);font-size:13px}
+    .report{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}.report-cover{padding:26px;background:linear-gradient(135deg,var(--hm-green),#094C32);color:#fff}.report-cover h2{color:#fff}.report-body{padding:22px}.report-section{padding:16px;border:1px solid var(--line);border-radius:16px;margin-top:12px;background:#fff}
+    .toast{position:fixed;right:22px;bottom:22px;background:#063D28;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.22);font-weight:700;display:none;z-index:50}.toast.show{display:block;animation:pop .2s ease}@keyframes pop{from{transform:translateY(8px);opacity:.5}to{transform:none;opacity:1}}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}.modal{max-width:780px;width:100%;background:#fff;border-radius:24px;box-shadow:0 30px 90px rgba(0,0,0,.28);padding:24px}.modal-backdrop.show{display:flex}
+    @media(max-width:1100px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.hero-grid,.grid.four{grid-template-columns:1fr 1fr}.grid.three,.grid.two,.kanban,.timeline{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.runtime-grid{min-width:unset}.topbar{align-items:flex-start;flex-direction:column}}
+    @media(max-width:640px){main{padding:16px}.hero{padding:24px}.hero-grid{grid-template-columns:1fr}h1{font-size:34px}.actions{width:100%}.btn{width:100%}}
+    @media print{aside,.topbar,.btn,.toast{display:none!important}.app{display:block}main{padding:0}.section{display:block!important;page-break-after:always}.hero,.card,.report{box-shadow:none}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand"><div class="logo-mark">AI</div><div><strong>AIDEA</strong><span>Module-wise Prototype</span></div></div>
+      <div class="nav-label">Prototype Flow</div>
+      <button class="nav-btn active" data-target="overview"><span class="dot"></span>Overview</button>
+      <button class="nav-btn" data-target="workspace"><span class="dot"></span>1. Engagement Workspace</button>
+      <button class="nav-btn" data-target="assessment"><span class="dot"></span>2. Assessment Engine</button>
+      <button class="nav-btn" data-target="maturity"><span class="dot"></span>3. Maturity Index</button>
+      <button class="nav-btn" data-target="frameworks"><span class="dot"></span>4. 2x2 Frameworks</button>
+      <button class="nav-btn" data-target="discovery"><span class="dot"></span>5. Use Case Discovery</button>
+      <button class="nav-btn" data-target="prioritization"><span class="dot"></span>6. Prioritization</button>
+      <button class="nav-btn" data-target="businesscase"><span class="dot"></span>7. Business Case</button>
+      <button class="nav-btn" data-target="risk"><span class="dot"></span>8. Risk of Inaction</button>
+      <button class="nav-btn" data-target="simulator"><span class="dot"></span>9. Simulator</button>
+      <button class="nav-btn" data-target="blueprint"><span class="dot"></span>10. Blueprint</button>
+      <button class="nav-btn" data-target="expert"><span class="dot"></span>11. Expert Review</button>
+      <button class="nav-btn" data-target="report"><span class="dot"></span>12. Executive Report</button>
+      <div class="side-card"><strong>Interactive prototype</strong>This is a front-end review prototype with mock data and simulated workflows. It is intended for leadership, product, architecture and developer alignment.</div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div class="pill">AI-Driven · Expert-Audited · Product 4.0</div>
+        <div class="actions">
+          <button class="btn" onclick="resetDemo()">Reset Demo</button>
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn primary" onclick="go('workspace')">Start Walkthrough</button>
+        </div>
+      </div>
+
+      <section id="overview" class="section active">
+        <div class="hero">
+          <div class="pill">AIDEA Prototype</div>
+          <h1>Module-wise interactive prototype for AI-native transformation consulting</h1>
+          <p class="lead">AIDEA is presented here as a consulting platform that helps assess Product 4.0 maturity, discover use cases, prioritize opportunities, quantify business value, simulate outcomes, create a blueprint and route outputs through expert review.</p>
+          <div class="hero-grid">
+            <div class="stat"><strong>12</strong><span>Interactive product modules</span></div>
+            <div class="stat"><strong>15</strong><span>Runtime agents represented</span></div>
+            <div class="stat"><strong>MVP 1</strong><span>Assessment-to-report focus</span></div>
+            <div class="stat"><strong>Offline</strong><span>Single HTML file prototype</span></div>
+          </div>
+        </div>
+        <div class="section-header"><div><h2>Clickable module map</h2><p>Select any module to jump into a simulated experience. Most modules include simple interactive controls, mock decisions, calculated scores or updated report outputs.</p></div></div>
+        <div class="grid four" id="moduleMap"></div>
+      </section>
+
+      <section id="workspace" class="section">
+        <div class="section-header"><div><h2>1. Client & Engagement Workspace</h2><p>Create a structured consulting engagement with client context, stakeholder mapping and transformation scope.</p></div><button class="btn primary" onclick="saveWorkspace()">Save Engagement</button></div>
+        <div class="grid two">
+          <div class="card">
+            <h3>Engagement setup</h3>
+            <div class="form-row"><div class="field"><label>Client</label><input id="clientName" value="Northstar SaaS Platforms" /></div><div class="field"><label>Industry</label><select id="industry"><option>Enterprise Software / SaaS</option><option>Professional Services</option><option>Marketplace Platform</option><option>PE Portfolio Company</option></select></div></div>
+            <div class="form-row"><div class="field"><label>Primary objective</label><select id="objective"><option>AI-native Product 4.0 transformation</option><option>Engineering productivity improvement</option><option>Support cost reduction</option><option>Operating model transformation</option></select></div><div class="field"><label>Engagement horizon</label><select id="horizon"><option>12 months</option><option>18 months</option><option>24 months</option><option>36 months</option></select></div></div>
+            <div class="field"><label>Transformation context</label><textarea id="context">Client wants to understand AI readiness, identify high-value transformation use cases, quantify value and create an execution-ready roadmap.</textarea></div>
+          </div>
+          <div class="card">
+            <h3>Stakeholder map</h3>
+            <div class="persona-list" id="stakeholders"></div>
+            <div class="actions" style="margin-top:14px"><button class="btn" onclick="toggleStakeholder('CISO')">Toggle CISO</button><button class="btn" onclick="toggleStakeholder('Services Head')">Toggle Services Head</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assessment" class="section">
+        <div class="section-header"><div><h2>2. Self-Assessment & Survey Engine</h2><p>Simulate persona-specific maturity assessment inputs across Product 4.0 dimensions.</p></div><button class="btn primary" onclick="calculateAssessment()">Calculate Assessment</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Assessment dimensions</h3><div id="assessmentRanges"></div></div>
+          <div class="card"><h3>Completion tracking</h3><div class="item-list" id="completionList"></div><div class="range-row"><div class="range-top"><strong>Assessment completion</strong><span id="completionPct">72%</span></div><div class="progress-wrap"><div class="progress" id="completionBar" style="width:72%"></div></div></div></div>
+        </div>
+      </section>
+
+      <section id="maturity" class="section">
+        <div class="section-header"><div><h2>3. Product 4.0 Maturity Index</h2><p>Translate assessment inputs into weighted maturity score, banding and dimension-level gap view.</p></div><button class="btn primary" onclick="calculateAssessment(); showToast('Maturity index refreshed')">Refresh Score</button></div>
+        <div class="grid three">
+          <div class="card"><h3>Overall maturity score</h3><div class="score-big" id="maturityScore">52</div><div class="score-label" id="maturityBand">Product 3.0 — transitioning toward Product 4.0</div><div class="range-row"><div class="progress-wrap"><div class="progress" id="maturityBar" style="width:52%"></div></div></div></div>
+          <div class="card"><h3>Interpretation</h3><p class="muted" id="maturityText">The organization has digital and SaaS operating foundations, but AI-native workflows, intelligent operations and platformized commercial models are still emerging.</p><span class="tag warn">Consultant review recommended</span></div>
+          <div class="card"><h3>Next best action</h3><p class="muted" id="maturityAction">Start with high-value use case discovery across engineering, support and customer onboarding.</p><button class="btn" style="margin-top:14px" onclick="go('discovery')">Discover Use Cases</button></div>
+        </div>
+        <div class="card" style="margin-top:16px"><h3>Dimension scorecard</h3><div id="dimensionBars"></div></div>
+      </section>
+
+      <section id="frameworks" class="section">
+        <div class="section-header"><div><h2>4. 2x2 Framework & Decision Model Library</h2><p>Consulting frameworks convert inputs into crisp strategic interpretation and action zones.</p></div><button class="btn primary" onclick="runFramework()">Run Framework</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Framework selector</h3><div class="form-row"><div class="field"><label>Framework</label><select id="frameworkSelect" onchange="runFramework()"><option>AI Vulnerability vs AI Readiness</option><option>Benefit Potential vs Investment Required</option><option>Current Pain vs Future Value</option><option>Technical Debt vs Growth Ambition</option></select></div><div class="field"><label>Business function</label><select id="functionSelect" onchange="runFramework()"><option>Engineering</option><option>Support</option><option>Customer Onboarding</option><option>Product Management</option></select></div></div><p class="muted">This prototype maps the selected function into a quadrant using mock evidence from assessment and workshop inputs.</p></div>
+          <div class="card"><h3>Recommended action zone</h3><div class="matrix" id="matrix"></div><div class="axis-note">X-axis: readiness / feasibility · Y-axis: value / urgency</div></div>
+        </div>
+      </section>
+
+      <section id="discovery" class="section">
+        <div class="section-header"><div><h2>5. Industry Value Chain & Use Case Discovery</h2><p>Generate AI-native transformation use cases from value-chain areas, maturity gaps and workshops.</p></div><button class="btn primary" onclick="generateUseCases()">Generate Use Cases</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Discovery inputs</h3><div class="form-row"><div class="field"><label>Value-chain area</label><select id="valueChain"><option>Engineering & SDLC</option><option>Support & Customer Success</option><option>Customer Onboarding</option><option>Product Intelligence</option><option>CloudOps / FinOps</option></select></div><div class="field"><label>Opportunity type</label><select id="opportunityType"><option>Agentification</option><option>Automation</option><option>Knowledge Intelligence</option><option>Cost Optimization</option><option>Revenue Expansion</option></select></div></div><div class="field"><label>Workshop signal</label><textarea id="workshopSignal">High SME dependency, slow release cycles, manual support triage, scattered knowledge and rising cost-to-serve.</textarea></div></div>
+          <div class="card"><h3>Generated use cases</h3><div class="item-list" id="useCaseList"></div></div>
+        </div>
+      </section>
+
+      <section id="prioritization" class="section">
+        <div class="section-header"><div><h2>6. Use Case Prioritization Engine</h2><p>Score and organize use cases into quick wins, strategic bets, foundation initiatives and deprioritized ideas.</p></div><button class="btn primary" onclick="prioritizeUseCases()">Prioritize Portfolio</button></div>
+        <div class="card"><h3>Prioritization sliders</h3><div class="grid three"><div class="range-row"><div class="range-top"><strong>Business value weight</strong><span id="wValueText">40</span></div><input id="wValue" type="range" min="10" max="70" value="40" oninput="updateWeights()"></div><div class="range-row"><div class="range-top"><strong>Feasibility weight</strong><span id="wFeasText">35</span></div><input id="wFeas" type="range" min="10" max="70" value="35" oninput="updateWeights()"></div><div class="range-row"><div class="range-top"><strong>Time-to-value weight</strong><span id="wTtvText">25</span></div><input id="wTtv" type="range" min="10" max="70" value="25" oninput="updateWeights()"></div></div></div>
+        <div class="kanban" id="kanban" style="margin-top:16px"></div>
+      </section>
+
+      <section id="businesscase" class="section">
+        <div class="section-header"><div><h2>7. Cost-Benefit & Business Case Calculator</h2><p>Estimate value potential for selected transformation themes using simple business assumptions.</p></div><button class="btn primary" onclick="calculateROI()">Calculate ROI</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Calculator assumptions</h3><div class="form-row"><div class="field"><label>Engineering team size</label><input id="teamSize" type="number" value="220"></div><div class="field"><label>Avg loaded cost / person / year ($)</label><input id="loadedCost" type="number" value="60000"></div></div><div class="form-row"><div class="field"><label>Productivity uplift %</label><input id="prodUplift" type="number" value="18"></div><div class="field"><label>Program investment ($)</label><input id="investment" type="number" value="850000"></div></div><div class="form-row"><div class="field"><label>Realization factor %</label><input id="realization" type="number" value="45"></div><div class="field"><label>Benefit horizon</label><select id="benefitHorizon"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option></select></div></div></div>
+          <div class="card"><h3>Business case output</h3><div class="grid three"><div><div class="score-big" style="font-size:34px" id="benefitOut">$1.07M</div><div class="score-label">Estimated realized annual benefit</div></div><div><div class="score-big" style="font-size:34px" id="roiOut">126%</div><div class="score-label">ROI</div></div><div><div class="score-big" style="font-size:34px" id="paybackOut">9.5</div><div class="score-label">Payback months</div></div></div><p class="muted" style="margin-top:16px" id="roiNarrative">The initial case is attractive if productivity gains convert into measurable delivery capacity, release acceleration and lower rework.</p></div>
+        </div>
+      </section>
+
+      <section id="risk" class="section">
+        <div class="section-header"><div><h2>8. Risk of Not Transforming Engine</h2><p>Show the opportunity cost, value leakage and competitive risk from delayed or partial transformation.</p></div><button class="btn primary" onclick="calculateRisk()">Estimate Risk</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Risk assumptions</h3><div class="range-row"><div class="range-top"><strong>AI-native competitor pressure</strong><span id="risk1Text">65</span></div><input id="risk1" type="range" min="0" max="100" value="65" oninput="calculateRisk()"></div><div class="range-row"><div class="range-top"><strong>Cost-to-serve pressure</strong><span id="risk2Text">70</span></div><input id="risk2" type="range" min="0" max="100" value="70" oninput="calculateRisk()"></div><div class="range-row"><div class="range-top"><strong>Technical debt drag</strong><span id="risk3Text">58</span></div><input id="risk3" type="range" min="0" max="100" value="58" oninput="calculateRisk()"></div></div>
+          <div class="card"><h3>Risk view</h3><div class="score-big" id="riskScore">64</div><div class="score-label" id="riskBand">High risk of delayed transformation</div><div class="range-row"><div class="progress-wrap"><div class="progress" id="riskBar" style="width:64%"></div></div></div><p class="muted" id="riskNarrative">If transformation is delayed, the client risks rising cost-to-serve, slower feature velocity and reduced differentiation against AI-native competitors.</p></div>
+        </div>
+      </section>
+
+      <section id="simulator" class="section">
+        <div class="section-header"><div><h2>9. Transformation Simulator</h2><p>Select initiatives and simulate expected movement in maturity score, ROI, operating model and business outcomes.</p></div><button class="btn primary" onclick="simulate()">Run Simulation</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Select roadmap items</h3><table><thead><tr><th>Select</th><th>Initiative</th><th>Impact</th><th>Enabler</th></tr></thead><tbody id="simRows"></tbody></table></div>
+          <div class="card"><h3>Simulated future state</h3><div class="grid three"><div><div class="score-big" style="font-size:36px" id="simScore">68</div><div class="score-label">Future maturity score</div></div><div><div class="score-big" style="font-size:36px" id="simSavings">$1.8M</div><div class="score-label">Annual value potential</div></div><div><div class="score-big" style="font-size:36px" id="simRisk">42</div><div class="score-label">Residual risk score</div></div></div><div class="report-section"><strong>Operating model shift</strong><p class="muted" id="simNarrative">Engineering and support functions move from manual-heavy execution toward AI-assisted delivery, knowledge intelligence and workflow automation.</p></div></div>
+        </div>
+      </section>
+
+      <section id="blueprint" class="section">
+        <div class="section-header"><div><h2>10. Blueprint Generator</h2><p>Create an execution-ready 12–36 month roadmap with phases, priorities, governance and recommended Happiest Minds enablers.</p></div><button class="btn primary" onclick="generateBlueprint()">Generate Blueprint</button></div>
+        <div class="timeline" id="timeline"></div>
+        <div class="card" style="margin-top:16px"><h3>Recommended transformation enablers</h3><div class="chip-row"><span class="chip">Rel(AI) Build</span><span class="chip">ELLIPSE 2.0</span><span class="chip">ELAIRA</span><span class="chip">SecAIGenie</span><span class="chip">CAPTAIN</span><span class="chip">Unify Apps</span><span class="chip">MontyCloud DAY2</span><span class="chip">DPA / Modus Ven AI</span></div></div>
+      </section>
+
+      <section id="expert" class="section">
+        <div class="section-header"><div><h2>11. Expert Audit & Advisory Workspace</h2><p>Human-in-the-loop review and approval layer to protect the “expert-audited” promise.</p></div><button class="btn primary" onclick="approveAll()">Approve All</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Review queue</h3><div class="item-list" id="reviewQueue"></div></div>
+          <div class="card"><h3>Consultant notes</h3><div class="field"><label>Advisory comment</label><textarea id="expertComment">Recommendation is directionally strong. Validate business case assumptions with client CFO and delivery leaders before final publication.</textarea></div><div class="actions" style="margin-top:14px"><button class="btn yellow" onclick="requestChanges()">Request Changes</button><button class="btn primary" onclick="approveAll()">Approve for Report</button></div></div>
+        </div>
+      </section>
+
+      <section id="report" class="section">
+        <div class="section-header"><div><h2>12. Executive Dashboard & Report Preview</h2><p>Final packaging of maturity, use cases, business case, risk, simulation and blueprint into an executive-ready narrative.</p></div><button class="btn primary" onclick="refreshReport()">Refresh Report</button></div>
+        <div class="report">
+          <div class="report-cover"><div class="pill" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22)">Executive Report Preview</div><h2 id="reportTitle">AIDEA Product 4.0 Transformation Blueprint</h2><p id="reportClient">Prepared for Northstar SaaS Platforms</p></div>
+          <div class="report-body">
+            <div class="grid three"><div class="report-section"><strong>Maturity Score</strong><div class="score-big" style="font-size:36px" id="reportMaturity">52</div><p class="muted">Current Product 4.0 maturity baseline.</p></div><div class="report-section"><strong>Prioritized Use Cases</strong><div class="score-big" style="font-size:36px" id="reportUseCases">6</div><p class="muted">Transformation opportunities identified.</p></div><div class="report-section"><strong>Annual Value Potential</strong><div class="score-big" style="font-size:36px" id="reportValue">$1.8M</div><p class="muted">Indicative simulated potential.</p></div></div>
+            <div class="report-section"><strong>Executive narrative</strong><p class="muted" id="reportNarrative">AIDEA indicates that the client has solid SaaS foundations but should accelerate AI-native transformation across engineering, support and onboarding. Recommended first move is an assessment-to-blueprint engagement followed by prioritized execution pods.</p></div>
+            <div class="report-section"><strong>Expert audit status</strong><p class="muted" id="reportAudit">Pending consultant approval.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><h2 id="modalTitle">Module details</h2><p class="muted" id="modalBody"></p><div class="actions" style="margin-top:18px"><button class="btn primary" onclick="closeModal()">Close</button></div></div></div>
+
+  <script>
+    const modules = [
+      ['workspace','Engagement Workspace','Client setup, stakeholders and transformation scope.'],
+      ['assessment','Assessment Engine','Persona-specific Product 4.0 maturity surveys.'],
+      ['maturity','Maturity Index','Weighted scoring, maturity bands and gap interpretation.'],
+      ['frameworks','2x2 Frameworks','Consulting decision model library and action zones.'],
+      ['discovery','Use Case Discovery','Value-chain driven transformation use case generation.'],
+      ['prioritization','Prioritization','Use case scoring, ranking and portfolio view.'],
+      ['businesscase','Business Case','ROI, payback and investment case calculators.'],
+      ['risk','Risk of Inaction','Opportunity cost, value-at-risk and partial transformation risk.'],
+      ['simulator','Simulator','Before/after transformation outcome simulation.'],
+      ['blueprint','Blueprint','Roadmap, budget, dependencies and governance model.'],
+      ['expert','Expert Review','Human-in-the-loop advisory validation and approval.'],
+      ['report','Executive Report','Dashboard and final deliverable preview.']
+    ];
+    const dims = [
+      ['AI adoption maturity',54],['Engineering productivity',62],['Intelligent operations',47],['Platformization readiness',50],['Commercial model evolution',44],['Data & knowledge readiness',58],['Security & governance',61],['Operating model maturity',43]
+    ];
+    let state = { maturity:52, approved:false, useCases:[], selectedStakeholders:['CEO','CTO','CPO','COO','CFO','CIO'], review:['Maturity interpretation','Use case portfolio','Business case assumptions','Transformation blueprint'] };
+    const allStakeholders=['CEO','CTO','CPO','COO','CFO','CIO','CISO','Services Head','Product Head','Transformation Office'];
+
+    function $(id){return document.getElementById(id)}
+    function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+    function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.target===id));window.scrollTo({top:0,behavior:'smooth'}); if(id==='report') refreshReport();}
+    document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.target)));
+
+    function init(){renderModuleMap();renderStakeholders();renderAssessment();calculateAssessment(false);runFramework();generateUseCases(false);updateWeights();renderSimRows();simulate(false);generateBlueprint(false);renderReview();refreshReport(false)}
+    function renderModuleMap(){ $('moduleMap').innerHTML = modules.map((m,i)=>`<div class="card module-card" onclick="go('${m[0]}')"><div class="num">${i+1}</div><h3>${m[1]}</h3><p class="muted">${m[2]}</p><span class="tag">Open module</span></div>`).join('') }
+    function renderStakeholders(){ $('stakeholders').innerHTML = allStakeholders.map(s=>`<div class="persona"><div><strong>${s}</strong><span>${state.selectedStakeholders.includes(s)?'Included in current assessment':'Optional stakeholder'}</span></div><span class="status ${state.selectedStakeholders.includes(s)?'':'pending'}">${state.selectedStakeholders.includes(s)?'Active':'Optional'}</span></div>`).join('') }
+    function toggleStakeholder(s){state.selectedStakeholders = state.selectedStakeholders.includes(s)? state.selectedStakeholders.filter(x=>x!==s):[...state.selectedStakeholders,s];renderStakeholders();showToast(`${s} ${state.selectedStakeholders.includes(s)?'added':'removed'}`)}
+    function saveWorkspace(){ $('reportClient').textContent = `Prepared for ${$('clientName').value}`; showToast('Engagement workspace saved'); }
+
+    function renderAssessment(){ $('assessmentRanges').innerHTML = dims.map((d,i)=>`<div class="range-row"><div class="range-top"><strong>${d[0]}</strong><span id="dimText${i}">${d[1]}</span></div><input id="dim${i}" type="range" min="0" max="100" value="${d[1]}" oninput="$('dimText${i}').textContent=this.value"></div>`).join(''); $('completionList').innerHTML = ['CEO','CTO','CPO','COO','CFO','CIO'].map((p,i)=>`<div class="list-item"><div><strong>${p} Assessment</strong><span>${i<4?'Submitted and scored':'Pending final response'}</span></div><span class="status ${i<4?'':'pending'}">${i<4?'Complete':'Pending'}</span></div>`).join('') }
+    function calculateAssessment(toast=true){ let total=0; dims.forEach((d,i)=>{ total += Number($('dim'+i)?.value ?? d[1]); d[1]=Number($('dim'+i)?.value ?? d[1]); }); state.maturity=Math.round(total/dims.length); $('maturityScore').textContent=state.maturity; $('maturityBar').style.width=state.maturity+'%'; $('reportMaturity').textContent=state.maturity; let band = state.maturity<40?'Product 2.0 — foundational modernization required': state.maturity<65?'Product 3.0 — transitioning toward Product 4.0':'Product 4.0 — AI-native acceleration stage'; $('maturityBand').textContent=band; $('maturityText').textContent = state.maturity<65?'The organization has digital foundations but needs stronger AI-native workflows, intelligent operations and platformized commercial models.':'The organization is ready to scale AI-native transformation into differentiated operating and business model outcomes.'; renderDimensionBars(); if(toast)showToast('Assessment calculated'); }
+    function renderDimensionBars(){ $('dimensionBars').innerHTML=dims.map(d=>`<div class="range-row"><div class="range-top"><strong>${d[0]}</strong><span>${d[1]}</span></div><div class="progress-wrap"><div class="progress" style="width:${d[1]}%"></div></div></div>`).join('') }
+
+    function runFramework(){ const f=$('frameworkSelect')?.value || 'AI Vulnerability vs AI Readiness'; const fn=$('functionSelect')?.value || 'Engineering'; const active = fn==='Engineering'?1: fn==='Support'?0: fn==='Customer Onboarding'?2:3; const qs=[['Urgent Intervention','High value but readiness gaps. Needs consulting-led roadmap.'],['Scale Now','High value and high readiness. Prioritize for immediate execution.'],['Foundation First','Important, but requires data/process readiness first.'],['Watchlist','Lower immediate value. Monitor and revisit.']]; $('matrix').innerHTML=qs.map((q,i)=>`<div class="quadrant ${i===active?'active':''}"><h4>${q[0]}</h4><p>${q[1]}</p>${i===active?`<span class="tag">${fn}</span>`:''}</div>`).join(''); }
+
+    function generateUseCases(toast=true){ const area=$('valueChain')?.value||'Engineering & SDLC'; const type=$('opportunityType')?.value||'Agentification'; const base=[
+      ['AI SDLC Acceleration Pod','Engineering','Rel(AI) Build','Improve delivery velocity using agent-assisted analysis, coding, testing and documentation.'],
+      ['Support Knowledge Intelligence','Support','ELAIRA','Reduce support triage time by unifying product knowledge and resolving repetitive queries.'],
+      ['Autonomous Onboarding Journey','Customer Onboarding','Unify Apps','Agentify onboarding workflows, checklist execution and customer readiness tracking.'],
+      ['Release Risk Intelligence','Engineering','ELLIPSE 2.0','Predict release risks using incidents, defects, test gaps and dependency signals.'],
+      ['Cloud Cost Leakage Control','CloudOps / FinOps','MontyCloud DAY2','Identify cost leakage, idle resources and governance gaps.'],
+      ['Security Compliance Assistant','Security','SecAIGenie','Continuously assist evidence collection, policy mapping and control validation.']
+    ]; state.useCases=base.map((x,i)=>({title:x[0],function:x[1],enabler:x[2],desc:x[3],value:80-i*7,feas:70-i*5,ttv:75-i*4})); $('useCaseList').innerHTML=state.useCases.map((u,i)=>`<div class="list-item"><div><strong>${u.title}</strong><span>${u.desc}</span><span class="tag">${u.enabler}</span></div><button class="btn" onclick="openUseCase(${i})">View</button></div>`).join(''); $('reportUseCases').textContent=state.useCases.length; if(toast)showToast(`Generated ${state.useCases.length} use cases for ${area}`); }
+    function openUseCase(i){const u=state.useCases[i];$('modalTitle').textContent=u.title;$('modalBody').innerHTML=`<strong>Function:</strong> ${u.function}<br><strong>Recommended enabler:</strong> ${u.enabler}<br><br>${u.desc}<br><br><strong>Prototype note:</strong> In the real system, this card would include evidence references, confidence score, data readiness, business value and implementation complexity.`;$('modal').classList.add('show')}
+    function closeModal(){$('modal').classList.remove('show')}
+
+    function updateWeights(){['Value','Feas','Ttv'].forEach(x=>{$('w'+x+'Text').textContent=$('w'+x).value}); prioritizeUseCases(false)}
+    function prioritizeUseCases(toast=false){ if(!state.useCases.length) generateUseCases(false); const wv=+$('wValue').value,wf=+$('wFeas').value,wt=+$('wTtv').value,total=wv+wf+wt; const scored=state.useCases.map(u=>({...u,score:Math.round((u.value*wv+u.feas*wf+u.ttv*wt)/total)})).sort((a,b)=>b.score-a.score); const lanes=[['Quick Wins',u=>u.score>=74],['Strategic Bets',u=>u.score>=68&&u.score<74],['Foundation',u=>u.score>=60&&u.score<68],['Watchlist',u=>u.score<60]]; $('kanban').innerHTML=lanes.map(l=>`<div class="lane"><h3>${l[0]}</h3>${scored.filter(l[1]).map(u=>`<div class="mini-card"><strong>${u.title}</strong><span>Score ${u.score} · ${u.enabler}</span></div>`).join('')||'<div class="mini-card"><span>No items</span></div>'}</div>`).join(''); if(toast)showToast('Use case portfolio prioritized') }
+
+    function calculateROI(){ const team=+$('teamSize').value,cost=+$('loadedCost').value,uplift=+$('prodUplift').value/100,inv=+$('investment').value,real=+$('realization').value/100,h=+$('benefitHorizon').value; const annual=team*cost*uplift*real; const total=annual*h; const roi=Math.round((total-inv)/inv*100); const payback=(inv/(annual/12)); $('benefitOut').textContent=formatMoney(annual); $('roiOut').textContent=roi+'%'; $('paybackOut').textContent=isFinite(payback)?payback.toFixed(1):'—'; $('reportValue').textContent=formatMoney(Math.max(annual,0)); $('roiNarrative').textContent= roi>100?'The business case is strong. This should move into executive validation and CFO assumption review.':'The business case needs refinement. Increase realization certainty or reduce initial investment scope.'; showToast('ROI model updated') }
+    function formatMoney(n){ if(n>=1000000) return '$'+(n/1000000).toFixed(2)+'M'; if(n>=1000) return '$'+Math.round(n/1000)+'K'; return '$'+Math.round(n); }
+
+    function calculateRisk(){ const vals=[+$('risk1').value,+$('risk2').value,+$('risk3').value]; ['risk1','risk2','risk3'].forEach((id,i)=>$(id+'Text').textContent=vals[i]); const score=Math.round(vals.reduce((a,b)=>a+b,0)/3); $('riskScore').textContent=score; $('riskBar').style.width=score+'%'; $('riskBand').textContent=score>70?'Very high risk of delayed transformation':score>55?'High risk of delayed transformation':'Moderate transformation risk'; $('riskNarrative').textContent=score>65?'If transformation is delayed, the client risks cost escalation, slower release velocity, rising customer expectations and AI-native competitive displacement.':'Risk is manageable, but selective AI-native initiatives should still be funded to avoid future value leakage.'; }
+
+    const simItems=[['Rel(AI) Build SDLC acceleration',8,900000,'Rel(AI) Build'],['ELAIRA support intelligence',5,420000,'ELAIRA'],['Unify onboarding workflow agents',4,300000,'Unify Apps'],['ELLIPSE 2.0 operations intelligence',5,380000,'ELLIPSE 2.0'],['MontyCloud DAY2 FinOps controls',3,250000,'MontyCloud DAY2']];
+    function renderSimRows(){ $('simRows').innerHTML=simItems.map((x,i)=>`<tr><td><input class="check" type="checkbox" id="sim${i}" ${i<3?'checked':''} onchange="simulate(false)"></td><td>${x[0]}</td><td>+${x[1]} maturity</td><td><span class="tag">${x[3]}</span></td></tr>`).join('') }
+    function simulate(toast=true){ let score=state.maturity,value=0,risk=64, selected=[]; simItems.forEach((x,i)=>{ if($('sim'+i)?.checked){ score+=x[1]; value+=x[2]; risk-=Math.round(x[1]*1.6); selected.push(x[3]); }}); score=Math.min(90,score); risk=Math.max(24,risk); $('simScore').textContent=score; $('simSavings').textContent=formatMoney(value); $('simRisk').textContent=risk; $('reportValue').textContent=formatMoney(value); $('simNarrative').textContent=`Selected enablers (${selected.join(', ')}) shift the client toward AI-assisted engineering, intelligent operations and lower cost-to-serve.`; if(toast)showToast('Simulation refreshed') }
+
+    function generateBlueprint(toast=true){ const phases=[['0–90 Days','Assessment baseline','Use case portfolio','Pilot POD definition'],['3–6 Months','Rel(AI) Build pilot','Support intelligence pilot','Governance setup'],['6–12 Months','Scale priority use cases','Integrate dashboards','Measure value realization'],['12–36 Months','Platformize capabilities','Commercial model evolution','Continuous Product 4.0 improvement']]; $('timeline').innerHTML=phases.map(p=>`<div class="phase"><strong>${p[0]}</strong><ul>${p.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join(''); if(toast)showToast('Blueprint generated') }
+    function renderReview(){ $('reviewQueue').innerHTML=state.review.map((r,i)=>`<div class="list-item"><div><strong>${r}</strong><span>${state.approved?'Approved by consultant':'Requires expert validation'}</span></div><span class="status ${state.approved?'':'pending'}">${state.approved?'Approved':'Pending'}</span></div>`).join('') }
+    function approveAll(){state.approved=true;renderReview();$('reportAudit').textContent='Approved by expert reviewer. Advisory assumptions should be validated in the next client workshop.';showToast('All outputs approved for report')}
+    function requestChanges(){state.approved=false;renderReview();$('reportAudit').textContent='Changes requested by consultant: '+$('expertComment').value;showToast('Changes requested')}
+    function refreshReport(toast=true){ $('reportClient').textContent=`Prepared for ${$('clientName')?.value || 'Northstar SaaS Platforms'}`; $('reportMaturity').textContent=state.maturity; $('reportUseCases').textContent=state.useCases.length||6; if(!state.approved) $('reportAudit').textContent='Pending consultant approval.'; $('reportNarrative').textContent=`AIDEA indicates that ${$('clientName')?.value || 'the client'} has a current maturity score of ${state.maturity}. Recommended first move is to validate high-value use cases, quantify the investment case and execute a phased Product 4.0 transformation roadmap.`; if(toast)showToast('Report preview refreshed') }
+    function resetDemo(){ location.reload() }
+    init();
+  </script>
+</body>
+</html>

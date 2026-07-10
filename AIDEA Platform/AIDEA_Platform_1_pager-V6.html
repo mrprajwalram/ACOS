@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIDEA Platform | Product 4.0 Transformation Intelligence Platform</title>
+  <style>
+    :root {
+      --hm-green: #006B3F;
+      --hm-green-2: #0A8A4B;
+      --hm-light-green: #EAF6EF;
+      --hm-yellow: #F4C400;
+      --hm-yellow-2: #FFF7D6;
+      --ink: #17212B;
+      --muted: #5A6673;
+      --line: #DDE7E1;
+      --soft: #F7FAF8;
+      --white: #FFFFFF;
+      --blue: #1B76D1;
+      --red: #B42318;
+      --orange: #B54708;
+      --shadow: 0 16px 40px rgba(0, 67, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #f6faf7 46%, #ffffff 100%);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 28px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--hm-green);
+      font-size: 25px;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+    }
+
+    .tag {
+      border: 1px solid rgba(0, 107, 63, 0.18);
+      background: rgba(234, 246, 239, 0.8);
+      color: var(--hm-green);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0, 107, 63, 0.16);
+      border-radius: 28px;
+      background: radial-gradient(circle at 92% 18%, rgba(244,196,0,.22), transparent 24%),
+                  radial-gradient(circle at 4% 10%, rgba(0,107,63,.14), transparent 20%),
+                  var(--white);
+      padding: 44px 46px 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -90px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 40px solid rgba(0, 107, 63, 0.07);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--hm-green);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 4px;
+      background: var(--hm-yellow);
+      border-radius: 99px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 0.95;
+      letter-spacing: -2.4px;
+      color: #111821;
+      max-width: 900px;
+    }
+
+    .hero-subtitle {
+      margin-top: 20px;
+      font-size: 23px;
+      color: var(--hm-green);
+      font-weight: 800;
+      max-width: 900px;
+    }
+
+    .hero-text {
+      margin-top: 20px;
+      max-width: 850px;
+      font-size: 18px;
+      color: #26313C;
+    }
+
+    .hero-grid {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,.86);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .hero-stat strong {
+      display: block;
+      color: var(--hm-green);
+      font-size: 18px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 36px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 18px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 31px;
+      letter-spacing: -0.8px;
+      color: #12202A;
+    }
+    .section-title p {
+      margin: 0;
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(0, 67, 39, 0.05);
+    }
+
+    .definition {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      padding: 28px;
+      align-items: stretch;
+    }
+
+    .quote-card {
+      background: linear-gradient(135deg, var(--hm-green) 0%, #06472D 100%);
+      color: white;
+      border-radius: 22px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-card::after {
+      content: "AIDEA";
+      position: absolute;
+      right: -18px;
+      bottom: -34px;
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(255,255,255,.08);
+      letter-spacing: -3px;
+    }
+    .quote-card h3 { margin: 0 0 14px; font-size: 27px; letter-spacing: -0.5px; }
+    .quote-card p { margin: 0; font-size: 17px; color: rgba(255,255,255,.92); }
+
+    .flow-card {
+      padding: 26px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #FFFFFF, #F8FBF9);
+    }
+    .flow-card h3 { margin: 0 0 16px; color: var(--hm-green); font-size: 22px; }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .flow span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--hm-light-green);
+      color: var(--hm-green);
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px solid rgba(0,107,63,.14);
+    }
+    .flow span::after { content: "→"; color: var(--hm-yellow); font-weight: 900; }
+    .flow span:last-child::after { content: ""; }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .module {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .module::before {
+      content: attr(data-num);
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 52px;
+      font-weight: 900;
+      color: rgba(0,107,63,.08);
+      line-height: 1;
+    }
+    .module h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--hm-green);
+      letter-spacing: -0.35px;
+      padding-right: 52px;
+    }
+    .module .driver {
+      color: #23313C;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .module p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .module ul {
+      margin: 0;
+      padding: 0 0 0 18px;
+      color: #33414D;
+      font-size: 14px;
+    }
+    .module li { margin: 6px 0; }
+
+    .method-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,107,63,.16);
+      background: #fff;
+      color: var(--hm-green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .matrix-card {
+      padding: 22px;
+      min-height: 230px;
+    }
+    .matrix-card h3 { margin: 0 0 14px; color: var(--hm-green); font-size: 20px; }
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .quad {
+      min-height: 66px;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: #26313C;
+      border: 1px solid #E2EADF;
+      background: #FAFCFA;
+    }
+    .quad.high { background: #EAF6EF; color: var(--hm-green); border-color: rgba(0,107,63,.18); }
+    .quad.warn { background: #FFF7D6; color: #735900; border-color: rgba(244,196,0,.35); }
+    .quad.risk { background: #FFF1EE; color: var(--red); border-color: rgba(180,35,24,.18); }
+    .quad.blue { background: #EDF6FF; color: var(--blue); border-color: rgba(27,118,209,.18); }
+
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0, 67, 39, 0.05);
+    }
+    .calc-table th {
+      text-align: left;
+      background: var(--hm-green);
+      color: white;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .calc-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    .calc-table tr:last-child td { border-bottom: none; }
+    .calc-table td:first-child { font-weight: 800; color: var(--hm-green); width: 28%; }
+
+    .product40-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .product40-card {
+      padding: 26px;
+    }
+    .product40-card h3 {
+      margin: 0 0 12px;
+      color: var(--hm-green);
+      font-size: 22px;
+      letter-spacing: -0.35px;
+    }
+    .product40-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .product40-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #33414D;
+      font-size: 14px;
+    }
+    .product40-card li { margin: 7px 0; }
+    .era-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .era {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(180deg, #fff, #F9FCFA);
+    }
+    .era strong {
+      display: block;
+      color: var(--hm-green);
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .era span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .correlation-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      margin-top: 16px;
+    }
+    .correlation-table th {
+      background: var(--hm-green);
+      color: #fff;
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 13px;
+    }
+    .correlation-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 14px;
+      vertical-align: top;
+      color: #33414D;
+      font-size: 14px;
+    }
+    .correlation-table tr:last-child td { border-bottom: none; }
+    .anchor-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--hm-yellow);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+    .anchor-link:hover { color: var(--hm-green); }
+
+    .risk-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .risk-panel {
+      padding: 26px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: white;
+      box-shadow: 0 10px 28px rgba(0, 67, 39, 0.05);
+    }
+    .risk-panel h3 { margin: 0 0 10px; font-size: 22px; color: var(--hm-green); }
+    .risk-panel p { margin: 0 0 14px; color: var(--muted); }
+    .risk-panel strong { color: var(--ink); }
+    .risk-items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .risk-item {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #32404D;
+    }
+
+    .simulator {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .sim-left, .sim-right { padding: 26px; }
+    .sim-left h3, .sim-right h3 { margin: 0 0 14px; color: var(--hm-green); font-size: 22px; }
+    .roadmap-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .roadmap-item.active {
+      border-color: rgba(0,107,63,.38);
+      background: var(--hm-light-green);
+    }
+    .tick {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--hm-green);
+      color: #fff; display:flex; align-items:center; justify-content:center;
+      font-weight: 900; flex: 0 0 auto; font-size: 13px;
+    }
+    .roadmap-item h4 { margin: 0 0 3px; font-size: 15px; color: var(--ink); }
+    .roadmap-item p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .org-picture {
+      background: linear-gradient(180deg, #FBFDFB, #FFFFFF);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+    .org-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .org-row:last-child { margin-bottom: 0; }
+    .org-label { font-weight: 800; color: #2A3742; font-size: 13px; }
+    .bar {
+      height: 16px;
+      background: #EEF3F0;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid #E1EAE5;
+    }
+    .bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--hm-green), var(--hm-yellow)); }
+    .impact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 16px; }
+    .impact {
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .impact strong { display:block; font-size: 22px; color: var(--hm-green); line-height:1; margin-bottom:6px; }
+    .impact span { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    .blueprint {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .phase {
+      padding: 20px;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .phase h3 { margin: 0 0 8px; color: var(--hm-green); font-size: 18px; }
+    .phase p { margin: 0; color: var(--muted); font-size: 14px; }
+    .phase .time { display:inline-block; margin-bottom:10px; font-weight:900; color:#725900; background: var(--hm-yellow-2); padding:5px 9px; border-radius:999px; font-size:12px; }
+
+    .ecosystem {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .eco-card { padding: 22px; }
+    .eco-card h3 { margin:0 0 12px; color: var(--hm-green); font-size: 20px; }
+    .eco-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .eco-list span {
+      padding: 8px 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2E3B46;
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      background: #10251B;
+      color: white;
+      border-radius: 24px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .footer-note h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.6px; }
+    .footer-note p { margin: 0; color: rgba(255,255,255,.82); }
+    .footer-note .cta {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      padding: 18px;
+      color: rgba(255,255,255,.92);
+      font-weight: 700;
+    }
+
+    .highlight { color: var(--hm-green); font-weight: 900; }
+    .yellow-line { height: 4px; width: 60px; background: var(--hm-yellow); border-radius: 99px; margin: 12px 0 0; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .definition, .risk-box, .simulator, .footer-note { grid-template-columns: 1fr; }
+      .modules, .matrix-grid, .ecosystem { grid-template-columns: 1fr; }
+      .blueprint { grid-template-columns: 1fr 1fr; }
+
+      .product40-grid { grid-template-columns: 1fr; }
+      .era-strip { grid-template-columns: repeat(2, 1fr); }
+      .section-title { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .page { padding: 24px 16px 40px; }
+      .hero { padding: 30px 22px; }
+      .blueprint { grid-template-columns: 1fr; }
+      .era-strip { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .org-row { grid-template-columns: 1fr; gap: 6px; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { max-width: none; padding: 20px; }
+      .card, .hero, .risk-panel, .phase { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <div class="tag">Product 4.0 Industry Solution</div>
+      <div class="brand">Happiest Minds</div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">AIDEA Platform</div>
+      <h1>AI-Driven, Expert-Audited Transformation Intelligence Platform</h1>
+      <div class="hero-subtitle">For enterprise software, SaaS and professional services companies navigating their <a href="#product-40" class="anchor-link">Product 4.0</a> maturity journey.</div>
+      <p class="hero-text">
+        AIDEA helps clients assess AI adoption maturity, discover high-value transformation use cases, quantify the benefits and risks, simulate organizational impact and generate an execution-ready roadmap with budget estimates. It brings together proprietary <a href="#product-40" class="anchor-link">Product 4.0</a> IP, self-assessment workflows, advisory-led evaluation, industry value-chain maps, prioritization frameworks, calculators and blueprint generation into one integrated platform experience.
+      </p>
+      <div class="hero-grid">
+        <div class="hero-stat"><strong>Assess</strong><span>Product 4.0 maturity, AI readiness, operating model gaps and business model vulnerability.</span></div>
+        <div class="hero-stat"><strong>Diagnose</strong><span>Transformation hotspots, white spaces, workflow automation potential and value leakage.</span></div>
+        <div class="hero-stat"><strong>Simulate</strong><span>What changes when each roadmap item is implemented across maturity, outcomes and organization design.</span></div>
+        <div class="hero-stat"><strong>Blueprint</strong><span>Roadmap, business case, investment estimate, execution path and recommended ecosystem accelerators.</span></div>
+      </div>
+    </section>
+
+
+    <section class="section" id="product-40">
+      <div class="section-title">
+        <h2>What is Product 4.0? Why now?</h2>
+        <p>Product 4.0 is the software industry equivalent of Industry 4.0: a shift from digital products and cloud platforms to AI-native, agentic, continuously improving product businesses.</p>
+      </div>
+      <div class="product40-grid">
+        <div class="card product40-card">
+          <h3>The core idea</h3>
+          <p>
+            Product 4.0 describes the next maturity stage for enterprise software, SaaS, platforms and professional services companies in a post-AI world. It is not just about adding AI features. It is about redesigning how products are built, operated, supported, monetized and evolved when AI, automation, agents, data intelligence and platform ecosystems become core to competitive advantage.
+          </p>
+          <p>
+            A Product 4.0 company uses AI across the full product value chain: product strategy, requirements, engineering, testing, release, support, customer success, implementation, operations, security, knowledge management and business model innovation.
+          </p>
+          <ul>
+            <li><strong>AI-native products:</strong> AI is embedded into product experience, workflows and decision intelligence.</li>
+            <li><strong>Agentic engineering:</strong> SDLC processes are accelerated through AI agents, automation and productivity intelligence.</li>
+            <li><strong>Intelligent operations:</strong> support, run, CloudOps, SecOps and customer operations become predictive and increasingly autonomous.</li>
+            <li><strong>Platformized business models:</strong> products evolve into ecosystems, APIs, marketplaces, data products and new monetization layers.</li>
+          </ul>
+        </div>
+        <div class="card product40-card">
+          <h3>Why the name mirrors Industry 4.0</h3>
+          <p>
+            Industry 4.0 represented the transformation of manufacturing through connected machines, IoT, automation, cyber-physical systems, data and intelligent factories. Product 4.0 applies the same transformation logic to the software product economy.
+          </p>
+          <p>
+            In Industry 4.0, factories became connected, instrumented and intelligent. In Product 4.0, software products and product organizations become connected, instrumented, AI-assisted, agent-enabled and continuously adaptive.
+          </p>
+          <table class="correlation-table">
+            <thead>
+              <tr><th>Industry 4.0</th><th>Product 4.0 equivalent</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Smart factories and connected machines</td><td>Smart products, AI-enabled platforms and connected product ecosystems</td></tr>
+              <tr><td>IoT, sensors and real-time telemetry</td><td>Product analytics, usage intelligence, support telemetry and customer journey signals</td></tr>
+              <tr><td>Automation and robotics</td><td>SDLC automation, autonomous testing, AI agents, workflow automation and support copilots</td></tr>
+              <tr><td>Digital twins and predictive operations</td><td>Product intelligence, maturity simulation, operating model simulation and predictive product operations</td></tr>
+              <tr><td>Mass customization and flexible manufacturing</td><td>Configurable SaaS, composable products, platform APIs, marketplaces and personalized user experiences</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card product40-card" style="margin-top:18px;">
+        <h3>Why Product 4.0 becomes relevant in a post-AI world</h3>
+        <p>
+          AI changes the basis of competition for software product companies. Features can be copied faster, implementation effort can be automated, support can become agentic, coding productivity can improve sharply, and customers will expect products to make decisions, not just record transactions. This creates both opportunity and threat.
+        </p>
+        <p>
+          Product 4.0 helps leaders ask the right strategic questions: Which revenue streams are vulnerable to AI-native competitors? Which workflows should become copilots, agents or autonomous journeys? Which parts of the product should become premium AI features? Which operations can become intelligent? Which parts of the business model should move from people-heavy services to platform-enabled or outcome-led value capture?
+        </p>
+        <div class="era-strip">
+          <div class="era"><strong>Product 1.0</strong><span>Traditional software, manual-heavy delivery, limited automation and fragmented knowledge.</span></div>
+          <div class="era"><strong>Product 2.0</strong><span>Digitally enabled products, agile practices, cloud adoption and improving operational discipline.</span></div>
+          <div class="era"><strong>Product 3.0</strong><span>SaaS maturity, platform engineering, DevOps, telemetry, scalable support and data-led operations.</span></div>
+          <div class="era"><strong>Product 4.0</strong><span>AI-native, agentic, intelligent, platformized and continuously improving product businesses.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>What AIDEA is</h2>
+        <p>AIDEA should not be positioned as a survey tool. It is the decision system that moves a client from awareness to investment-backed transformation.</p>
+      </div>
+      <div class="card definition">
+        <div class="quote-card">
+          <h3>Recommended definition</h3>
+          <p>
+            AIDEA is an AI-driven, expert-audited Product 4.0 transformation intelligence platform that helps enterprise software, SaaS and professional services companies assess maturity, discover high-value use cases, quantify transformation value, understand the cost of inaction, simulate future-state impact and generate an execution-ready roadmap with investment estimates.
+          </p>
+        </div>
+        <div class="flow-card">
+          <h3>The platform flow</h3>
+          <div class="flow">
+            <span>Assess</span>
+            <span>Diagnose</span>
+            <span>Discover</span>
+            <span>Prioritize</span>
+            <span>Quantify</span>
+            <span>Simulate</span>
+            <span>Blueprint</span>
+            <span>Transform</span>
+          </div>
+          <p style="margin:18px 0 0;color:var(--muted);font-size:15px;">
+            The story becomes stronger when AIDEA starts with proprietary maturity IP, converts inputs into advisory-grade insight, then produces a business case and transformation blueprint that naturally connects to Happiest Minds delivery engines and partner platforms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>The 8 core AIDEA modules</h2>
+        <p>The platform should be modular enough to support self-service entry, advisory-led assessment, paid blueprinting and full transformation programs.</p>
+      </div>
+      <div class="modules">
+        <article class="card module" data-num="01">
+          <h3>AI Adoption Maturity Assessment</h3>
+          <div class="driver">Driven by the Product 4.0 Maturity Index</div>
+          <p>This is the top-level maturity scoring layer. It positions AIDEA as proprietary IP rather than a generic assessment workflow.</p>
+          <ul>
+            <li>Scores maturity across AI adoption, engineering productivity, intelligent operations, platformization and commercial model evolution.</li>
+            <li>Classifies the client across Product 1.0, 2.0, 3.0 and 4.0 maturity bands.</li>
+            <li>Creates a leadership-friendly baseline for transformation conversations.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Product 4.0 Maturity Score</span><span class="chip">Benchmarking</span><span class="chip">Maturity Banding</span></div>
+        </article>
+
+        <article class="card module" data-num="02">
+          <h3>Self-Assessment & Evaluation</h3>
+          <div class="driver">Driven by Product 4.0 Maturity Assessment Surveys</div>
+          <p>This becomes the structured entry workflow for prospects, customers and consulting teams.</p>
+          <ul>
+            <li>Multi-persona surveys for CEO, CTO, CIO, CPO, COO, CFO, CISO, VP Engineering, Support and Delivery leaders.</li>
+            <li>Evaluation forms collect weighted responses across strategy, engineering, operations, AI, data and commercial dimensions.</li>
+            <li>2x2 frameworks convert scores into action-oriented slotting and advisory recommendations.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Weighted Average Rating</span><span class="chip">2x2 Slotting</span><span class="chip">Expert Audit</span></div>
+        </article>
+
+        <article class="card module" data-num="03">
+          <h3>Use Case Discovery</h3>
+          <div class="driver">Aided by industry value-chain maps, surveys and workshops</div>
+          <p>AIDEA should not generate generic AI use cases. It should generate context-aware use cases mapped to industry, product type, value chain and operating model.</p>
+          <ul>
+            <li>Enterprise software and SaaS value chains: product strategy, engineering, QA, DevOps, onboarding, support, customer success, renewals and partner ecosystem.</li>
+            <li>Professional services value chains: proposal creation, solutioning, delivery planning, project execution, knowledge management, client reporting and managed services.</li>
+            <li>Use cases are classified by value potential, execution complexity, data availability and time to value.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Value Chain Maps</span><span class="chip">Workshop Capture</span><span class="chip">Use Case Library</span></div>
+        </article>
+
+        <article class="card module" data-num="04">
+          <h3>Opportunity Hotspots & White Spaces</h3>
+          <div class="driver">Driven by workshops and advisory sessions</div>
+          <p>This module identifies both defensive and offensive transformation opportunities.</p>
+          <ul>
+            <li>Hotspots identify value leakage: high support cost, release bottlenecks, regression burden, manual implementation effort, cloud cost leakage and SME dependency.</li>
+            <li>White spaces identify value creation: AI premium features, autonomous onboarding, agentic support, marketplace models, data monetization and platform APIs.</li>
+            <li>Leadership can see where to fix, where to automate and where to create new business value.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Current Pain vs Future Value</span><span class="chip">Whitespace Map</span><span class="chip">Advisory Notes</span></div>
+        </article>
+
+        <article class="card module" data-num="05">
+          <h3>Cost vs Benefits Analysis</h3>
+          <div class="driver">Supported by calculators and business case models</div>
+          <p>This makes AIDEA commercially powerful. It moves the conversation from “interesting ideas” to “investment decisions.”</p>
+          <ul>
+            <li>Calculators estimate productivity gains, release acceleration, support cost reduction, automation ROI, modernization value and revenue expansion potential.</li>
+            <li>Business case models compare benefit potential, investment required, payback period, execution risk and strategic value.</li>
+            <li>Outputs can be tuned for CFO, CTO, CIO, CPO and PE operating partner conversations.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">ROI Calculators</span><span class="chip">Payback</span><span class="chip">Investment Themes</span></div>
+        </article>
+
+        <article class="card module" data-num="06">
+          <h3>Risk of NOT Transforming</h3>
+          <div class="driver">Opportunity cost and value lost from no or partial transformation</div>
+          <p>This should become a signature AIDEA capability. Most tools show benefits of action. AIDEA should also quantify the cost of delay.</p>
+          <ul>
+            <li>Estimates productivity loss, margin erosion, revenue leakage, customer churn risk, slower innovation and AI-native competitor threat.</li>
+            <li>Shows the difference between no transformation, partial transformation and full Product 4.0 transformation.</li>
+            <li>Changes the executive question from “What will transformation cost?” to “What will delay cost?”</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Value-at-Risk</span><span class="chip">Opportunity Cost</span><span class="chip">Partial Transformation Gap</span></div>
+        </article>
+
+        <article class="card module" data-num="07">
+          <h3>Blueprint Generator</h3>
+          <div class="driver">Platform-delivered roadmap with budget estimate</div>
+          <p>The blueprint is the final advisory output and the monetization bridge into transformation programs.</p>
+          <ul>
+            <li>Generates a 0–90 day, 3–6 month, 6–12 month and 12–36 month roadmap.</li>
+            <li>Includes budget estimate by initiative, advisory effort, engineering services, license cost, change management and managed services.</li>
+            <li>Maps initiatives to delivery engines such as Rel(AI) Build, ELLIPSE 2.0, ELAIRA, SecAIGenie, Unify Apps, MontyCloud DAY2, CAPTAIN and DPA / Modus Ven AI handshake.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Roadmap</span><span class="chip">Budget Estimate</span><span class="chip">Execution PODs</span></div>
+        </article>
+
+        <article class="card module" data-num="08">
+          <h3>Transformation Simulator</h3>
+          <div class="driver">Future-state impact simulation across organization, outcomes and maturity</div>
+          <p>This is the experience layer that can make AIDEA differentiated and memorable for CXOs.</p>
+          <ul>
+            <li>Users select roadmap items and immediately see the expected change in operating model, team structure, productivity, cost-to-serve, release speed and maturity score.</li>
+            <li>Simulates “what your organization could look like if you transform” across people, process, platform, automation and value creation layers.</li>
+            <li>Shows maturity index movement before and after each transformation choice, including partial transformation scenarios.</li>
+          </ul>
+          <div class="method-chip-row"><span class="chip">Org Impact View</span><span class="chip">Outcome Simulation</span><span class="chip">Maturity Lift</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>How 2x2 frameworks and weighted scoring work together</h2>
+        <p>Weighted scores provide the maturity baseline. 2x2 frameworks turn the baseline into executive decisions and transformation priorities.</p>
+      </div>
+      <div class="matrix-grid">
+        <div class="card matrix-card">
+          <h3>AI Vulnerability vs AI Readiness</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0;">Identifies whether the business should monitor, optimize, transform or reinvent.</p>
+          <div class="matrix">
+            <div class="quad high">Scale Advantage</div>
+            <div class="quad warn">Transform Now</div>
+            <div class="quad blue">Monitor</div>
+            <div class="quad risk">Value-at-Risk Zone</div>
+          </div>
+        </div>
+        <div class="card matrix-card">
+          <h3>Value Potential vs Execution Complexity</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0;">Prioritizes use cases based on value, feasibility and time-to-impact.</p>
+          <div class="matrix">
+            <div class="quad high">Quick Wins</div>
+            <div class="quad warn">Strategic Bets</div>
+            <div class="quad blue">Automate Later</div>
+            <div class="quad">Deprioritize</div>
+          </div>
+        </div>
+        <div class="card matrix-card">
+          <h3>Current Pain vs Future Value</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0;">Distinguishes immediate hotspots from future white spaces.</p>
+          <div class="matrix">
+            <div class="quad warn">Transform First</div>
+            <div class="quad high">Strategic White Space</div>
+            <div class="quad blue">Fix / Automate</div>
+            <div class="quad">Monitor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Calculators that make AIDEA commercially useful</h2>
+        <p>These calculators turn maturity and use case discussions into CFO-friendly business cases.</p>
+      </div>
+      <table class="calc-table">
+        <thead>
+          <tr>
+            <th>Calculator</th>
+            <th>What it estimates</th>
+            <th>Business conversation it supports</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Engineering Productivity Calculator</td><td>Savings from SDLC acceleration, test automation, documentation automation and requirements automation.</td><td>How much roadmap capacity can be unlocked using Rel(AI) Build?</td></tr>
+          <tr><td>Release Acceleration Calculator</td><td>Business value from faster release cycles, reduced regression burden and improved delivery predictability.</td><td>What is the value of moving from quarterly to monthly or continuous releases?</td></tr>
+          <tr><td>Support Cost Reduction Calculator</td><td>Savings from ticket deflection, faster incident resolution, knowledge grounding and support automation.</td><td>How much cost-to-serve can be reduced using ELLIPSE 2.0 and ELAIRA?</td></tr>
+          <tr><td>Cloud Cost Optimization Calculator</td><td>Potential savings from policy automation, governance, FinOps and autonomous remediation.</td><td>Where can MontyCloud DAY2 reduce cloud leakage and operational risk?</td></tr>
+          <tr><td>Automation ROI Calculator</td><td>Benefit from workflow automation, agentification and autonomous execution.</td><td>Which workflows should move to copilots, agents or autonomous workflows through Unify Apps?</td></tr>
+          <tr><td>Modernization Business Case Calculator</td><td>Cost, risk and benefit of refactor, replatform, rewrite or sustain decisions.</td><td>Which modernization path is economically and strategically justified?</td></tr>
+          <tr><td>Revenue Expansion Calculator</td><td>Upside from AI premium features, product platformization, new services and marketplace models.</td><td>Where can Product 4.0 create new revenue and margin expansion?</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Risk of not transforming</h2>
+        <p>AIDEA should make delay visible. It should show the cost of no transformation and the hidden value loss from partial transformation.</p>
+      </div>
+      <div class="risk-box">
+        <div class="risk-panel">
+          <h3>No transformation</h3>
+          <p><strong>Executive message:</strong> Doing nothing may preserve short-term stability, but it compounds transformation debt and exposes the business to AI-native disruption.</p>
+          <div class="risk-items">
+            <div class="risk-item">Productivity loss</div>
+            <div class="risk-item">Margin erosion</div>
+            <div class="risk-item">Slower innovation</div>
+            <div class="risk-item">Higher support cost</div>
+            <div class="risk-item">Customer churn risk</div>
+            <div class="risk-item">Competitive disadvantage</div>
+          </div>
+        </div>
+        <div class="risk-panel">
+          <h3>Partial transformation</h3>
+          <p><strong>Executive message:</strong> Partial transformation may deliver local productivity improvements, but it may not protect the business model from platform, AI and agentic disruption.</p>
+          <div class="risk-items">
+            <div class="risk-item">Fragmented tools</div>
+            <div class="risk-item">Limited maturity lift</div>
+            <div class="risk-item">Benefits trapped in silos</div>
+            <div class="risk-item">No business model shift</div>
+            <div class="risk-item">Weak operating model change</div>
+            <div class="risk-item">Lower ROI realization</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>The Simulator: AIDEA’s future-state experience layer</h2>
+        <p>The Simulator lets executives see the organization, outcomes and maturity score change as they select transformation roadmap items.</p>
+      </div>
+      <div class="simulator">
+        <div class="card sim-left">
+          <h3>Sample roadmap items selected</h3>
+          <div class="roadmap-item active">
+            <div class="tick">1</div>
+            <div><h4>Implement Rel(AI) Build for SDLC acceleration</h4><p>Automate requirements, testing, documentation and release workflows.</p></div>
+          </div>
+          <div class="roadmap-item active">
+            <div class="tick">2</div>
+            <div><h4>Deploy ELLIPSE 2.0 + ELAIRA for support transformation</h4><p>Reduce incident load, improve knowledge grounding and accelerate MTTR.</p></div>
+          </div>
+          <div class="roadmap-item">
+            <div class="tick">3</div>
+            <div><h4>Agentify implementation workflows using Unify Apps</h4><p>Convert repeatable onboarding and services workflows into agentic journeys.</p></div>
+          </div>
+          <div class="roadmap-item">
+            <div class="tick">4</div>
+            <div><h4>Launch AI premium features and platform APIs</h4><p>Create new monetization layers and ecosystem expansion paths.</p></div>
+          </div>
+        </div>
+        <div class="card sim-right">
+          <h3>Simulated future-state picture</h3>
+          <div class="org-picture">
+            <div class="org-row"><div class="org-label">Product 4.0 Maturity</div><div class="bar"><span style="width:74%"></span></div></div>
+            <div class="org-row"><div class="org-label">Engineering Productivity</div><div class="bar"><span style="width:82%"></span></div></div>
+            <div class="org-row"><div class="org-label">Support Automation</div><div class="bar"><span style="width:68%"></span></div></div>
+            <div class="org-row"><div class="org-label">Agentic Workflows</div><div class="bar"><span style="width:54%"></span></div></div>
+            <div class="org-row"><div class="org-label">Platformization</div><div class="bar"><span style="width:46%"></span></div></div>
+          </div>
+          <div class="impact-grid">
+            <div class="impact"><strong>+22</strong><span>Maturity points</span></div>
+            <div class="impact"><strong>25–40%</strong><span>Productivity lift</span></div>
+            <div class="impact"><strong>15–30%</strong><span>Cost-to-serve reduction</span></div>
+          </div>
+          <p style="margin:16px 0 0;color:var(--muted);font-size:14px;">
+            In the actual platform, the right-side picture can change dynamically based on selected roadmap items. Leaders can compare scenarios such as “do nothing,” “partial transformation,” “productivity-only transformation,” and “full Product 4.0 transformation.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Blueprint Generator output</h2>
+        <p>The blueprint should be the final artifact delivered by AIDEA and the bridge to Happiest Minds transformation programs.</p>
+      </div>
+      <div class="blueprint">
+        <div class="phase"><span class="time">0–90 days</span><h3>Quick Wins</h3><p>Maturity baseline, use case shortlist, productivity pilots, support automation pilots and executive business case.</p></div>
+        <div class="phase"><span class="time">3–6 months</span><h3>Foundation</h3><p>Rel(AI) Build rollout, knowledge grounding, workflow discovery, governance and initial automation roadmap.</p></div>
+        <div class="phase"><span class="time">6–12 months</span><h3>Transformation</h3><p>Modernization programs, intelligent operations, agentified workflows, measurable ROI tracking and managed services.</p></div>
+        <div class="phase"><span class="time">12–36 months</span><h3>Product 4.0 Scale</h3><p>AI-native products, platformization, marketplace models, new monetization and continuous maturity improvement.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>How AIDEA connects to the wider portfolio</h2>
+        <p>AIDEA should act as the front door to Product 4.0 transformation and the orchestration layer for the rest of the industry solutions portfolio.</p>
+      </div>
+      <div class="ecosystem">
+        <div class="card eco-card">
+          <h3>Flagship industry platforms</h3>
+          <div class="eco-list"><span>AIDEA</span><span>CAPTAIN</span></div>
+          <p style="color:var(--muted);font-size:14px;margin:16px 0 0;">AIDEA drives assessment, blueprinting and transformation intelligence. CAPTAIN institutionalizes product knowledge, academy, enablement and product intelligence.</p>
+        </div>
+        <div class="card eco-card">
+          <h3>Service delivery enablers</h3>
+          <div class="eco-list"><span>Rel(AI) Build</span><span>ELLIPSE 2.0</span><span>ELAIRA</span><span>SecAIGenie</span></div>
+          <p style="color:var(--muted);font-size:14px;margin:16px 0 0;">These strengthen service delivery, productivity, intelligent operations, knowledge grounding and secure transformation.</p>
+        </div>
+        <div class="card eco-card">
+          <h3>License-led execution pathways</h3>
+          <div class="eco-list"><span>Unify Apps</span><span>MontyCloud DAY2</span><span>DPA / Modus Ven AI handshake</span></div>
+          <p style="color:var(--muted);font-size:14px;margin:16px 0 0;">Unify Apps and MontyCloud DAY2 create monetizable platform pathways. DPA / Modus Ven AI connects to operating model and enterprise transformation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-note">
+      <div>
+        <h2>The strategic role of AIDEA</h2>
+        <p>AIDEA makes Product 4.0 tangible. It creates a repeatable way to move from maturity conversation to consulting engagement, from consulting engagement to blueprint, and from blueprint to transformation program.</p>
+      </div>
+      <div class="cta">
+        Best positioning: <span class="highlight" style="color:#F4C400;">AIDEA is the Product 4.0 Transformation Intelligence Platform</span> that assesses, prioritizes, quantifies, simulates and blueprints the AI-native future of enterprise software, SaaS and professional services firms.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
