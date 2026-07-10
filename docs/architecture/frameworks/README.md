@@ -1,16 +1,24 @@
-# ACOS Frameworks
+# ACOS Framework Series
 
-**Architecture — Framework Series**
+**The Consulting Methodology Backbone of AIDEA**
 
 ---
 
 ## Purpose
 
-This directory contains the ten proprietary frameworks that constitute the intellectual core of the AI Consulting Operating System (ACOS). Each framework is a self-contained body of knowledge — structured as a multi-part book — covering a distinct domain of enterprise AI transformation consulting.
+This directory contains the ten proprietary ACOS consulting frameworks — the intellectual methodology that every AIDEA module is built on. Each framework is a self-contained body of knowledge covering a distinct domain of enterprise AI transformation consulting.
+
+## Relationship to AIDEA
+
+Each AIDEA module is the product implementation of one or more ACOS frameworks. The framework documents explain **why** AIDEA does what it does; the AIDEA build documents explain **how** to implement it.
+
+For the canonical module-to-framework mapping, see: [AIDEA-ACOS Bridge](../../AIDEA-ACOS-BRIDGE.md)
+
+For the AIDEA implementation status of each framework, see the **AIDEA Implementation** section at the bottom of each framework's README.
 
 ## Scope
 
-The frameworks collectively cover the complete enterprise AI transformation lifecycle: from initial readiness assessment through stakeholder engagement, opportunity discovery, value modeling, portfolio optimization, financial justification, risk governance, simulation, board reporting, and final blueprint synthesis.
+The frameworks collectively cover the AIDEA consulting lifecycle: readiness assessment (EARF™), stakeholder engagement (SIF™), opportunity discovery (SODF™), value modeling (EVIF™), portfolio optimization (APOF™), financial justification (FIBF™), risk governance (ERGF™), simulation (ESF™), board reporting (ERBIF™), and blueprint synthesis (ATBG™).
 
 ## Framework Index
 

@@ -36,3 +36,18 @@ ERGF™ applies to AI risk management, compliance, ethics governance, and AI pro
 - [APOF™ — AI Portfolio Optimization Framework](../APOF/README.md)
 - [ERBIF™ — Executive Reporting & Board Intelligence Framework](../ERBIF/README.md)
 - [Security](../../foundation/security.md)
+
+---
+
+## AIDEA Implementation
+
+ERGF™ is partially implemented in AIDEA through **Module 9: Risk of Not Transforming Engine** (MVP 3).
+
+| ERGF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Risk of inaction quantification | Module 9: Risk Engine (value-at-risk, opportunity cost) | ✅ MVP 3 |
+| Partial transformation risk | Module 9 | ✅ MVP 3 |
+| AI ethics governance | Module 15: Admin (guardrails) + Agent spec (safety rules) | ⚠️ Partial |
+| Regulatory and compliance frameworks | Not yet scoped | 🔴 Future |
+| Governance operating model | Module 11: Blueprint (governance section) | ⚠️ Partial |
+| Risk monitoring cadence | Not yet scoped | 🔴 Future |

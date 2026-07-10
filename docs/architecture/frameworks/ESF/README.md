@@ -36,3 +36,18 @@ ESF™ applies to scenario planning, strategy validation, risk stress-testing, a
 - [ERGF™ — Enterprise Risk & Governance Framework](../ERGF/README.md)
 - [ERBIF™ — Executive Reporting & Board Intelligence Framework](../ERBIF/README.md)
 - [ATBG™ — AI Transformation Blueprint Generator](../ATBG/README.md)
+
+---
+
+## AIDEA Implementation
+
+ESF™ is implemented in AIDEA through **Module 10: Transformation Simulator** (MVP 4).
+
+| ESF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Scenario creation and comparison | Module 10: Simulator | ✅ MVP 4 |
+| Deterministic maturity uplift modeling | Module 10: Simulator (rule-based) | ✅ MVP 4 |
+| Before/after organization view | Module 10: Simulator | ✅ MVP 4 |
+| Risk reduction projection | Module 10: Simulator | ✅ MVP 4 |
+| Cost-benefit movement | Module 10: Simulator | ✅ MVP 4 |
+| Probabilistic modeling | Not yet scoped | 🔴 Future phase |

@@ -39,3 +39,17 @@ EARF™ covers the full spectrum of enterprise AI readiness from initial diagnos
 - [Engineering Principles](../../foundation/04-engineering-principles.md)
 - [SIF™ — Stakeholder Intelligence Framework](../SIF/README.md)
 - [SODF™ — Strategic Opportunity Discovery Framework](../SODF/README.md)
+
+---
+
+## AIDEA Implementation
+
+EARF™ is implemented in AIDEA through **Modules 2, 3, and 4**:
+
+| EARF™ Scope | AIDEA Module | Status |
+|-------------|-------------|--------|
+| AI readiness assessment methodology | Module 3: Self-Assessment & Survey Engine | ✅ MVP 1 |
+| Maturity scoring and band classification | Module 2: Product 4.0 Maturity Index Engine (9 dimensions) | ✅ MVP 1 |
+| Strategic positioning frameworks | Module 4: 2x2 Framework & Decision Model Library (8 frameworks) | ✅ MVP 1 |
+
+The Product 4.0 Maturity Model is the AIDEA-specific implementation of EARF™ diagnostic instruments. See the canonical specification: [product/aidea/product-40-maturity-model.md](../../../product/aidea/product-40-maturity-model.md)

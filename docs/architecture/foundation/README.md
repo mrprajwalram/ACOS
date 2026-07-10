@@ -1,16 +1,18 @@
 # Architecture Foundation
 
-**ACOS Core Architecture Documents**
+**ACOS Core Architecture — The Engineering Foundation of AIDEA**
 
 ---
 
 ## Purpose
 
-This directory contains the foundational architecture and engineering documents that define ACOS as a platform. These documents specify the system architecture, core engineering principles, and the design of every major subsystem that the ACOS platform is built upon.
+This directory contains the foundational architecture and engineering documents that define the ACOS platform subsystems. These are the architectural building blocks that AIDEA is implemented on top of — covering system architecture, engineering principles, and every major subsystem design.
 
 ## Scope
 
-The foundation documents establish the architectural contracts that all ACOS components must honour. They are the authoritative reference for system design decisions, subsystem interfaces, and engineering standards across the entire ACOS codebase.
+These documents define the architectural contracts for AIDEA's implementation. The AIDEA-specific product specifications in [`product/aidea/`](../../product/aidea/README.md) and [`engineering/platform/`](../../engineering/platform/README.md) are the implementation-first reference; these foundation documents provide the deeper architectural reasoning behind design decisions.
+
+> **Implementation reference:** [`engineering/platform/architecture.md`](../../engineering/platform/architecture.md) is the primary build document. Foundation documents here provide the intellectual architecture it is built on.
 
 ## Contents
 

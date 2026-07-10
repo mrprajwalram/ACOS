@@ -14,7 +14,11 @@ AI documentation covers: LLM selection criteria, model evaluation frameworks, pr
 
 ## Contents
 
-Documents will be added to this directory as AI layer specifications are developed. Contributions should address:
+| Document | Description |
+|----------|-------------|
+| [agents/](agents/README.md) | Runtime agent catalogue, contracts, guardrails, and implementation pattern for all 13 AIDEA agents |
+
+Additional documents will be added as AI layer specifications are developed. Contributions should address:
 
 - Model evaluation and selection rationale
 - Inference configuration and optimization

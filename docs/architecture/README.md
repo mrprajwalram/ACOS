@@ -1,16 +1,20 @@
 # Architecture
 
-**ACOS Architecture Documentation**
+**ACOS Architecture Documentation — The Intellectual Backbone of AIDEA**
 
 ---
 
 ## Purpose
 
-This directory is the authoritative source for all ACOS architectural documentation. It covers the system architecture, engineering foundations, meta-architectural patterns, reference architectures, and the ten proprietary consulting frameworks that constitute the ACOS intellectual core.
+This directory contains the architectural documentation for the ACOS operating system — the intellectual engine that powers AIDEA. It covers the system architecture, engineering foundations, ten proprietary consulting frameworks, meta-architectural patterns, and reference architectures.
+
+> **AIDEA is the product. ACOS is the architectural and intellectual framework underneath it.**
+>
+> For implementation decisions, always start with the AIDEA canonical documents in [`product/aidea/`](../product/aidea/README.md) and [`engineering/platform/`](../engineering/platform/README.md). The architecture documents here provide the depth and methodology behind each AIDEA capability.
 
 ## Scope
 
-Architecture documentation governs: how ACOS is structured as a system, how its subsystems are designed, what patterns guide its evolution, and how its consulting frameworks are organized and interrelated.
+Architecture documentation governs: how AIDEA is structured as a system, how its subsystems are designed, what consulting frameworks underpin each module, and how the ACOS intellectual layer provides the methodology that AIDEA operationalizes.
 
 ## Contents
 

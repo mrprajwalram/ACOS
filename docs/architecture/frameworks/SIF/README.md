@@ -36,3 +36,19 @@ SIF™ applies to all consulting engagements requiring stakeholder alignment, ch
 - [EARF™ — Enterprise AI Readiness Framework](../EARF/README.md)
 - [SODF™ — Strategic Opportunity Discovery Framework](../SODF/README.md)
 - [System Architecture](../../foundation/03-system-architecture.md)
+
+---
+
+## AIDEA Implementation
+
+SIF™ is currently implemented in AIDEA through **Module 1: Client & Engagement Workspace** (MVP 1).
+
+| SIF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Stakeholder mapping and persona assignment | Module 1: Engagement Workspace (Stakeholder entity) | ✅ MVP 1 |
+| Influence and power dynamics analysis | Module 1 (planned enhancement) | 🔄 MVP 2 |
+| Resistance management | Not yet scoped | 🔴 Future |
+| Executive sponsorship frameworks | Not yet scoped | 🔴 Future |
+| Communication architecture | Not yet scoped | 🔴 Future |
+
+The deep SIF™ stakeholder intelligence methodology will be incorporated into AIDEA's engagement workspace in phases beyond MVP 1.

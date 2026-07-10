@@ -36,3 +36,17 @@ FIBF™ applies to investment approval processes, budget allocation decisions, R
 - [EVIF™ — Enterprise Value Intelligence Framework](../EVIF/README.md)
 - [APOF™ — AI Portfolio Optimization Framework](../APOF/README.md)
 - [ERBIF™ — Executive Reporting & Board Intelligence Framework](../ERBIF/README.md)
+
+---
+
+## AIDEA Implementation
+
+FIBF™ is implemented in AIDEA through **Module 8: Cost-Benefit & Business Case Calculator** (MVP 3).
+
+| FIBF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Investment justification architecture | Module 8: Calculator (9 templates) | ✅ MVP 3 |
+| Cost decomposition and TCO | Module 8: Cost inputs with explicit assumptions | ✅ MVP 3 |
+| Revenue and efficiency impact models | Module 8: Benefit calculation | ✅ MVP 3 |
+| Risk-adjusted financial analysis | Module 8: ROI range with confidence score | ✅ MVP 3 |
+| Executive financial communication | Module 13: Reporting Studio | ✅ MVP 1 |

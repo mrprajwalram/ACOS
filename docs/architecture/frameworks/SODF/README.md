@@ -36,3 +36,17 @@ SODF™ applies to the opportunity discovery phase of any enterprise AI engageme
 - [SIF™ — Stakeholder Intelligence Framework](../SIF/README.md)
 - [EVIF™ — Enterprise Value Intelligence Framework](../EVIF/README.md)
 - [APOF™ — AI Portfolio Optimization Framework](../APOF/README.md)
+
+---
+
+## AIDEA Implementation
+
+SODF™ is implemented in AIDEA through **Modules 5 and 6** (MVP 2).
+
+| SODF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Value chain mapping (SaaS, Professional Services) | Module 5: Use Case Discovery Engine | ✅ MVP 2 |
+| Use case library and template matching | Module 5: Use Case Discovery Engine | ✅ MVP 2 |
+| Pain point → opportunity mapping | Module 5: Workshop Synthesis + Use Case Discovery | ✅ MVP 2 |
+| Hotspot and whitespace classification | Module 6: Hotspots & Whitespaces Engine | ✅ MVP 2 |
+| Industry-specific discovery patterns | Module 5 (SaaS + Professional Services seeded) | ✅ MVP 2 |

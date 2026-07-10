@@ -36,3 +36,18 @@ ERBIF™ applies to C-suite reporting, board governance packets, audit committee
 - [FIBF™ — Financial Intelligence & Business Case Framework](../FIBF/README.md)
 - [ERGF™ — Enterprise Risk & Governance Framework](../ERGF/README.md)
 - [ATBG™ — AI Transformation Blueprint Generator](../ATBG/README.md)
+
+---
+
+## AIDEA Implementation
+
+ERBIF™ is implemented in AIDEA through **Module 13: Executive Dashboard & Reporting Studio** (MVP 1).
+
+| ERBIF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Executive scorecard and maturity dashboard | Module 13: Executive Dashboard | ✅ MVP 1 |
+| Board-ready report generation | Module 13: Reporting Studio | ✅ MVP 1 |
+| KPI and metric frameworks | Module 11: Blueprint (KPIs section) | ✅ MVP 3 |
+| Narrative intelligence | Module 13 + Report Agent | ✅ MVP 1 |
+| Governance reporting cadence | Not yet scoped | 🔴 Future |
+| Audit and compliance reporting | Module 15: Audit logs (internal) | ⚠️ Partial |

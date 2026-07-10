@@ -36,3 +36,18 @@ ATBG™ applies to the synthesis and delivery phase of every enterprise AI consu
 - All ACOS frameworks feed into ATBG™ — see [Framework Index](../README.md)
 - [System Architecture](../../foundation/03-system-architecture.md)
 - [Product Vision](../../../product/00-product-vision.md)
+
+---
+
+## AIDEA Implementation
+
+ATBG™ is implemented in AIDEA through **Module 11: Blueprint Generator** (MVP 3).
+
+| ATBG™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| 4-horizon roadmap construction | Module 11: Blueprint Generator | ✅ MVP 3 |
+| Budget range aggregation | Module 11: Blueprint Generator | ✅ MVP 3 |
+| Governance model definition | Module 11: Blueprint Generator | ✅ MVP 3 |
+| KPI and OKR recommendation | Module 11: Blueprint Generator | ✅ MVP 3 |
+| Recommended enabler mapping | Module 11 (Happiest Minds enablers) | ✅ MVP 3 |
+| Client enablement and adoption | Module 12: Expert Audit + Module 13: Reporting | ✅ MVP 1 |

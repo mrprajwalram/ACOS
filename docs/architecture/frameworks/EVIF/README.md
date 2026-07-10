@@ -36,3 +36,17 @@ EVIF™ applies to value modeling, business case construction, ROI analysis, and
 - [SODF™ — Strategic Opportunity Discovery Framework](../SODF/README.md)
 - [APOF™ — AI Portfolio Optimization Framework](../APOF/README.md)
 - [FIBF™ — Financial Intelligence & Business Case Framework](../FIBF/README.md)
+
+---
+
+## AIDEA Implementation
+
+EVIF™ is partially implemented in AIDEA through **Module 8: Cost-Benefit & Business Case Calculator** (MVP 3).
+
+| EVIF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| ROI and payback modeling | Module 8: Calculator (9 templates) | ✅ MVP 3 |
+| Benefit driver decomposition | Module 8: Business Case output | ✅ MVP 3 |
+| Value realization tracking | Not yet scoped | 🔴 Future |
+| Scenario and sensitivity analysis | Module 10: Simulator (partial) | 🔄 MVP 4 |
+| Value communication frameworks | Module 13: Reporting Studio | ✅ MVP 1 |

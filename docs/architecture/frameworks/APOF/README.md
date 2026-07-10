@@ -37,3 +37,18 @@ APOF™ applies to organizations managing multiple concurrent AI initiatives. It
 - [SODF™ — Strategic Opportunity Discovery Framework](../SODF/README.md)
 - [FIBF™ — Financial Intelligence & Business Case Framework](../FIBF/README.md)
 - [ERGF™ — Enterprise Risk & Governance Framework](../ERGF/README.md)
+
+---
+
+## AIDEA Implementation
+
+APOF™ is implemented in AIDEA through **Module 7: Use Case Prioritization Engine** (MVP 2).
+
+| APOF™ Scope | AIDEA Module | Status |
+|------------|-------------|--------|
+| Multi-criteria scoring (11 dimensions) | Module 7: Prioritization Engine | ✅ MVP 2 |
+| Priority band classification (Quick Win / Strategic Bet / Foundation / Defer) | Module 7 | ✅ MVP 2 |
+| Value vs. complexity matrix | Module 7 | ✅ MVP 2 |
+| Dependency mapping | Module 7 (basic) | ⚠️ MVP 2 (partial) |
+| Portfolio governance | Module 15: Admin/Governance (partial) | 🔄 Future |
+| Portfolio rebalancing | Not yet scoped | 🔴 Future |
