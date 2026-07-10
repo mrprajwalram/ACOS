@@ -1,0 +1,84 @@
+[
+  {
+    "id": "vc_saas",
+    "industry": "SAAS",
+    "companyType": "SAAS",
+    "version": "1.0.0",
+    "stages": [
+      { "id": "vc_saas_product", "name": "Product Development", "description": "Design, build and maintain the software product", "functions": ["Product Management", "Engineering", "UX/Design", "QA"] },
+      { "id": "vc_saas_gtm", "name": "Go-to-Market", "description": "Market, sell and position the product", "functions": ["Marketing", "Sales", "Partnerships", "Revenue Operations"] },
+      { "id": "vc_saas_onboarding", "name": "Customer Onboarding", "description": "Activate and onboard new customers to value", "functions": ["Implementation", "Professional Services", "Training"] },
+      { "id": "vc_saas_cs", "name": "Customer Success", "description": "Drive adoption, retention and expansion", "functions": ["Customer Success", "Account Management", "Support"] },
+      { "id": "vc_saas_ops", "name": "Platform Operations", "description": "Run and scale the platform reliably", "functions": ["SRE", "DevOps", "Security", "Data Engineering"] },
+      { "id": "vc_saas_finance", "name": "Finance & Legal", "description": "Manage financial operations and compliance", "functions": ["Finance", "Legal", "Compliance", "Billing"] }
+    ]
+  },
+  {
+    "id": "vc_enterprise_software",
+    "industry": "ENTERPRISE_SOFTWARE",
+    "companyType": "ENTERPRISE_SOFTWARE",
+    "version": "1.0.0",
+    "stages": [
+      { "id": "vc_esw_rd", "name": "R&D and Engineering", "description": "Research, architect and build enterprise software", "functions": ["Engineering", "Architecture", "R&D", "QA"] },
+      { "id": "vc_esw_sales", "name": "Enterprise Sales", "description": "Complex enterprise selling and deal management", "functions": ["Enterprise Sales", "Presales", "Sales Engineering", "Legal/Contracts"] },
+      { "id": "vc_esw_delivery", "name": "Implementation & Delivery", "description": "Deploy and configure solutions for enterprise clients", "functions": ["Professional Services", "Implementation", "Project Management"] },
+      { "id": "vc_esw_support", "name": "Support & Maintenance", "description": "Ongoing technical support and product maintenance", "functions": ["Technical Support", "Product Support", "Patch Management"] },
+      { "id": "vc_esw_cs", "name": "Customer Engagement", "description": "Strategic customer relationships and renewals", "functions": ["Account Management", "Customer Success", "Executive Engagement"] },
+      { "id": "vc_esw_corporate", "name": "Corporate Functions", "description": "Finance, HR, legal and governance", "functions": ["Finance", "HR", "Legal", "IT"] }
+    ]
+  },
+  {
+    "id": "vc_professional_services",
+    "industry": "PROFESSIONAL_SERVICES",
+    "companyType": "PROFESSIONAL_SERVICES",
+    "version": "1.0.0",
+    "stages": [
+      { "id": "vc_ps_bd", "name": "Business Development", "description": "Identify opportunities, bid and win engagements", "functions": ["Business Development", "Sales", "Proposal Management", "Pricing"] },
+      { "id": "vc_ps_delivery", "name": "Engagement Delivery", "description": "Execute client engagements and deliver outcomes", "functions": ["Consulting", "Delivery Management", "Subject Matter Experts"] },
+      { "id": "vc_ps_knowledge", "name": "Knowledge Management", "description": "Capture, codify and reuse intellectual capital", "functions": ["Knowledge Management", "Methodology", "Training"] },
+      { "id": "vc_ps_talent", "name": "Talent Management", "description": "Recruit, develop and deploy consulting talent", "functions": ["HR", "Recruiting", "Learning & Development", "Staffing"] },
+      { "id": "vc_ps_ops", "name": "Operations", "description": "Manage firm operations and technology", "functions": ["Finance", "IT", "Legal", "Operations"] }
+    ]
+  },
+  {
+    "id": "vc_pe_portfolio",
+    "industry": "PE_PORTFOLIO",
+    "companyType": "PE_PORTFOLIO",
+    "version": "1.0.0",
+    "stages": [
+      { "id": "vc_pe_sourcing", "name": "Deal Sourcing", "description": "Identify and evaluate investment opportunities", "functions": ["Business Development", "Research", "Network Outreach"] },
+      { "id": "vc_pe_diligence", "name": "Due Diligence", "description": "Evaluate targets across financial, commercial and technical dimensions", "functions": ["Financial Analysis", "Legal Due Diligence", "Technical Due Diligence", "Commercial DD"] },
+      { "id": "vc_pe_execution", "name": "Deal Execution", "description": "Structure, negotiate and close investments", "functions": ["Deal Structuring", "Negotiations", "Legal", "Financing"] },
+      { "id": "vc_pe_value_creation", "name": "Value Creation", "description": "Drive operational and strategic improvements in portfolio companies", "functions": ["Operating Partners", "Portfolio Support", "Strategy", "Digital/AI Transformation"] },
+      { "id": "vc_pe_monitoring", "name": "Portfolio Monitoring", "description": "Monitor performance and manage portfolio risks", "functions": ["Finance", "Risk Management", "Board Management", "Reporting"] },
+      { "id": "vc_pe_exit", "name": "Exit Management", "description": "Prepare and execute investment exits", "functions": ["M&A", "IPO Preparation", "Investor Relations"] }
+    ]
+  },
+  {
+    "id": "vc_gcc",
+    "industry": "GCC",
+    "companyType": "GCC",
+    "version": "1.0.0",
+    "stages": [
+      { "id": "vc_gcc_engineering", "name": "Engineering Delivery", "description": "Software development and engineering for parent company", "functions": ["Engineering", "Architecture", "DevOps", "QA"] },
+      { "id": "vc_gcc_product", "name": "Product Engineering", "description": "Product features and platform development", "functions": ["Product Management", "Frontend", "Backend", "Mobile"] },
+      { "id": "vc_gcc_data", "name": "Data & Analytics", "description": "Data engineering, analytics and AI/ML", "functions": ["Data Engineering", "Data Science", "ML Engineering", "Analytics"] },
+      { "id": "vc_gcc_support", "name": "Technology Support", "description": "IT infrastructure, support and operations", "functions": ["IT Support", "Infrastructure", "Security", "SRE"] },
+      { "id": "vc_gcc_talent", "name": "Talent & HR", "description": "Hiring, development and retention of technology talent", "functions": ["Recruiting", "HR", "L&D", "Employee Experience"] },
+      { "id": "vc_gcc_ops", "name": "GCC Operations", "description": "Administrative and operational functions", "functions": ["Finance", "Legal", "Facilities", "Compliance"] }
+    ]
+  },
+  {
+    "id": "vc_other",
+    "industry": "OTHER",
+    "companyType": "OTHER",
+    "version": "1.0.0",
+    "stages": [
+      { "id": "vc_other_strategy", "name": "Strategy & Planning", "description": "Business strategy and planning", "functions": ["Strategy", "Planning", "Business Development"] },
+      { "id": "vc_other_product_service", "name": "Product / Service Delivery", "description": "Core product or service delivery", "functions": ["Operations", "Delivery", "Quality"] },
+      { "id": "vc_other_sales_marketing", "name": "Sales & Marketing", "description": "Revenue generation and customer acquisition", "functions": ["Sales", "Marketing", "Communications"] },
+      { "id": "vc_other_customer_ops", "name": "Customer Operations", "description": "Customer service and relationship management", "functions": ["Customer Service", "Account Management", "Support"] },
+      { "id": "vc_other_corporate", "name": "Corporate Functions", "description": "Finance, HR, IT and legal", "functions": ["Finance", "HR", "IT", "Legal"] }
+    ]
+  }
+]

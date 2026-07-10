@@ -1,0 +1,95 @@
+[
+  {
+    "id": "calc_roi_standard",
+    "name": "Standard ROI Calculator",
+    "type": "ROI",
+    "inputsSchema": {
+      "totalInvestment": { "type": "number", "label": "Total Investment ($)", "required": true },
+      "annualBenefit": { "type": "number", "label": "Annual Benefit ($)", "required": true },
+      "projectDurationYears": { "type": "number", "label": "Project Duration (years)", "required": true, "default": 3 },
+      "discountRate": { "type": "number", "label": "Discount Rate (%)", "required": false, "default": 10 }
+    },
+    "formula": {
+      "netBenefit": "annualBenefit * projectDurationYears - totalInvestment",
+      "roi": "((annualBenefit * projectDurationYears - totalInvestment) / totalInvestment) * 100",
+      "paybackMonths": "(totalInvestment / annualBenefit) * 12",
+      "npv": "annualBenefit * ((1 - (1 + discountRate/100)^(-projectDurationYears)) / (discountRate/100)) - totalInvestment"
+    },
+    "assumptions": [
+      "Benefits are realized linearly over the project duration",
+      "All costs occur upfront at project initiation",
+      "Discount rate applies to future cash flows"
+    ],
+    "outputSchema": {
+      "netBenefit": { "type": "number", "label": "Net Benefit ($)", "format": "currency" },
+      "roi": { "type": "number", "label": "ROI (%)", "format": "percentage" },
+      "paybackMonths": { "type": "number", "label": "Payback Period (months)", "format": "number" },
+      "npv": { "type": "number", "label": "Net Present Value ($)", "format": "currency" }
+    },
+    "version": "1.0.0"
+  },
+  {
+    "id": "calc_productivity_gains",
+    "name": "Productivity Gains Calculator",
+    "type": "PRODUCTIVITY",
+    "inputsSchema": {
+      "headcount": { "type": "number", "label": "Affected Headcount", "required": true },
+      "avgSalary": { "type": "number", "label": "Average Fully-Loaded Salary ($)", "required": true },
+      "productivityGainPct": { "type": "number", "label": "Productivity Gain (%)", "required": true },
+      "implementationCost": { "type": "number", "label": "Implementation Cost ($)", "required": true }
+    },
+    "formula": {
+      "annualLaborSavings": "headcount * avgSalary * (productivityGainPct / 100)",
+      "threeYearBenefit": "annualLaborSavings * 3",
+      "netBenefit": "threeYearBenefit - implementationCost",
+      "roi": "((threeYearBenefit - implementationCost) / implementationCost) * 100",
+      "paybackMonths": "(implementationCost / annualLaborSavings) * 12"
+    },
+    "assumptions": [
+      "Productivity gains are measured as equivalent headcount capacity freed",
+      "Savings do not necessarily imply headcount reduction — may be redeployed to higher-value work",
+      "3-year horizon used for benefit calculation"
+    ],
+    "outputSchema": {
+      "annualLaborSavings": { "type": "number", "label": "Annual Labor Savings ($)", "format": "currency" },
+      "threeYearBenefit": { "type": "number", "label": "3-Year Benefit ($)", "format": "currency" },
+      "netBenefit": { "type": "number", "label": "Net Benefit ($)", "format": "currency" },
+      "roi": { "type": "number", "label": "ROI (%)", "format": "percentage" },
+      "paybackMonths": { "type": "number", "label": "Payback Period (months)", "format": "number" }
+    },
+    "version": "1.0.0"
+  },
+  {
+    "id": "calc_cost_reduction",
+    "name": "Cost Reduction Business Case",
+    "type": "COST_REDUCTION",
+    "inputsSchema": {
+      "currentProcessCost": { "type": "number", "label": "Current Annual Process Cost ($)", "required": true },
+      "costReductionPct": { "type": "number", "label": "Expected Cost Reduction (%)", "required": true },
+      "implementationCost": { "type": "number", "label": "Implementation Cost ($)", "required": true },
+      "annualRunCost": { "type": "number", "label": "Annual Run Cost ($)", "required": true, "default": 0 }
+    },
+    "formula": {
+      "annualSavings": "currentProcessCost * (costReductionPct / 100)",
+      "netAnnualSavings": "annualSavings - annualRunCost",
+      "threeYearSavings": "netAnnualSavings * 3",
+      "netBenefit": "threeYearSavings - implementationCost",
+      "roi": "((threeYearSavings - implementationCost) / implementationCost) * 100",
+      "paybackMonths": "(implementationCost / netAnnualSavings) * 12"
+    },
+    "assumptions": [
+      "Current process costs are fully loaded including labor, overhead, and error remediation",
+      "Implementation costs are one-time; run costs are ongoing",
+      "Cost reduction percentage is conservative estimate at P50"
+    ],
+    "outputSchema": {
+      "annualSavings": { "type": "number", "label": "Annual Gross Savings ($)", "format": "currency" },
+      "netAnnualSavings": { "type": "number", "label": "Net Annual Savings ($)", "format": "currency" },
+      "threeYearSavings": { "type": "number", "label": "3-Year Net Savings ($)", "format": "currency" },
+      "netBenefit": { "type": "number", "label": "Net Benefit ($)", "format": "currency" },
+      "roi": { "type": "number", "label": "ROI (%)", "format": "percentage" },
+      "paybackMonths": { "type": "number", "label": "Payback Period (months)", "format": "number" }
+    },
+    "version": "1.0.0"
+  }
+]

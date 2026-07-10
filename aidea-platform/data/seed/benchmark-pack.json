@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bp_saas",
+    "industry": "SAAS",
+    "version": "1.0.0",
+    "benchmarks": {
+      "overallMaturityScore": { "p25": 38, "p50": 52, "p75": 67, "p90": 79 },
+      "dim_ai_adoption": { "p25": 35, "p50": 50, "p75": 65, "p90": 78 },
+      "dim_eng_productivity": { "p25": 42, "p50": 58, "p75": 72, "p90": 85 },
+      "dim_intelligent_ops": { "p25": 30, "p50": 45, "p75": 62, "p90": 75 },
+      "dim_platformization": { "p25": 40, "p50": 55, "p75": 70, "p90": 82 },
+      "dim_commercial_model": { "p25": 35, "p50": 52, "p75": 68, "p90": 80 },
+      "dim_business_resilience": { "p25": 38, "p50": 54, "p75": 70, "p90": 83 },
+      "dim_data_knowledge": { "p25": 32, "p50": 48, "p75": 64, "p90": 76 },
+      "dim_security_governance": { "p25": 28, "p50": 44, "p75": 60, "p90": 73 },
+      "dim_operating_model": { "p25": 30, "p50": 46, "p75": 62, "p90": 74 }
+    },
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "bp_enterprise_software",
+    "industry": "ENTERPRISE_SOFTWARE",
+    "version": "1.0.0",
+    "benchmarks": {
+      "overallMaturityScore": { "p25": 32, "p50": 46, "p75": 60, "p90": 74 },
+      "dim_ai_adoption": { "p25": 28, "p50": 42, "p75": 57, "p90": 71 },
+      "dim_eng_productivity": { "p25": 35, "p50": 50, "p75": 65, "p90": 78 },
+      "dim_intelligent_ops": { "p25": 25, "p50": 38, "p75": 54, "p90": 68 },
+      "dim_platformization": { "p25": 30, "p50": 45, "p75": 60, "p90": 73 },
+      "dim_commercial_model": { "p25": 28, "p50": 42, "p75": 57, "p90": 70 },
+      "dim_business_resilience": { "p25": 32, "p50": 48, "p75": 63, "p90": 76 },
+      "dim_data_knowledge": { "p25": 30, "p50": 44, "p75": 58, "p90": 71 },
+      "dim_security_governance": { "p25": 35, "p50": 50, "p75": 65, "p90": 78 },
+      "dim_operating_model": { "p25": 28, "p50": 42, "p75": 57, "p90": 70 }
+    },
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "bp_professional_services",
+    "industry": "PROFESSIONAL_SERVICES",
+    "version": "1.0.0",
+    "benchmarks": {
+      "overallMaturityScore": { "p25": 28, "p50": 40, "p75": 54, "p90": 67 },
+      "dim_ai_adoption": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_eng_productivity": { "p25": 20, "p50": 32, "p75": 46, "p90": 60 },
+      "dim_intelligent_ops": { "p25": 22, "p50": 35, "p75": 50, "p90": 63 },
+      "dim_platformization": { "p25": 18, "p50": 30, "p75": 44, "p90": 58 },
+      "dim_commercial_model": { "p25": 30, "p50": 44, "p75": 58, "p90": 71 },
+      "dim_business_resilience": { "p25": 32, "p50": 46, "p75": 60, "p90": 73 },
+      "dim_data_knowledge": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_security_governance": { "p25": 35, "p50": 48, "p75": 62, "p90": 75 },
+      "dim_operating_model": { "p25": 28, "p50": 42, "p75": 56, "p90": 68 }
+    },
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "bp_pe_portfolio",
+    "industry": "PE_PORTFOLIO",
+    "version": "1.0.0",
+    "benchmarks": {
+      "overallMaturityScore": { "p25": 30, "p50": 44, "p75": 58, "p90": 71 },
+      "dim_ai_adoption": { "p25": 28, "p50": 42, "p75": 56, "p90": 69 },
+      "dim_eng_productivity": { "p25": 30, "p50": 44, "p75": 58, "p90": 70 },
+      "dim_intelligent_ops": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_platformization": { "p25": 22, "p50": 35, "p75": 49, "p90": 62 },
+      "dim_commercial_model": { "p25": 32, "p50": 46, "p75": 60, "p90": 73 },
+      "dim_business_resilience": { "p25": 30, "p50": 44, "p75": 58, "p90": 70 },
+      "dim_data_knowledge": { "p25": 28, "p50": 42, "p75": 56, "p90": 68 },
+      "dim_security_governance": { "p25": 30, "p50": 44, "p75": 58, "p90": 70 },
+      "dim_operating_model": { "p25": 32, "p50": 46, "p75": 60, "p90": 72 }
+    },
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "bp_gcc",
+    "industry": "GCC",
+    "version": "1.0.0",
+    "benchmarks": {
+      "overallMaturityScore": { "p25": 35, "p50": 50, "p75": 64, "p90": 77 },
+      "dim_ai_adoption": { "p25": 33, "p50": 48, "p75": 63, "p90": 76 },
+      "dim_eng_productivity": { "p25": 42, "p50": 57, "p75": 71, "p90": 83 },
+      "dim_intelligent_ops": { "p25": 30, "p50": 44, "p75": 59, "p90": 72 },
+      "dim_platformization": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_commercial_model": { "p25": 20, "p50": 32, "p75": 46, "p90": 60 },
+      "dim_business_resilience": { "p25": 30, "p50": 44, "p75": 58, "p90": 71 },
+      "dim_data_knowledge": { "p25": 38, "p50": 52, "p75": 66, "p90": 79 },
+      "dim_security_governance": { "p25": 40, "p50": 54, "p75": 68, "p90": 80 },
+      "dim_operating_model": { "p25": 32, "p50": 46, "p75": 60, "p90": 73 }
+    },
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "bp_other",
+    "industry": "OTHER",
+    "version": "1.0.0",
+    "benchmarks": {
+      "overallMaturityScore": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_ai_adoption": { "p25": 22, "p50": 35, "p75": 49, "p90": 62 },
+      "dim_eng_productivity": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_intelligent_ops": { "p25": 20, "p50": 32, "p75": 46, "p90": 59 },
+      "dim_platformization": { "p25": 18, "p50": 30, "p75": 44, "p90": 57 },
+      "dim_commercial_model": { "p25": 25, "p50": 38, "p75": 52, "p90": 65 },
+      "dim_business_resilience": { "p25": 28, "p50": 42, "p75": 56, "p90": 69 },
+      "dim_data_knowledge": { "p25": 22, "p50": 35, "p75": 49, "p90": 62 },
+      "dim_security_governance": { "p25": 28, "p50": 42, "p75": 56, "p90": 68 },
+      "dim_operating_model": { "p25": 25, "p50": 38, "p75": 52, "p90": 64 }
+    },
+    "createdAt": "2026-01-01T00:00:00Z"
+  }
+]

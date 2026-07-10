@@ -1,0 +1,58 @@
+[
+  {
+    "id": "risk_model_default_v1",
+    "name": "AIDEA Default Risk of Inaction Model v1",
+    "version": "1.0.0",
+    "riskFactors": [
+      {
+        "id": "rf_revenue_erosion",
+        "name": "Revenue Erosion Risk",
+        "category": "revenue",
+        "description": "Risk of revenue loss as AI-native competitors capture market share and customers shift to AI-enhanced alternatives.",
+        "defaultWeight": 0.20
+      },
+      {
+        "id": "rf_margin_compression",
+        "name": "Margin Compression Risk",
+        "category": "margin",
+        "description": "Risk of margin pressure as manual processes create cost disadvantages versus AI-automated competitors.",
+        "defaultWeight": 0.18
+      },
+      {
+        "id": "rf_customer_attrition",
+        "name": "Customer Attrition Risk",
+        "category": "customer",
+        "description": "Risk of customer churn as expectations for AI-enhanced product capabilities exceed current offerings.",
+        "defaultWeight": 0.18
+      },
+      {
+        "id": "rf_technology_obsolescence",
+        "name": "Technology Obsolescence Risk",
+        "category": "technology",
+        "description": "Risk of core technology stack becoming uncompetitive as AI-native architectures replace legacy platforms.",
+        "defaultWeight": 0.15
+      },
+      {
+        "id": "rf_talent_exodus",
+        "name": "Talent Acquisition and Retention Risk",
+        "category": "talent",
+        "description": "Risk of losing engineering and product talent to AI-native companies offering more stimulating work environments.",
+        "defaultWeight": 0.12
+      },
+      {
+        "id": "rf_competitive_displacement",
+        "name": "Competitive Displacement Risk",
+        "category": "competitive",
+        "description": "Risk of being displaced by AI-native startups or platform giants expanding into the market segment.",
+        "defaultWeight": 0.12
+      },
+      {
+        "id": "rf_security_compliance",
+        "name": "AI Security and Compliance Risk",
+        "category": "security",
+        "description": "Risk of security incidents and regulatory penalties due to unmanaged AI deployments and data practices.",
+        "defaultWeight": 0.05
+      }
+    ]
+  }
+]

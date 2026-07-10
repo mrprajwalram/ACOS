@@ -1,0 +1,93 @@
+[
+  {
+    "dimensionId": "dim_ai_adoption",
+    "questions": [
+      { "id": "q_ai_1", "text": "To what extent is AI systematically embedded in your core product features (not just experiments)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no AI in production) to 5 (AI powers core product differentiation)", "displayOrder": 1 },
+      { "id": "q_ai_2", "text": "How mature is your organization's AI strategy and governance framework?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no formal strategy) to 5 (fully governed, board-level AI strategy)", "displayOrder": 2 },
+      { "id": "q_ai_3", "text": "What percentage of business decisions are augmented or automated by AI systems?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (<5%) to 5 (>60% of operational decisions)", "displayOrder": 3 },
+      { "id": "q_ai_4", "text": "How systematically do you measure AI ROI and track AI initiative outcomes?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no measurement) to 5 (rigorous ROI tracking with business value attribution)", "displayOrder": 4 },
+      { "id": "q_ai_5", "text": "How established is your AI talent and capability building program?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (ad hoc hiring) to 5 (structured AI talent pipeline with continuous upskilling)", "displayOrder": 5 },
+      { "id": "q_ai_6", "text": "To what extent have you deployed agentic AI systems that operate autonomously?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no agentic AI) to 5 (multiple production agentic systems with human oversight)", "displayOrder": 6 }
+    ]
+  },
+  {
+    "dimensionId": "dim_eng_productivity",
+    "questions": [
+      { "id": "q_ep_1", "text": "What is the adoption rate of AI coding assistants (e.g., GitHub Copilot, Cursor) across your engineering team?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (<10% adoption) to 5 (>80% active daily use)", "displayOrder": 1 },
+      { "id": "q_ep_2", "text": "How much has AI tooling measurably improved engineering velocity (e.g., features per sprint, PR cycle time)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no measurable improvement) to 5 (>40% improvement tracked)", "displayOrder": 2 },
+      { "id": "q_ep_3", "text": "How mature is your AI-augmented testing and quality assurance practice?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (all manual testing) to 5 (AI generates and executes most test cases)", "displayOrder": 3 },
+      { "id": "q_ep_4", "text": "To what extent is AI used in your code review, documentation, and PR management workflows?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (all manual) to 5 (AI handles most routine code review and documentation)", "displayOrder": 4 },
+      { "id": "q_ep_5", "text": "How embedded is AI in your CI/CD pipeline (e.g., AI-driven testing, deployment risk assessment)?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no AI in CI/CD) to 5 (AI gates releases and optimizes deployment pipelines)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_intelligent_ops",
+    "questions": [
+      { "id": "q_io_1", "text": "How deeply is AI embedded in your customer support operations (routing, auto-resolution, agent assist)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no AI in support) to 5 (AI handles >40% of tickets autonomously)", "displayOrder": 1 },
+      { "id": "q_io_2", "text": "To what extent are your back-office operations (finance, HR, procurement) augmented by AI automation?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (all manual processes) to 5 (>60% of routine operations automated with AI)", "displayOrder": 2 },
+      { "id": "q_io_3", "text": "How mature is your AI-powered anomaly detection and incident response capability?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (manual monitoring) to 5 (AI detects and auto-remediates most incidents)", "displayOrder": 3 },
+      { "id": "q_io_4", "text": "How systematically are operational insights from AI used to drive process improvement?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no systematic process) to 5 (continuous AI-driven process optimization loop)", "displayOrder": 4 },
+      { "id": "q_io_5", "text": "What percentage of your supply chain or delivery operations decisions are AI-augmented?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (<5%) to 5 (>60% of operational decisions)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_platformization",
+    "questions": [
+      { "id": "q_pl_1", "text": "Does your organization have a formal platform strategy that includes AI capabilities?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no platform strategy) to 5 (board-approved platform strategy with AI as core pillar)", "displayOrder": 1 },
+      { "id": "q_pl_2", "text": "How mature is your API-first architecture and external developer ecosystem?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no external APIs) to 5 (thriving developer ecosystem with >100 integrations)", "displayOrder": 2 },
+      { "id": "q_pl_3", "text": "To what extent can you expose AI capabilities (models, workflows) as monetizable platform services?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (AI is internal only) to 5 (AI capabilities are live platform SKUs generating revenue)", "displayOrder": 3 },
+      { "id": "q_pl_4", "text": "How advanced is your data network effect — does more customer usage improve AI model quality?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no data flywheel) to 5 (measurable data network effect improving AI continuously)", "displayOrder": 4 },
+      { "id": "q_pl_5", "text": "How modular and reusable are your AI components across products and customers?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (all bespoke one-off AI) to 5 (shared AI capability platform reused across portfolio)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_commercial_model",
+    "questions": [
+      { "id": "q_cm_1", "text": "Has your organization introduced AI-driven pricing models (usage-based, outcome-based, AI premium tiers)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no AI pricing innovation) to 5 (multiple AI-differentiated pricing tiers generating >20% premium)", "displayOrder": 1 },
+      { "id": "q_cm_2", "text": "How much of your revenue growth is attributable to AI-enhanced products or services?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (<5% of growth from AI) to 5 (>40% of growth from AI-enhanced offerings)", "displayOrder": 2 },
+      { "id": "q_cm_3", "text": "How effectively is AI used in your marketing and customer acquisition (personalization, targeting, conversion)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no AI in marketing) to 5 (AI drives >40% improvement in acquisition metrics)", "displayOrder": 3 },
+      { "id": "q_cm_4", "text": "How integrated is AI in your sales process (lead scoring, deal coaching, forecasting)?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no AI in sales) to 5 (AI is central to all major sales processes)", "displayOrder": 4 },
+      { "id": "q_cm_5", "text": "Has the business identified new revenue streams or business models enabled by AI?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no new models identified) to 5 (2+ new AI-enabled revenue streams in market)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_business_resilience",
+    "questions": [
+      { "id": "q_br_1", "text": "How comprehensively has leadership assessed the risk from AI-native competitors disrupting your core business?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no assessment done) to 5 (quarterly board-level competitive AI disruption review)", "displayOrder": 1 },
+      { "id": "q_br_2", "text": "How differentiated is your AI positioning versus competitors in your primary market?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (AI parity with competitors) to 5 (clear AI-driven competitive moat with sustained advantage)", "displayOrder": 2 },
+      { "id": "q_br_3", "text": "How prepared is the organization to pivot business models in response to AI-driven market disruption?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no capability to pivot) to 5 (proven agility with multiple successful pivots in last 3 years)", "displayOrder": 3 },
+      { "id": "q_br_4", "text": "How effectively does AI help you monitor competitive signals and market changes in real time?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (manual market research only) to 5 (AI provides continuous competitive intelligence)", "displayOrder": 4 },
+      { "id": "q_br_5", "text": "How robust is your organization's AI ecosystem (partnerships, integrations, co-innovation programs)?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no AI ecosystem) to 5 (strategic AI partnerships with top vendors and co-innovation programs)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_data_knowledge",
+    "questions": [
+      { "id": "q_dk_1", "text": "How well-governed, accessible, and high-quality is your core data for AI workloads?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (siloed, poor quality data) to 5 (unified, governed data platform with AI-ready datasets)", "displayOrder": 1 },
+      { "id": "q_dk_2", "text": "How mature is your data platform infrastructure (data lake, feature store, ML pipelines)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no data platform) to 5 (enterprise data platform supporting real-time AI workloads)", "displayOrder": 2 },
+      { "id": "q_dk_3", "text": "How effectively does your organization capture and leverage proprietary data as a competitive asset?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no proprietary data strategy) to 5 (unique data assets creating defensible competitive advantage)", "displayOrder": 3 },
+      { "id": "q_dk_4", "text": "How mature is your AI/ML model lifecycle management (versioning, monitoring, retraining)?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no ML ops) to 5 (fully automated MLOps with continuous model monitoring and retraining)", "displayOrder": 4 },
+      { "id": "q_dk_5", "text": "How effectively do you capture and reuse organizational knowledge at scale?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (knowledge in silos) to 5 (enterprise knowledge graph powering AI-driven knowledge retrieval)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_security_governance",
+    "questions": [
+      { "id": "q_sg_1", "text": "How comprehensive is your AI security and model risk management framework?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no framework) to 5 (mature, audited AI security program with regular red team exercises)", "displayOrder": 1 },
+      { "id": "q_sg_2", "text": "How mature is your responsible AI governance (bias testing, explainability, ethical review)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no responsible AI program) to 5 (full responsible AI framework applied to all models)", "displayOrder": 2 },
+      { "id": "q_sg_3", "text": "How well-prepared is your organization for emerging AI regulations (EU AI Act, etc.)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (unaware of regulations) to 5 (fully compliant with roadmap for upcoming regulations)", "displayOrder": 3 },
+      { "id": "q_sg_4", "text": "How effectively do you manage AI supply chain risks (third-party models, data providers)?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no AI vendor risk management) to 5 (comprehensive AI supply chain security program)", "displayOrder": 4 },
+      { "id": "q_sg_5", "text": "How robust are your controls against adversarial AI attacks (prompt injection, model poisoning)?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (no adversarial controls) to 5 (comprehensive adversarial testing and defensive controls)", "displayOrder": 5 }
+    ]
+  },
+  {
+    "dimensionId": "dim_operating_model",
+    "questions": [
+      { "id": "q_om_1", "text": "How well has the organization restructured roles, teams and responsibilities for AI-native ways of working?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (traditional org structure unchanged) to 5 (AI-native org design with embedded AI across all functions)", "displayOrder": 1 },
+      { "id": "q_om_2", "text": "How effective are your cross-functional AI delivery squads (Product + AI + Data + Business)?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (AI is siloed in one team) to 5 (embedded cross-functional AI delivery across all product lines)", "displayOrder": 2 },
+      { "id": "q_om_3", "text": "How established is your AI Center of Excellence or equivalent coordination body?", "type": "LIKERT_1_5", "weight": 1.0, "guidanceText": "Rate 1 (no CoE) to 5 (mature CoE with documented standards, patterns and governance)", "displayOrder": 3 },
+      { "id": "q_om_4", "text": "How deeply has AI literacy and usage been embedded in your non-technical functions?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (AI only in tech teams) to 5 (all functions using AI tools daily with measured adoption)", "displayOrder": 4 },
+      { "id": "q_om_5", "text": "How effectively does leadership drive and model AI-native transformation at the executive level?", "type": "LIKERT_1_5", "weight": 0.8, "guidanceText": "Rate 1 (AI is delegated below VP) to 5 (CEO and board actively champion and use AI)", "displayOrder": 5 }
+    ]
+  }
+]

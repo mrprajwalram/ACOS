@@ -1,0 +1,314 @@
+[
+  {
+    "id": "fw_ai_vulnerability_readiness",
+    "name": "AI Vulnerability vs AI Readiness",
+    "description": "Plots an organization's exposure to AI-driven disruption against its readiness to respond.",
+    "xAxisName": "AI Vulnerability",
+    "yAxisName": "AI Readiness",
+    "xAxisSourceMetric": "dim_business_resilience",
+    "yAxisSourceMetric": "dim_ai_adoption",
+    "quadrantRules": [
+      {
+        "name": "Urgent Action Required",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "High vulnerability, low readiness. Immediate transformation investment is critical.",
+        "recommendedActions": ["Establish AI taskforce immediately", "Fast-track quick-win use cases", "Build data infrastructure"]
+      },
+      {
+        "name": "Leverage and Scale",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "High vulnerability but strong readiness. Accelerate AI deployment to convert readiness into competitive advantage.",
+        "recommendedActions": ["Scale AI capabilities", "Expand into new use cases", "Build platform capabilities"]
+      },
+      {
+        "name": "Build Foundations",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Low vulnerability, low readiness. Invest in AI foundations before competitors raise pressure.",
+        "recommendedActions": ["Invest in data infrastructure", "Build AI literacy", "Pilot targeted use cases"]
+      },
+      {
+        "name": "Competitive Advantage",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Low vulnerability, high readiness. Strong position to lead transformation and widen competitive moat.",
+        "recommendedActions": ["Monetize AI capabilities", "Pursue platform plays", "Define industry standards"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_ai_investment_readiness",
+    "name": "AI Investment Urgency vs Readiness",
+    "description": "Maps where organizations should invest AI resources based on urgency and organizational readiness.",
+    "xAxisName": "Investment Urgency",
+    "yAxisName": "Organizational Readiness",
+    "xAxisSourceMetric": "dim_commercial_model",
+    "yAxisSourceMetric": "dim_data_knowledge",
+    "quadrantRules": [
+      {
+        "name": "Critical Gap",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "High urgency but low readiness. Build foundational capabilities rapidly.",
+        "recommendedActions": ["Accelerate data platform build", "Hire AI specialists", "Partner with AI vendors"]
+      },
+      {
+        "name": "Strategic Execution",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "High urgency and high readiness. Optimal position to execute AI-led transformation.",
+        "recommendedActions": ["Execute at scale", "Build AI products", "Expand market share"]
+      },
+      {
+        "name": "Steady Build",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Low urgency and low readiness. Adopt a measured, capability-building approach.",
+        "recommendedActions": ["Build AI literacy", "Run controlled pilots", "Develop data governance"]
+      },
+      {
+        "name": "Over-invested",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Low urgency but high readiness. Re-examine strategic priorities and ROI of AI investments.",
+        "recommendedActions": ["Reallocate AI resources", "Explore new markets", "Monetize AI assets"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_platformization_readiness",
+    "name": "Platformization Readiness vs AI Maturity",
+    "description": "Assesses an organization's ability to build platform business models against its AI maturity.",
+    "xAxisName": "AI Maturity",
+    "yAxisName": "Platform Readiness",
+    "xAxisSourceMetric": "dim_ai_adoption",
+    "yAxisSourceMetric": "dim_platformization",
+    "quadrantRules": [
+      {
+        "name": "Platform Laggard",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Low AI maturity and low platform readiness. Must develop both before platform plays.",
+        "recommendedActions": ["Build AI foundations", "Assess API monetization", "Develop ecosystem strategy"]
+      },
+      {
+        "name": "AI-First",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "Strong AI but platform-immature. Leverage AI to accelerate platform development.",
+        "recommendedActions": ["Convert AI assets to platform features", "Build developer ecosystem", "Design API-first architecture"]
+      },
+      {
+        "name": "Platform-Ready",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Platform-ready but AI-immature. Integrate AI into existing platform to maintain edge.",
+        "recommendedActions": ["Embed AI in platform capabilities", "Partner for AI talent", "Launch AI marketplace"]
+      },
+      {
+        "name": "Platform Leader",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "Leading position in both AI and platform capabilities. Extend moat and set industry standards.",
+        "recommendedActions": ["Pursue ecosystem plays", "License AI capabilities", "Acquire strategic assets"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_data_ai_capability",
+    "name": "Data Readiness vs AI Capability",
+    "description": "Evaluates whether the data foundation supports the organization's AI ambition.",
+    "xAxisName": "AI Capability",
+    "yAxisName": "Data Readiness",
+    "xAxisSourceMetric": "dim_eng_productivity",
+    "yAxisSourceMetric": "dim_data_knowledge",
+    "quadrantRules": [
+      {
+        "name": "Data Debt",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "High AI capability but poor data foundation. AI investments are at risk without data improvements.",
+        "recommendedActions": ["Fix data quality issues", "Implement data governance", "Build data pipelines"]
+      },
+      {
+        "name": "AI-Data Aligned",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "Both AI capability and data readiness are strong. Maximize AI value extraction.",
+        "recommendedActions": ["Deploy advanced AI models", "Build real-time AI capabilities", "Explore generative AI"]
+      },
+      {
+        "name": "Foundation Stage",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Both data and AI capability are nascent. Build the basics before advanced AI.",
+        "recommendedActions": ["Establish data platform", "Hire data engineers", "Run AI proof of concepts"]
+      },
+      {
+        "name": "Data-Rich, AI-Immature",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Strong data assets but limited AI deployment. Unlock data value through AI.",
+        "recommendedActions": ["Invest in AI talent", "Launch ML initiatives", "Partner with AI specialists"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_ops_security_maturity",
+    "name": "Operational AI Maturity vs Security Governance",
+    "description": "Evaluates whether AI in operations is matched by adequate security and governance frameworks.",
+    "xAxisName": "AI in Operations",
+    "yAxisName": "Security & Governance",
+    "xAxisSourceMetric": "dim_intelligent_ops",
+    "yAxisSourceMetric": "dim_security_governance",
+    "quadrantRules": [
+      {
+        "name": "Governance Gap",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "Deep AI in ops but weak governance. High regulatory and security risk.",
+        "recommendedActions": ["Implement AI risk framework", "Conduct AI security audit", "Establish responsible AI policy"]
+      },
+      {
+        "name": "Governed AI Ops",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "AI is deep in operations and well-governed. Best-practice position.",
+        "recommendedActions": ["Share best practices externally", "Pursue AI certifications", "Expand AI ops scope"]
+      },
+      {
+        "name": "Early Stage",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Limited AI in operations and governance. Build both together from the start.",
+        "recommendedActions": ["Design AI-native processes", "Build governance-first AI culture", "Deploy monitored pilots"]
+      },
+      {
+        "name": "Governance Ahead of Ops",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Strong governance frameworks but limited AI operations. Good foundation to scale AI safely.",
+        "recommendedActions": ["Use governance as competitive advantage", "Accelerate AI ops deployment", "Attract regulated clients"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_commercial_transformation",
+    "name": "Commercial Model Transformation Index",
+    "description": "Maps revenue model evolution against AI-driven product innovation.",
+    "xAxisName": "AI Product Innovation",
+    "yAxisName": "Commercial Model Evolution",
+    "xAxisSourceMetric": "dim_platformization",
+    "yAxisSourceMetric": "dim_commercial_model",
+    "quadrantRules": [
+      {
+        "name": "Innovation Without Monetization",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "High AI product innovation but old commercial model. Missing revenue opportunity.",
+        "recommendedActions": ["Redesign pricing for AI", "Launch usage-based models", "Package AI as premium features"]
+      },
+      {
+        "name": "AI Revenue Leader",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "Leading AI innovation with modern commercial models. Best-in-class position.",
+        "recommendedActions": ["Build AI marketplace", "Expand ecosystem revenue", "Lead market with AI-native offers"]
+      },
+      {
+        "name": "Traditional",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Limited AI innovation and traditional commercial model. Risk of disruption is high.",
+        "recommendedActions": ["Identify AI disruption risks", "Launch AI innovation labs", "Explore outcome-based pricing"]
+      },
+      {
+        "name": "Model-Ready",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Commercial model evolved but AI product innovation lagging. Channel readiness exists; need product.",
+        "recommendedActions": ["Develop AI product roadmap", "Partner for AI product capabilities", "Launch AI pilot SKUs"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_operating_model_transformation",
+    "name": "Operating Model Transformation Index",
+    "description": "Assesses organizational readiness for AI-led operating model changes.",
+    "xAxisName": "AI Adoption Depth",
+    "yAxisName": "Operating Model Maturity",
+    "xAxisSourceMetric": "dim_ai_adoption",
+    "yAxisSourceMetric": "dim_operating_model",
+    "quadrantRules": [
+      {
+        "name": "AI Adoption Without Structure",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "High AI adoption but immature operating model. Risk of fragmented AI implementations.",
+        "recommendedActions": ["Define AI center of excellence", "Establish AI roles and responsibilities", "Create AI governance committee"]
+      },
+      {
+        "name": "AI-Native Organization",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "Deep AI adoption with a mature operating model. Highly competitive position.",
+        "recommendedActions": ["Continuously evolve AI operating model", "Develop AI talent pipeline", "Lead industry transformation"]
+      },
+      {
+        "name": "Organizational Inertia",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Limited AI adoption and immature operating model. Significant transformation required.",
+        "recommendedActions": ["Change management programs", "AI literacy training", "Executive sponsorship for AI"]
+      },
+      {
+        "name": "Structured for Scale",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Good operating model but limited AI depth. Well-positioned to scale AI rapidly.",
+        "recommendedActions": ["Activate existing structure for AI delivery", "Fast-track AI adoption", "Run AI sprints across functions"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "fw_engineering_velocity",
+    "name": "Engineering Velocity vs AI Productivity",
+    "description": "Measures whether AI tools are translating into measurable engineering velocity improvements.",
+    "xAxisName": "AI Tool Adoption",
+    "yAxisName": "Engineering Velocity",
+    "xAxisSourceMetric": "dim_ai_adoption",
+    "yAxisSourceMetric": "dim_eng_productivity",
+    "quadrantRules": [
+      {
+        "name": "Tools Without Velocity",
+        "xMin": 51, "xMax": 100, "yMin": 0, "yMax": 50,
+        "interpretation": "AI tools adopted but engineering velocity gains not materializing. Check process and culture.",
+        "recommendedActions": ["Audit AI tool utilization", "Address process bottlenecks", "Measure AI-assisted output"]
+      },
+      {
+        "name": "High Performance Engineering",
+        "xMin": 51, "xMax": 100, "yMin": 51, "yMax": 100,
+        "interpretation": "Strong AI tool adoption translating to high engineering velocity. Competitive engineering moat.",
+        "recommendedActions": ["Scale best practices", "Invest in AI-native SDLC", "Measure and publish engineering metrics"]
+      },
+      {
+        "name": "Legacy Engineering",
+        "xMin": 0, "xMax": 50, "yMin": 0, "yMax": 50,
+        "interpretation": "Low AI tool adoption and low velocity. Transformation of engineering function needed.",
+        "recommendedActions": ["Deploy AI coding assistants", "Modernize CI/CD", "Adopt agentic testing and review"]
+      },
+      {
+        "name": "Velocity Without AI",
+        "xMin": 0, "xMax": 50, "yMin": 51, "yMax": 100,
+        "interpretation": "Good velocity through traditional means, limited AI tools. Risk of falling behind.",
+        "recommendedActions": ["Introduce AI coding tools", "Run AI velocity sprints", "Benchmark against AI-native teams"]
+      }
+    ],
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  }
+]

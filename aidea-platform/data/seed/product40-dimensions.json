@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dim_ai_adoption",
+    "name": "AI Adoption Maturity",
+    "description": "Measures how systematically and pervasively AI is embedded in the organization's products, processes, and decision-making.",
+    "weight": 0.18,
+    "displayOrder": 1,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_eng_productivity",
+    "name": "Engineering Productivity Maturity",
+    "description": "Measures the extent to which AI-native engineering practices have transformed software development velocity, quality, and operations.",
+    "weight": 0.14,
+    "displayOrder": 2,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_intelligent_ops",
+    "name": "Intelligent Operations Maturity",
+    "description": "Measures how deeply AI is embedded in operational processes.",
+    "weight": 0.14,
+    "displayOrder": 3,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_platformization",
+    "name": "Platformization Readiness",
+    "description": "Measures the organization's readiness to build, deliver, and monetize AI-native platform capabilities.",
+    "weight": 0.12,
+    "displayOrder": 4,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_commercial_model",
+    "name": "Commercial Model Evolution",
+    "description": "Measures how AI is reshaping the organization's go-to-market, pricing, and revenue model.",
+    "weight": 0.12,
+    "displayOrder": 5,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_business_resilience",
+    "name": "Business Model Resilience",
+    "description": "Measures the organization's ability to withstand and adapt to AI-driven industry disruption.",
+    "weight": 0.10,
+    "displayOrder": 6,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_data_knowledge",
+    "name": "Data and Knowledge Readiness",
+    "description": "Measures the quality, accessibility, and governance of the organization's data and knowledge assets.",
+    "weight": 0.08,
+    "displayOrder": 7,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_security_governance",
+    "name": "Security and Governance Maturity",
+    "description": "Measures the organization's AI security posture and responsible AI governance.",
+    "weight": 0.06,
+    "displayOrder": 8,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "dim_operating_model",
+    "name": "Operating Model Maturity",
+    "description": "Measures how the organization's structure, roles, and ways of working have evolved to support AI-native transformation.",
+    "weight": 0.06,
+    "displayOrder": 9,
+    "version": "1.0.0",
+    "status": "ACTIVE",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "band_p10",
+    "name": "Product 1.0",
+    "minScore": 0,
+    "maxScore": 25,
+    "description": "Traditional, manual-heavy, fragmented operations. AI is discussed but not systematically adopted.",
+    "recommendedNarrative": "Your organization is at an early stage of AI adoption. Foundational data infrastructure, process automation, and AI literacy programs should be prioritized before attempting advanced AI initiatives.",
+    "version": "1.0.0",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "band_p20",
+    "name": "Product 2.0",
+    "minScore": 26,
+    "maxScore": 50,
+    "description": "Digitally enabled but not AI-native. Cloud adoption and agile practices underway. AI used in isolated pockets.",
+    "recommendedNarrative": "Your organization has digital foundations but lacks systematic AI adoption. Focus on scaling AI pilots to production, building data platforms, and creating cross-functional AI delivery capabilities.",
+    "version": "1.0.0",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "band_p30",
+    "name": "Product 3.0",
+    "minScore": 51,
+    "maxScore": 75,
+    "description": "Cloud/SaaS/agile mature with selective AI adoption. Some AI in production; not yet systematic or platform-wide.",
+    "recommendedNarrative": "Your organization has meaningful AI capabilities. The focus should shift to platform-wide AI embedding, agentic workflows, and monetizing AI-native product differentiation.",
+    "version": "1.0.0",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "band_p40",
+    "name": "Product 4.0",
+    "minScore": 76,
+    "maxScore": 100,
+    "description": "AI-native, agentic, platformized and intelligently operated. AI is embedded in core products, operations, and business model.",
+    "recommendedNarrative": "Your organization is at the AI-native frontier. Focus on deepening AI moats, expanding platform ecosystem plays, and leading industry transformation narratives.",
+    "version": "1.0.0",
+    "createdBy": "system",
+    "createdAt": "2026-01-01T00:00:00Z"
+  }
+]
