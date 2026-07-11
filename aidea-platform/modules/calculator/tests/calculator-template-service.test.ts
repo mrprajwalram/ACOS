@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getCalculatorTemplateByIdMock = vi.fn();
+const getAllCalculatorTemplatesMock = vi.fn();
 vi.mock('@/modules/knowledge-repository/service/content-service', () => ({
   getCalculatorTemplateById: (...args: unknown[]) => getCalculatorTemplateByIdMock(...args),
-  getAllCalculatorTemplates: vi.fn(),
+  getAllCalculatorTemplates: (...args: unknown[]) => getAllCalculatorTemplatesMock(...args),
 }));
 
-const { runCalculator, CalculatorValidationError } = await import(
+const { runCalculator, listCalculatorTemplates, CalculatorValidationError } = await import(
   '@/modules/calculator/service/calculator-template-service'
 );
 
@@ -73,5 +74,98 @@ describe('calculator-template-service', () => {
 
     expect(result.outputsJson.step1Result).toBe(200);
     expect(result.outputsJson.step2Result).toBe(210);
+  });
+
+  it('runCalculator preserves the caller-supplied currency on the result', async () => {
+    getCalculatorTemplateByIdMock.mockResolvedValue(roiTemplate);
+
+    const result = await runCalculator(
+      'calc_roi_standard',
+      { totalInvestment: 500000, annualBenefit: 200000, projectDurationYears: 3 },
+      'INR',
+    );
+
+    expect(result.currency).toBe('INR');
+  });
+
+  it('runCalculator defaults confidenceLevel to 0.7', async () => {
+    getCalculatorTemplateByIdMock.mockResolvedValue(roiTemplate);
+
+    const result = await runCalculator(
+      'calc_roi_standard',
+      { totalInvestment: 500000, annualBenefit: 200000, projectDurationYears: 3 },
+      'USD',
+    );
+
+    expect(result.confidenceLevel).toBe(0.7);
+  });
+
+  it('an optional field with no default and no provided value resolves to 0', async () => {
+    getCalculatorTemplateByIdMock.mockResolvedValue({
+      id: 'calc_optional_no_default',
+      inputsSchemaJson: {
+        base: { type: 'number', label: 'Base', required: true },
+        // Optional, no `default`, and intentionally omitted from assumptions below —
+        // exercises the final `else` branch in the variables-building loop (line 71).
+        optionalMultiplier: { type: 'number', label: 'Optional Multiplier', required: false },
+      },
+      formulaJson: { result: 'base + optionalMultiplier' },
+    });
+
+    const result = await runCalculator('calc_optional_no_default', { base: 100 }, 'USD');
+
+    // optionalMultiplier had no provided value and no numeric default, so it falls back to 0.
+    expect(result.outputsJson.result).toBe(100);
+  });
+
+  it('listCalculatorTemplates maps raw DB rows into the domain-typed template shape', async () => {
+    getAllCalculatorTemplatesMock.mockResolvedValue([
+      {
+        id: 'calc_roi_standard',
+        name: 'Standard ROI',
+        type: 'roi',
+        inputsSchemaJson: { totalInvestment: { type: 'currency', label: 'Total Investment', required: true } },
+        formulaJson: { roi: 'totalInvestment' },
+        assumptionsJson: ['assumption 1'],
+        outputSchemaJson: { roi: { type: 'percentage', label: 'ROI' } },
+        version: '1.0.0',
+      },
+      {
+        id: 'calc_payback',
+        name: 'Payback Period',
+        type: 'payback',
+        inputsSchemaJson: { cost: { type: 'currency', label: 'Cost', required: true } },
+        formulaJson: { paybackMonths: 'cost' },
+        assumptionsJson: [],
+        outputSchemaJson: { paybackMonths: { type: 'number', label: 'Payback Months' } },
+        version: '2.0.0',
+      },
+    ]);
+
+    const result = await listCalculatorTemplates();
+
+    expect(getAllCalculatorTemplatesMock).toHaveBeenCalledTimes(1);
+    expect(result).toEqual([
+      {
+        id: 'calc_roi_standard',
+        name: 'Standard ROI',
+        type: 'roi',
+        inputsSchema: { totalInvestment: { type: 'currency', label: 'Total Investment', required: true } },
+        formula: { roi: 'totalInvestment' },
+        assumptions: ['assumption 1'],
+        outputSchema: { roi: { type: 'percentage', label: 'ROI' } },
+        version: '1.0.0',
+      },
+      {
+        id: 'calc_payback',
+        name: 'Payback Period',
+        type: 'payback',
+        inputsSchema: { cost: { type: 'currency', label: 'Cost', required: true } },
+        formula: { paybackMonths: 'cost' },
+        assumptions: [],
+        outputSchema: { paybackMonths: { type: 'number', label: 'Payback Months' } },
+        version: '2.0.0',
+      },
+    ]);
   });
 });

@@ -7,9 +7,17 @@ const ratelimit = new Ratelimit({
   prefix: '@aidea/ai-generation',
 });
 
+export class RateLimitError extends Error {
+  readonly code = 'RATE_LIMITED';
+  constructor(remaining: number, reset: number) {
+    super(`Rate limit exceeded. ${remaining} calls remaining. Resets at ${new Date(reset).toISOString()}`);
+    this.name = 'RateLimitError';
+  }
+}
+
 export async function checkAiRateLimit(identifier: string): Promise<void> {
   const { success, remaining, reset } = await ratelimit.limit(identifier);
   if (!success) {
-    throw new Error(`RATE_LIMITED: ${remaining} calls remaining. Resets at ${new Date(reset).toISOString()}`);
+    throw new RateLimitError(remaining, reset);
   }
 }

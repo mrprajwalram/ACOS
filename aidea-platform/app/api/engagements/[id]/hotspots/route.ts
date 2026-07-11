@@ -6,6 +6,19 @@ import { hotspotService } from '@/modules/hotspots-whitespaces/service/hotspot-s
 
 type RouteParams = { params: Promise<{ id: string }> };
 
+export async function GET(_req: NextRequest, { params }: RouteParams) {
+  try {
+    const ctx = await checkApiAuth('read', 'aiArtifact');
+    const { id: engagementId } = await params;
+
+    const analysis = await hotspotService.getLatestAnalysis(engagementId, ctx.tenantId);
+
+    return apiSuccess({ analysis });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
 export async function POST(_req: NextRequest, { params }: RouteParams) {
   try {
     const ctx = await checkApiAuth('create', 'aiArtifact');

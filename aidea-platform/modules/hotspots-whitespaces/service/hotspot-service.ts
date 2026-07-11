@@ -1,6 +1,7 @@
 import { and, desc, eq } from 'drizzle-orm';
 
 import { runHotspotsWhitespacesAgent } from '@/lib/agents/hotspots-whitespaces/run';
+import { checkAiRateLimit } from '@/lib/ai/rate-limit';
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
 import { getDb } from '@/lib/db';
@@ -65,6 +66,7 @@ export const hotspotService = {
    */
   async generateHotspotsAnalysis(engagementId: string, ctx: AuthContext): Promise<HotspotsAnalysis> {
     assertCan(ctx.role, 'create', 'aiArtifact');
+    await checkAiRateLimit(ctx.userId);
 
     const [useCases, maturityScore, painPoints, engagement] = await Promise.all([
       useCaseRepository.getUseCasesForEngagement(engagementId, ctx.tenantId, { status: 'VALIDATED' }),

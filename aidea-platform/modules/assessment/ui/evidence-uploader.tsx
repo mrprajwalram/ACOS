@@ -6,9 +6,11 @@ import { Paperclip, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function EvidenceUploader({
+  engagementId,
   evidenceRefs,
   onChange,
 }: {
+  engagementId: string;
   evidenceRefs: string[];
   onChange: (refs: string[]) => void;
 }) {
@@ -22,6 +24,7 @@ export function EvidenceUploader({
     try {
       const formData = new FormData();
       formData.append('file', file);
+      formData.append('engagementId', engagementId);
       const res = await fetch('/api/upload/evidence', { method: 'POST', body: formData });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error?.message ?? 'Upload failed');

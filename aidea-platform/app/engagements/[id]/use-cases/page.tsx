@@ -10,6 +10,7 @@ import { valueChainService } from '@/modules/use-case-discovery/service/value-ch
 import { useCaseRepository } from '@/modules/use-case-discovery/repository/use-case-repository';
 import { ValueChainMap } from '@/modules/use-case-discovery/ui/value-chain-map';
 import { UseCaseList } from '@/modules/use-case-discovery/ui/use-case-list';
+import { WorkshopNotesForm } from '@/modules/workshop-input/ui/workshop-notes-form';
 
 import { GenerateUseCasesButton } from './generate-use-cases-button';
 
@@ -47,6 +48,7 @@ export default async function UseCasesPage({ params }: PageProps) {
       {maturityScore ? (
         <div className="space-y-6">
           {valueChainMap ? <ValueChainMap stages={valueChainMap.stages} /> : null}
+          <WorkshopNotesForm engagementId={id} />
           <UseCaseList useCases={useCases} />
         </div>
       ) : (

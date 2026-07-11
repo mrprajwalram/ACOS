@@ -29,6 +29,8 @@ type SurveyQuestion = {
 
 type AnswerState = Record<string, { rawResponse: unknown; comment?: string; evidenceRefs: string[] }>;
 
+type Guidance = { clarification: string; example_answer: string };
+
 const PAGE_SIZE = 5;
 
 export function SurveyRunner({
@@ -43,11 +45,14 @@ export function SurveyRunner({
   const [questions, setQuestions] = useState<SurveyQuestion[]>([]);
   const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(1);
+  const [persona, setPersona] = useState('OTHER');
   const [answers, setAnswers] = useState<AnswerState>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [guidance, setGuidance] = useState<Record<string, Guidance>>({});
+  const [guidanceLoading, setGuidanceLoading] = useState<string | null>(null);
 
   const loadPage = useCallback(async (targetPage: number) => {
     setLoading(true);
@@ -59,12 +64,38 @@ export function SurveyRunner({
       setQuestions(json.data.questions);
       setTotalPages(json.data.totalPages);
       setPage(json.data.currentPage);
+      setPersona(json.data.persona ?? 'OTHER');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load questions');
     } finally {
       setLoading(false);
     }
   }, [runId]);
+
+  async function getGuidance(q: SurveyQuestion) {
+    setGuidanceLoading(q.id);
+    try {
+      const res = await fetch('/api/agents/assessment-guidance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          run_id: runId,
+          persona,
+          question_text: q.questionText,
+          question_type: q.questionType,
+          guidance_text: q.guidanceText ?? undefined,
+          previous_response: answers[q.id]?.rawResponse,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error?.message ?? 'Failed to get guidance');
+      setGuidance((prev) => ({ ...prev, [q.id]: json.data.result }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to get guidance');
+    } finally {
+      setGuidanceLoading(null);
+    }
+  }
 
   useEffect(() => {
     void loadPage(1);
@@ -146,6 +177,27 @@ export function SurveyRunner({
               <Label className="text-base">{q.questionText}</Label>
               {q.guidanceText ? <p className="text-xs text-muted-foreground">{q.guidanceText}</p> : null}
 
+              <div>
+                <Button
+                  type="button"
+                  variant="link"
+                  size="sm"
+                  className="h-auto p-0 text-xs"
+                  disabled={guidanceLoading === q.id}
+                  onClick={() => void getGuidance(q)}
+                >
+                  {guidanceLoading === q.id ? 'Getting guidance…' : 'Get AI guidance'}
+                </Button>
+              </div>
+              {guidance[q.id] ? (
+                <div className="rounded-md bg-muted p-3 text-xs">
+                  <p>{guidance[q.id]!.clarification}</p>
+                  <p className="mt-1 italic text-muted-foreground">
+                    Example: {guidance[q.id]!.example_answer}
+                  </p>
+                </div>
+              ) : null}
+
               {q.questionType === 'LIKERT_1_5' ? (
                 <RadioGroup
                   value={String(answers[q.id]?.rawResponse ?? '')}
@@ -209,6 +261,7 @@ export function SurveyRunner({
 
               {q.evidenceRequired ? (
                 <EvidenceUploader
+                  engagementId={engagementId}
                   evidenceRefs={answers[q.id]?.evidenceRefs ?? []}
                   onChange={(refs) => setAnswer(q.id, { evidenceRefs: refs })}
                 />

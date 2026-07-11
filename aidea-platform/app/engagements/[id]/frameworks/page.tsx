@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { EmptyState } from '@/components/engagement/empty-state';
 import { engagementService } from '@/modules/engagement/service/engagement-service';
 import { frameworkRepository } from '@/modules/framework-library/repository/framework-repository';
+import { evaluateMissingFrameworks } from '@/modules/framework-library/service/framework-result-service';
 import { FrameworkResultsGrid } from '@/modules/framework-library/ui/framework-results-grid';
 import type { QuadrantPlacement } from '@/modules/framework-library/domain/types';
 import { getFrameworkById } from '@/modules/knowledge-repository/service/content-service';
@@ -21,6 +22,17 @@ export default async function FrameworksPage({ params }: PageProps) {
   if (!engagement) notFound();
 
   const hasMaturityScore = Boolean(await maturityRepository.getLatestMaturityScore(id, ctx.tenantId));
+
+  if (hasMaturityScore) {
+    // Best-effort — a slow/failed Bedrock-adjacent call should never break page load.
+    // (evaluateFramework itself is deterministic/no-AI, but keep this resilient anyway.)
+    try {
+      await evaluateMissingFrameworks(id, ctx);
+    } catch (err) {
+      console.error('[FrameworksPage] Auto-evaluation failed:', err);
+    }
+  }
+
   const resultRows = await frameworkRepository.getFrameworkResultsForEngagement(id, ctx.tenantId);
 
   const results: QuadrantPlacement[] = (

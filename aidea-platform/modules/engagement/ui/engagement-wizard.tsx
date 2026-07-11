@@ -38,6 +38,15 @@ type ExistingClient = { id: string; name: string; industry: string };
 
 type StakeholderDraft = { name: string; email: string; persona: string };
 
+type IntakeResult = {
+  engagement_brief: string;
+  company_archetype: string;
+  objectives: string[];
+  stakeholder_map: { name: string; role: string; persona: string }[];
+  initial_assumptions: string[];
+  recommended_assessment_pack: string;
+};
+
 export function EngagementWizard({
   clients,
   currentUserId,
@@ -46,7 +55,7 @@ export function EngagementWizard({
   currentUserId: string;
 }) {
   const router = useRouter();
-  const [step, setStep] = useState<'client' | 'details' | 'stakeholders'>('client');
+  const [step, setStep] = useState<'client' | 'details' | 'intake' | 'stakeholders'>('client');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,6 +69,12 @@ export function EngagementWizard({
     scope: '',
     objectives: '',
   });
+
+  const [engagementId, setEngagementId] = useState<string | null>(null);
+  const [creatingEngagement, setCreatingEngagement] = useState(false);
+
+  const [intakeLoading, setIntakeLoading] = useState(false);
+  const [intakeResult, setIntakeResult] = useState<IntakeResult | null>(null);
 
   const [stakeholders, setStakeholders] = useState<StakeholderDraft[]>([
     { name: '', email: '', persona: 'CTO' },
@@ -77,8 +92,16 @@ export function EngagementWizard({
     setStakeholders((rows) => rows.filter((_, i) => i !== index));
   }
 
-  async function handleSubmit() {
-    setSubmitting(true);
+  const objectivesList = details.objectives
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const resolvedClientName = clientMode === 'new' ? newClient.name : clients.find((c) => c.id === clientId)?.name ?? '';
+  const resolvedIndustry = clientMode === 'new' ? newClient.industry : clients.find((c) => c.id === clientId)?.industry ?? '';
+
+  async function handleCreateEngagement() {
+    setCreatingEngagement(true);
     setError(null);
     try {
       let resolvedClientId = clientId;
@@ -100,11 +123,6 @@ export function EngagementWizard({
         throw new Error('Select or create a client before creating the engagement');
       }
 
-      const objectives = details.objectives
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean);
-
       const engagementRes = await fetch('/api/engagements', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -113,16 +131,59 @@ export function EngagementWizard({
           name: details.name,
           engagementType: details.engagementType,
           scope: details.scope || undefined,
-          objectives: objectives.length ? objectives : ['Improve Product 4.0 maturity'],
+          objectives: objectivesList.length ? objectivesList : ['Improve Product 4.0 maturity'],
           leadConsultantId: currentUserId,
         }),
       });
       const engagementJson = await engagementRes.json();
       if (!engagementRes.ok) throw new Error(engagementJson.error?.message ?? 'Failed to create engagement');
       // API returns { data: { engagement } }
-      const engagementId = engagementJson.data?.engagement?.id ?? engagementJson.data?.id;
-      if (!engagementId) throw new Error('Engagement created but no id returned');
+      const newEngagementId = engagementJson.data?.engagement?.id ?? engagementJson.data?.id;
+      if (!newEngagementId) throw new Error('Engagement created but no id returned');
 
+      setEngagementId(newEngagementId);
+      setStep('intake');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong');
+    } finally {
+      setCreatingEngagement(false);
+    }
+  }
+
+  async function handleGetIntakeSummary() {
+    if (!engagementId) return;
+    setIntakeLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/agents/engagement-intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          engagement_id: engagementId,
+          client_name: resolvedClientName,
+          industry: resolvedIndustry,
+          company_profile: {},
+          engagement_objectives: objectivesList.join('. ') || details.scope || details.name,
+          stakeholder_list: stakeholders
+            .filter((s) => s.name)
+            .map((s) => ({ name: s.name, role: s.persona })),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error?.message ?? 'Failed to get intake summary');
+      setIntakeResult(json.data.result);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to get intake summary');
+    } finally {
+      setIntakeLoading(false);
+    }
+  }
+
+  async function handleSubmit() {
+    if (!engagementId) return;
+    setSubmitting(true);
+    setError(null);
+    try {
       const validStakeholders = stakeholders.filter((s) => s.name && s.email);
       if (validStakeholders.length > 0) {
         const stakeholderRes = await fetch(`/api/engagements/${engagementId}/stakeholders`, {
@@ -147,10 +208,11 @@ export function EngagementWizard({
 
   return (
     <Tabs value={step} onValueChange={(v) => setStep(v as typeof step)} className="max-w-2xl space-y-6">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="grid w-full grid-cols-4">
         <TabsTrigger value="client">1. Client</TabsTrigger>
         <TabsTrigger value="details">2. Engagement</TabsTrigger>
-        <TabsTrigger value="stakeholders">3. Stakeholders</TabsTrigger>
+        <TabsTrigger value="intake" disabled={!engagementId}>3. AI Intake</TabsTrigger>
+        <TabsTrigger value="stakeholders" disabled={!engagementId}>4. Stakeholders</TabsTrigger>
       </TabsList>
 
       {error ? <p className="text-sm text-destructive" role="alert">{error}</p> : null}
@@ -231,9 +293,48 @@ export function EngagementWizard({
           <Button variant="outline" onClick={() => setStep('client')}>
             Back
           </Button>
-          <Button onClick={() => setStep('stakeholders')} disabled={!details.name}>
-            Next
+          <Button onClick={() => void handleCreateEngagement()} disabled={!details.name || creatingEngagement}>
+            {creatingEngagement ? 'Creating…' : 'Next'}
           </Button>
+        </div>
+      </TabsContent>
+
+      <TabsContent value="intake" className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Optionally generate an AI-assisted intake summary from what you've entered so far.
+        </p>
+        <Button variant="outline" onClick={() => void handleGetIntakeSummary()} disabled={intakeLoading}>
+          {intakeLoading ? 'Generating…' : 'Generate Intake Summary'}
+        </Button>
+
+        {intakeResult ? (
+          <div className="space-y-3 rounded-lg border p-4 text-sm">
+            <div>
+              <p className="font-medium">Engagement Brief</p>
+              <p className="text-muted-foreground">{intakeResult.engagement_brief}</p>
+            </div>
+            <div>
+              <p className="font-medium">Company Archetype</p>
+              <p className="text-muted-foreground">{intakeResult.company_archetype}</p>
+            </div>
+            <div>
+              <p className="font-medium">Objectives</p>
+              <ul className="list-inside list-disc text-muted-foreground">
+                {intakeResult.objectives.map((o, i) => <li key={i}>{o}</li>)}
+              </ul>
+            </div>
+            <div>
+              <p className="font-medium">Recommended Assessment Pack</p>
+              <p className="text-muted-foreground">{intakeResult.recommended_assessment_pack}</p>
+            </div>
+          </div>
+        ) : null}
+
+        <div className="flex gap-2 pt-4">
+          <Button variant="outline" onClick={() => setStep('details')}>
+            Back
+          </Button>
+          <Button onClick={() => setStep('stakeholders')}>Next</Button>
         </div>
       </TabsContent>
 
@@ -275,11 +376,11 @@ export function EngagementWizard({
         </Button>
 
         <div className="flex gap-2 pt-4">
-          <Button variant="outline" onClick={() => setStep('details')}>
+          <Button variant="outline" onClick={() => setStep('intake')}>
             Back
           </Button>
           <Button onClick={handleSubmit} disabled={submitting}>
-            {submitting ? 'Creating…' : 'Create Engagement'}
+            {submitting ? 'Saving…' : 'Finish'}
           </Button>
         </div>
       </TabsContent>

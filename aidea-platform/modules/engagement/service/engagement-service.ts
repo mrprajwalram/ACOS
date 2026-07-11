@@ -2,6 +2,7 @@ import type { z } from 'zod';
 
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
+import { inviteOrgMember } from '@/lib/auth/invite';
 import { logAuditEvent } from '@/lib/utils/audit';
 
 import type {
@@ -156,6 +157,17 @@ export const engagementService = {
       ctx.tenantId,
       input.stakeholders.map((s) => ({ ...s, status: 'INVITED' as const })),
     );
+
+    // Clerk delivers the invite email itself. Best-effort — a failed invite
+    // (duplicate, rate limit) should not block stakeholder creation.
+    await Promise.all(
+      created.map((s) =>
+        inviteOrgMember(ctx.tenantId, s.email, 'CLIENT_STAKEHOLDER', ctx.userId).catch((err) => {
+          console.error(`[Stakeholder Invite] Failed to invite ${s.email}:`, err);
+        }),
+      ),
+    );
+
     await logAuditEvent({
       action: 'STAKEHOLDER_ADDED',
       entityType: 'engagement',

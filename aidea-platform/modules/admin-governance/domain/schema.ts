@@ -1,16 +1,27 @@
 import { z } from 'zod';
 
+const USER_ROLE_VALUES = [
+  'PLATFORM_ADMIN',
+  'CONSULTANT',
+  'REVIEWER',
+  'ENGAGEMENT_MANAGER',
+  'CLIENT_ADMIN',
+  'CLIENT_STAKEHOLDER',
+  'VIEWER',
+] as const;
+
 export const UpdateUserRoleSchema = z.object({
   userId: z.string().min(1),
-  role: z.enum([
-    'PLATFORM_ADMIN',
-    'CONSULTANT',
-    'REVIEWER',
-    'ENGAGEMENT_MANAGER',
-    'CLIENT_ADMIN',
-    'CLIENT_STAKEHOLDER',
-    'VIEWER',
-  ]),
+  role: z.enum(USER_ROLE_VALUES),
+});
+
+export const InviteUserSchema = z.object({
+  email: z.string().email(),
+  role: z.enum(USER_ROLE_VALUES),
+});
+
+export const UpdateUserStatusSchema = z.object({
+  status: z.enum(['ACTIVE', 'INACTIVE', 'SUSPENDED']),
 });
 
 export const AuditLogFilterSchema = z.object({

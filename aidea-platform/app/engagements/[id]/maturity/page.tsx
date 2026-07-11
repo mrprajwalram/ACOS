@@ -10,6 +10,7 @@ import { engagementService } from '@/modules/engagement/service/engagement-servi
 import { getDimensionsByTemplateId } from '@/modules/knowledge-repository/service/content-service';
 import type { MaturityScoreResult } from '@/modules/maturity-index/domain/types';
 import { maturityRepository } from '@/modules/maturity-index/repository/maturity-repository';
+import { personaDivergenceFromRow } from '@/modules/maturity-index/service/scoring-service';
 import { DimensionScoreGrid } from '@/modules/maturity-index/ui/dimension-score-grid';
 import { MaturityScoreCard } from '@/modules/maturity-index/ui/maturity-score-card';
 
@@ -40,7 +41,7 @@ export default async function MaturityPage({ params }: PageProps) {
       })),
       personaScores: scoreRow.personaScoresJson,
       confidenceScore: scoreRow.confidenceScore,
-      personaDivergence: [],
+      personaDivergence: personaDivergenceFromRow(scoreRow.dimensionScoresJson, scoreRow.personaScoresJson),
       ...(scoreRow.benchmarkComparisonJson
         ? {
             benchmarkComparison: scoreRow.benchmarkComparisonJson as NonNullable<

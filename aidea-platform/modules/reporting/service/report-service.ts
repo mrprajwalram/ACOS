@@ -14,6 +14,7 @@ import { frameworkRepository } from '@/modules/framework-library/repository/fram
 import type { QuadrantPlacement } from '@/modules/framework-library/domain/types';
 import { maturityRepository } from '@/modules/maturity-index/repository/maturity-repository';
 import type { MaturityScoreResult } from '@/modules/maturity-index/domain/types';
+import { personaDivergenceFromRow } from '@/modules/maturity-index/service/scoring-service';
 
 import type { DashboardData, GeneratedReport, ReportSection, ReportType } from '../domain/types';
 import { reportRepository } from '../repository/report-repository';
@@ -153,7 +154,7 @@ export async function getDashboardData(engagementId: string, ctx: AuthContext): 
         })),
         personaScores: latestScoreRow.personaScoresJson,
         confidenceScore: latestScoreRow.confidenceScore,
-        personaDivergence: [],
+        personaDivergence: personaDivergenceFromRow(latestScoreRow.dimensionScoresJson, latestScoreRow.personaScoresJson),
         ...(benchmarkComparisonFromRow ? { benchmarkComparison: benchmarkComparisonFromRow } : {}),
         calculationVersion: latestScoreRow.calculationVersion,
       }

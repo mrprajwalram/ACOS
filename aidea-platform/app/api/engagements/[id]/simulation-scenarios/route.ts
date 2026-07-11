@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 
 import { checkApiAuth } from '@/lib/auth/with-auth';
+import { checkAiRateLimit } from '@/lib/ai/rate-limit';
 import { apiSuccess, handleApiError } from '@/lib/utils/api-response';
 import { inngest } from '@/lib/workflow/inngest';
 import { CreateSimulationScenarioSchema } from '@/modules/simulator/domain/schema';
@@ -24,6 +25,7 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const ctx = await checkApiAuth('create', 'simulationScenario');
+    await checkAiRateLimit(ctx.userId);
     const { id: engagementId } = await params;
     const body = CreateSimulationScenarioSchema.parse(await req.json());
 

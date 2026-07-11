@@ -5,6 +5,8 @@ import type { AuthContext } from '@/lib/auth';
 const auditMock = vi.fn();
 vi.mock('@/lib/utils/audit', () => ({ logAuditEvent: (...args: unknown[]) => auditMock(...args) }));
 
+vi.mock('@/lib/ai/rate-limit', () => ({ checkAiRateLimit: vi.fn().mockResolvedValue(undefined) }));
+
 const sendMock = vi.fn();
 vi.mock('@/lib/workflow/inngest', () => ({ inngest: { send: (...args: unknown[]) => sendMock(...args) } }));
 

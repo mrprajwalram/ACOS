@@ -2,6 +2,7 @@ import { and, desc, eq } from 'drizzle-orm';
 
 import { aiArtifacts } from '@/db/schema';
 import { runPrioritizationAgent } from '@/lib/agents/prioritization/run';
+import { checkAiRateLimit } from '@/lib/ai/rate-limit';
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
 import { getDb } from '@/lib/db';
@@ -95,6 +96,7 @@ export const prioritizationService = {
    */
   async generatePortfolioNarrative(engagementId: string, ctx: AuthContext): Promise<PriorityPortfolio> {
     assertCan(ctx.role, 'create', 'aiArtifact');
+    await checkAiRateLimit(ctx.userId);
 
     const scoredRows = await useCaseScoreRepository.listForEngagement(engagementId, ctx.tenantId);
     if (scoredRows.length === 0) throw new NoScoresError();

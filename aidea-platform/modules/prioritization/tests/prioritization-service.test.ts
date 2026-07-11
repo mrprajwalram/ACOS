@@ -6,6 +6,8 @@ import { DEFAULT_SCORING_WEIGHTS } from '@/modules/prioritization/domain/types';
 const auditMock = vi.fn();
 vi.mock('@/lib/utils/audit', () => ({ logAuditEvent: (...args: unknown[]) => auditMock(...args) }));
 
+vi.mock('@/lib/ai/rate-limit', () => ({ checkAiRateLimit: vi.fn().mockResolvedValue(undefined) }));
+
 const selectMock = vi.fn();
 vi.mock('@/lib/db', () => ({
   getDb: () => ({ select: selectMock }),
@@ -88,6 +90,26 @@ describe('prioritization-service', () => {
     expect(result.priorityBand).toBe('QUICK_WIN');
   });
 
+  it('scoreUseCaseSync respects a custom weights override, changing the weightedScore', () => {
+    const defaultResult = scoreUseCaseSync(highScoreCriteria);
+
+    // Zero out marginImprovement and techReadiness and move their weight into
+    // executionComplexity — still sums to 1.0, but heavily overweights complexity.
+    const customWeights = {
+      ...DEFAULT_SCORING_WEIGHTS,
+      marginImprovement: 0,
+      techReadiness: 0,
+      executionComplexity: 0.24,
+    };
+    expect(Object.values(customWeights).reduce((a, b) => a + b, 0)).toBeCloseTo(1.0, 5);
+
+    const customResult = scoreUseCaseSync(highScoreCriteria, customWeights);
+
+    // Prove the override actually changes the outcome, not just that it runs without throwing.
+    expect(customResult.weightedScore).not.toBe(defaultResult.weightedScore);
+    expect(customResult.weightedScore).toBeCloseTo(82.4, 2);
+  });
+
   it('high complexity + moderate (not "high") value becomes FOUNDATION, not STRATEGIC_BET (band boundary: complexityOk gate)', () => {
     // businessValue=6 keeps `valueHigh` false (threshold is >=7), so STRATEGIC_BET's gate
     // fails even though the overall score clears 60 — this isolates the complexity gate
@@ -110,6 +132,17 @@ describe('prioritization-service', () => {
 
   it('assignPriorityBand: score below 40 is always DEFER regardless of complexity', () => {
     expect(assignPriorityBand(35, { ...lowScoreCriteria, executionComplexity: 9 })).toBe('DEFER');
+  });
+
+  it('assignPriorityBand: STRATEGIC_BET is reached via the valueHigh gate even when the QUICK_WIN gate would otherwise pass on score alone', () => {
+    // score (75) clears the QUICK_WIN score threshold (>=70) and dataReady is satisfied
+    // (dataReadiness=8 >= 6), but executionComplexity=9 fails complexityOk (<=5), so the
+    // QUICK_WIN gate (score>=70 && complexityOk && dataReady) is false as a whole. This
+    // isolates STRATEGIC_BET's own gate (score>=60 && valueHigh, businessValue=8>=7) from
+    // being confused with QUICK_WIN, calling assignPriorityBand directly to avoid any
+    // floating-point boundary flakiness from scoreUseCaseSync's weighted-score math.
+    const criteria = { ...highScoreCriteria, businessValue: 8, executionComplexity: 9 };
+    expect(assignPriorityBand(75, criteria)).toBe('STRATEGIC_BET');
   });
 
   it('scoreUseCase requires CONSULTANT+ permission', async () => {
@@ -164,5 +197,32 @@ describe('prioritization-service', () => {
     expect(result.scoredUseCases[0]?.rationale).toBe('Great ROI');
     expect(result.deferred).toHaveLength(1);
     expect(result.quickWins).toHaveLength(0);
+  });
+
+  describe('getLatestNarrative', () => {
+    function mockSelectChain(rows: unknown[]) {
+      const limitMock = vi.fn().mockResolvedValue(rows);
+      const orderByMock = vi.fn().mockReturnValue({ limit: limitMock });
+      const whereMock = vi.fn().mockReturnValue({ orderBy: orderByMock });
+      const fromMock = vi.fn().mockReturnValue({ where: whereMock });
+      selectMock.mockReturnValue({ from: fromMock });
+      return { limitMock, orderByMock, whereMock, fromMock };
+    }
+
+    it('returns null when no prioritization artifact exists', async () => {
+      mockSelectChain([]);
+
+      const result = await prioritizationService.getLatestNarrative('eng_1', 'tenant_1');
+
+      expect(result).toBeNull();
+    });
+
+    it('returns the portfolio_narrative from the latest artifact row', async () => {
+      mockSelectChain([{ outputJson: { portfolio_narrative: 'Latest narrative text' } }]);
+
+      const result = await prioritizationService.getLatestNarrative('eng_1', 'tenant_1');
+
+      expect(result).toBe('Latest narrative text');
+    });
   });
 });

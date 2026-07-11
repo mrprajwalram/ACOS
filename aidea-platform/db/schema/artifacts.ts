@@ -21,6 +21,9 @@ export const artifactTypeEnum = pgEnum('artifact_type', [
   'SIMULATION',
   'BLUEPRINT',
   'REPORT',
+  'ORCHESTRATION',
+  'ENGAGEMENT_INTAKE',
+  'ASSESSMENT_GUIDANCE',
 ]);
 
 export const aiArtifacts = pgTable(

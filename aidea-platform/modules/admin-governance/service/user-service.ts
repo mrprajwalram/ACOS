@@ -5,10 +5,11 @@ import { users } from '@/db/schema';
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
 import { assertTenantOwnership } from '@/lib/auth/tenant';
+import { inviteOrgMember } from '@/lib/auth/invite';
 import { getDb } from '@/lib/db';
 import { logAuditEvent } from '@/lib/utils/audit';
 
-import type { UpdateUserRoleSchema } from '../domain/schema';
+import type { InviteUserSchema, UpdateUserRoleSchema, UpdateUserStatusSchema } from '../domain/schema';
 import type { UserSummary } from '../domain/types';
 
 export class UserNotFoundError extends Error {
@@ -59,4 +60,50 @@ export async function updateUserRole(input: z.infer<typeof UpdateUserRoleSchema>
   return updated!;
 }
 
-export const userService = { listUsers, updateUserRole };
+/**
+ * A DB `users` row can't be pre-created — `clerkUserId` is NOT NULL/UNIQUE and no
+ * account exists yet. "Creating" a user means sending a Clerk org invitation; the DB
+ * row is created later by `ensureProvisioned` when the invite is accepted.
+ */
+export async function inviteUser(input: z.infer<typeof InviteUserSchema>, ctx: AuthContext) {
+  assertCan(ctx.role, 'manage', 'user');
+  await inviteOrgMember(ctx.tenantId, input.email, input.role, ctx.userId);
+  await logAuditEvent({
+    action: 'USER_CREATED',
+    entityType: 'user',
+    entityId: input.email,
+    ctx,
+    after: { email: input.email, role: input.role },
+  });
+}
+
+export async function updateUserStatus(
+  userId: string,
+  input: z.infer<typeof UpdateUserStatusSchema>,
+  ctx: AuthContext,
+) {
+  assertCan(ctx.role, 'update', 'user');
+  const db = getDb();
+  const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
+  if (!user) throw new UserNotFoundError(userId);
+  assertTenantOwnership(user.tenantId, ctx, 'user', userId);
+
+  const [updated] = await db
+    .update(users)
+    .set({ status: input.status, updatedAt: new Date() })
+    .where(and(eq(users.id, userId), eq(users.tenantId, ctx.tenantId)))
+    .returning();
+
+  await logAuditEvent({
+    action: 'USER_STATUS_CHANGED',
+    entityType: 'user',
+    entityId: userId,
+    ctx,
+    before: { status: user.status },
+    after: { status: input.status },
+  });
+
+  return updated!;
+}
+
+export const userService = { listUsers, updateUserRole, inviteUser, updateUserStatus };

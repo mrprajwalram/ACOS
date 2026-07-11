@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { NextRequest } from 'next/server';
 
 import { checkApiAuth } from '@/lib/auth/with-auth';
+import { checkAiRateLimit } from '@/lib/ai/rate-limit';
 import { apiSuccess, handleApiError } from '@/lib/utils/api-response';
 import { inngest } from '@/lib/workflow/inngest';
 import { useCaseRepository } from '@/modules/use-case-discovery/repository/use-case-repository';
@@ -17,6 +18,7 @@ type RouteParams = { params: Promise<{ id: string }> };
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const ctx = await checkApiAuth('create', 'businessCase');
+    await checkAiRateLimit(ctx.userId);
     const { id: useCaseId } = await params;
     const { calculatorTemplateId, assumptions } = GenerateBusinessCaseSchema.parse(await req.json());
 

@@ -155,4 +155,30 @@ export function detectPersonaDivergence(
   });
 }
 
-export const scoringService = { calculateMaturityScore, assignMaturityBand, detectPersonaDivergence };
+/**
+ * Recomputes persona divergence from a persisted maturity_scores row's JSON
+ * columns. Both dimensionScoresJson and personaScoresJson are already stored,
+ * so no schema change or backfill is needed — just don't hardcode `[]`.
+ */
+export function personaDivergenceFromRow(
+  dimensionScoresJson: Record<string, number>,
+  personaScoresJson: Record<string, Record<string, number>>,
+): PersonaDivergence[] {
+  const dimensionScores: DimensionScoreResult[] = Object.entries(dimensionScoresJson).map(
+    ([dimensionId, normalizedScore]) => ({
+      dimensionId,
+      dimensionName: dimensionId,
+      dimensionWeight: 0,
+      rawScore: normalizedScore / LIKERT_NORMALIZER,
+      normalizedScore,
+    }),
+  );
+  return detectPersonaDivergence(dimensionScores, personaScoresJson);
+}
+
+export const scoringService = {
+  calculateMaturityScore,
+  assignMaturityBand,
+  detectPersonaDivergence,
+  personaDivergenceFromRow,
+};

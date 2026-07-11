@@ -2,10 +2,16 @@ import { notFound } from 'next/navigation';
 
 import { resolveAuthContext } from '@/lib/auth';
 import { EngagementBreadcrumb } from '@/components/layout/engagement-breadcrumb';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { runOrchestratorAgent } from '@/lib/agents/orchestrator/run';
+import type { OrchestratorInput } from '@/lib/agents/orchestrator/schema';
 import { assessmentRunService } from '@/modules/assessment/service/assessment-run-service';
+import { blueprintRepository } from '@/modules/blueprint/repository/blueprint-repository';
 import { engagementService } from '@/modules/engagement/service/engagement-service';
 import { EngagementDetail, type ArtifactCardState } from '@/modules/engagement/ui/engagement-detail';
+import { OrchestratorAdvisory } from '@/modules/engagement/ui/orchestrator-advisory';
 import { reportService } from '@/modules/reporting/service/report-service';
+import { ExecutiveDashboard } from '@/modules/reporting/ui/executive-dashboard';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -16,9 +22,10 @@ export default async function EngagementHubPage({ params }: PageProps) {
   const engagement = await engagementService.getEngagement(id, ctx);
   if (!engagement) notFound();
 
-  const [runs, dashboard] = await Promise.all([
+  const [runs, dashboard, latestBlueprint] = await Promise.all([
     assessmentRunService.getAssessmentRunsForEngagement(id, ctx.tenantId),
     reportService.getDashboardData(id, ctx),
+    blueprintRepository.getLatestBlueprintForEngagement(id, ctx.tenantId),
   ]);
 
   const hasScoredRun = runs.some((r) => r.status === 'SCORED');
@@ -26,7 +33,7 @@ export default async function EngagementHubPage({ params }: PageProps) {
   const hasApprovedArtifact = dashboard.approvedArtifactCount > 0;
   const hasUseCases = dashboard.useCaseCount > 0;
   const hasScoredUseCases = dashboard.scoredUseCaseCount > 0;
-  const hasRoadmapItems = dashboard.roadmapItemCount > 0;
+  const hasApprovedBlueprint = latestBlueprint?.status === 'APPROVED';
 
   const cards: ArtifactCardState[] = [
     {
@@ -112,7 +119,7 @@ export default async function EngagementHubPage({ params }: PageProps) {
       title: 'Simulator',
       description: 'Model maturity uplift scenarios from roadmap initiatives',
       href: `/engagements/${id}/simulator`,
-      enabled: hasRoadmapItems,
+      enabled: hasApprovedBlueprint,
       disabledReason: 'Generate and approve a blueprint first',
     },
     {
@@ -125,16 +132,70 @@ export default async function EngagementHubPage({ params }: PageProps) {
     },
   ];
 
+  const currentPhase: OrchestratorInput['current_phase'] = !hasScoredRun
+    ? 'assessment'
+    : !hasMaturityScore
+      ? 'diagnosis'
+      : !hasUseCases
+        ? 'discovery'
+        : !hasScoredUseCases
+          ? 'prioritization'
+          : !hasApprovedBlueprint
+            ? 'blueprint'
+            : !hasApprovedArtifact
+              ? 'review'
+              : 'report';
+
+  const availableArtifacts = [
+    hasMaturityScore && 'maturity_score',
+    dashboard.frameworkResults.length > 0 && 'framework_results',
+    hasUseCases && 'use_case_portfolio',
+    hasScoredUseCases && 'use_case_scores',
+    dashboard.businessCaseCount > 0 && 'business_case',
+    dashboard.riskAnalysisCount > 0 && 'risk_analysis',
+    dashboard.blueprintCount > 0 && 'blueprint',
+    dashboard.simulationScenarioCount > 0 && 'simulation',
+  ].filter((a): a is string => Boolean(a));
+
+  // Best-effort — a slow/failed Bedrock call must never break hub page load.
+  let advisory = null;
+  try {
+    const { output } = await runOrchestratorAgent(
+      {
+        engagement_id: id,
+        current_phase: currentPhase,
+        user_action: 'viewed_engagement_hub',
+        available_artifacts: availableArtifacts,
+      },
+      { engagementId: id, tenantId: ctx.tenantId },
+    );
+    advisory = output;
+  } catch (err) {
+    console.error('[EngagementHubPage] Orchestrator advisory failed:', err);
+  }
+
   return (
     <div className="space-y-6">
       <EngagementBreadcrumb
         crumbs={[{ label: 'Engagements', href: '/engagements' }, { label: engagement.name }]}
       />
-      <EngagementDetail
-        engagement={engagement}
-        client={{ name: engagement.client?.name ?? 'Unknown', industry: engagement.client?.industry ?? 'OTHER' }}
-        cards={cards}
-      />
+      {advisory ? <OrchestratorAdvisory advisory={advisory} /> : null}
+      <Tabs defaultValue="modules">
+        <TabsList>
+          <TabsTrigger value="modules">Modules</TabsTrigger>
+          <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+        </TabsList>
+        <TabsContent value="modules">
+          <EngagementDetail
+            engagement={engagement}
+            client={{ name: engagement.client?.name ?? 'Unknown', industry: engagement.client?.industry ?? 'OTHER' }}
+            cards={cards}
+          />
+        </TabsContent>
+        <TabsContent value="dashboard">
+          <ExecutiveDashboard data={dashboard} />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 
 import { checkApiAuth } from '@/lib/auth/with-auth';
 import { can } from '@/lib/auth/permissions';
+import { isDemoMode } from '@/lib/auth/demo';
 import { apiError, apiSuccess, handleApiError } from '@/lib/utils/api-response';
 import { getAssessmentRun } from '@/modules/assessment/service/assessment-run-service';
 import { SaveResponsesSchema } from '@/modules/assessment/domain/schema';
@@ -36,6 +37,13 @@ export async function POST(req: NextRequest, { params }: RouteParams) {
 
     // Facilitator fallback: first assessment-required stakeholder (browser E2E / workshop).
     if (!target && canFacilitate) {
+      target = stakeholders.find((s) => s.assessmentRequired) ?? stakeholders[0];
+    }
+
+    // Demo fallback: when the role switcher is active and the presenter is playing
+    // a CLIENT_STAKEHOLDER persona, their real userId won't match any demo stakeholder.
+    // Use the first assessment-required stakeholder so the demo flow works end-to-end.
+    if (!target && isDemoMode()) {
       target = stakeholders.find((s) => s.assessmentRequired) ?? stakeholders[0];
     }
 

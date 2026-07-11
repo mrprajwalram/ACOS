@@ -1,9 +1,10 @@
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { getDb } from '@/db/index';
-import { users, tenants } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { users, tenants, stakeholders } from '@/db/schema';
+import { and, eq, isNull } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import type { UserRole } from './permissions';
+import { isDemoMode, getDemoRole } from './demo';
 
 export type AuthContext = {
   userId: string;
@@ -121,6 +122,19 @@ async function ensureProvisioned(
     throw new AuthError('TENANT_ACCESS_DENIED', 'Failed to provision user');
   }
 
+  // Link this brand-new user back to any stakeholder record awaiting them —
+  // stakeholders are invited by email before they have a Clerk account.
+  await db
+    .update(stakeholders)
+    .set({ userId: provisioned.id, status: 'ACTIVE' })
+    .where(
+      and(
+        eq(stakeholders.tenantId, orgId),
+        eq(stakeholders.email, email),
+        isNull(stakeholders.userId),
+      ),
+    );
+
   return {
     id: provisioned.id,
     tenantId: provisioned.tenantId,
@@ -142,11 +156,15 @@ export async function resolveAuthContext(): Promise<AuthContext> {
 
   const provisioned = await ensureProvisioned(clerkUserId, orgId, orgRole);
 
+  // In demo mode, allow the demo role cookie to override the DB role so the
+  // presenter can switch personas live without changing Clerk membership.
+  const demoRole = isDemoMode() ? await getDemoRole() : null;
+
   return {
     userId: provisioned.id,
     clerkUserId,
     tenantId: provisioned.tenantId,
-    role: provisioned.role,
+    role: demoRole ?? provisioned.role,
     orgId,
   };
 }

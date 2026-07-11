@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import { assessmentQuestions, assessmentResponses, assessmentRuns } from '@/db/schema';
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
+import { isDemoMode } from '@/lib/auth/demo';
 import { getDb } from '@/lib/db';
 import { logAuditEvent } from '@/lib/utils/audit';
 import { engagementRepository } from '@/modules/engagement/repository/engagement-repository';
@@ -102,7 +103,9 @@ export async function saveResponses(
     });
 
     const completion = await getCompletionStatus(runId, ctx.tenantId);
-    if (completion.completionRate >= 1) {
+    // In demo mode one submission is enough to advance — the presenter is
+    // playing all stakeholder roles sequentially via the role switcher.
+    if (completion.completionRate >= 1 || isDemoMode()) {
       await db.update(assessmentRuns).set({ status: 'SUBMITTED', updatedAt: now }).where(eq(assessmentRuns.id, runId));
     }
   }

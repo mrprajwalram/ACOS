@@ -6,6 +6,16 @@ import { logAuditEvent } from '@/lib/utils/audit';
 import { CreateClientSchema } from '@/modules/engagement/domain/schema';
 import { engagementService } from '@/modules/engagement/service/engagement-service';
 
+export async function GET() {
+  try {
+    const ctx = await checkApiAuth('read', 'client');
+    const clients = await engagementService.listClients(ctx);
+    return apiSuccess({ clients });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const ctx = await checkApiAuth('create', 'client');

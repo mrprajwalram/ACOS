@@ -26,4 +26,26 @@ export async function getLatestBlueprintForEngagement(engagementId: string, tena
   return latest ?? null;
 }
 
-export const blueprintRepository = { saveBlueprint, getLatestBlueprintForEngagement };
+/**
+ * `roadmap_items`/`blueprints` have no FK to `ai_artifacts`, and the review-task
+ * system only ever knows an artifactId — so approval propagates to whichever
+ * blueprint is latest for the engagement, matching the "latest wins" convention
+ * `getLatestBlueprintForEngagement` already uses.
+ */
+export async function approveLatestBlueprint(engagementId: string, tenantId: string) {
+  const db = getDb();
+  const latest = await getLatestBlueprintForEngagement(engagementId, tenantId);
+  if (!latest) return null;
+  const [updated] = await db
+    .update(blueprints)
+    .set({ status: 'APPROVED', updatedAt: new Date() })
+    .where(and(eq(blueprints.id, latest.id), eq(blueprints.tenantId, tenantId)))
+    .returning();
+  return updated ?? null;
+}
+
+export const blueprintRepository = {
+  saveBlueprint,
+  getLatestBlueprintForEngagement,
+  approveLatestBlueprint,
+};

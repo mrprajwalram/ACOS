@@ -3,6 +3,7 @@ import type { z } from 'zod';
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
 import { assertTenantOwnership } from '@/lib/auth/tenant';
+import { checkAiRateLimit } from '@/lib/ai/rate-limit';
 import { logAuditEvent } from '@/lib/utils/audit';
 import { inngest } from '@/lib/workflow/inngest';
 
@@ -28,6 +29,7 @@ export const useCaseDiscoveryService = {
     options: z.infer<typeof GenerateUseCasesSchema>,
   ): Promise<{ workflowRunId: string | null }> {
     assertCan(ctx.role, 'create', 'useCase');
+    await checkAiRateLimit(ctx.userId);
 
     const { ids } = await inngest.send({
       name: 'aidea/use-case-portfolio.generate',

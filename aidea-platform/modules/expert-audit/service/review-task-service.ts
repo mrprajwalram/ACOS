@@ -8,6 +8,7 @@ import { assertTenantOwnership } from '@/lib/auth/tenant';
 import { getDb } from '@/lib/db';
 import { logAuditEvent } from '@/lib/utils/audit';
 import { inngest } from '@/lib/workflow/inngest';
+import { blueprintRepository } from '@/modules/blueprint/repository/blueprint-repository';
 
 import type { ReviewDecision, ReviewTaskWithArtifact } from '../domain/types';
 
@@ -174,6 +175,10 @@ export async function completeReview(
     // `BLUEPRINT_APPROVED` already exists in `AuditAction` specifically for this case —
     // fire it in addition to the generic `ARTIFACT_APPROVED` above so it's not dead code.
     if (updatedArtifact?.artifactType === 'BLUEPRINT') {
+      // `blueprints.status` has no FK to `ai_artifacts` — approving the artifact must
+      // explicitly propagate to the sibling blueprint row, or it stays 'GENERATED' forever
+      // and the Simulator's approval gate can never open.
+      await blueprintRepository.approveLatestBlueprint(updatedArtifact.engagementId, ctx.tenantId);
       await logAuditEvent({
         action: 'BLUEPRINT_APPROVED',
         entityType: 'aiArtifact',

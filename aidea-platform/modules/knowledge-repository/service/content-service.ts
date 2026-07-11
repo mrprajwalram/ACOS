@@ -42,6 +42,11 @@ export async function getActiveAssessmentTemplate(industry?: string) {
   });
 }
 
+export async function getAllAssessmentTemplates() {
+  const db = getDb();
+  return db.select().from(assessmentTemplates);
+}
+
 export async function getDimensionsByTemplateId(templateId: string) {
   const db = getDb();
   return db
