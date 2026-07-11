@@ -47,6 +47,11 @@ export async function getAllAssessmentTemplates() {
   return db.select().from(assessmentTemplates);
 }
 
+export async function getAssessmentTemplateById(id: string) {
+  const db = getDb();
+  return db.query.assessmentTemplates.findFirst({ where: eq(assessmentTemplates.id, id) });
+}
+
 export async function getDimensionsByTemplateId(templateId: string) {
   const db = getDb();
   return db

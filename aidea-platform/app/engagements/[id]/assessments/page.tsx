@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { resolveAuthContext } from '@/lib/auth';
@@ -7,7 +6,9 @@ import { EngagementBreadcrumb } from '@/components/layout/engagement-breadcrumb'
 import { PageHeader } from '@/components/layout/page-header';
 import { assessmentRunService } from '@/modules/assessment/service/assessment-run-service';
 import { getTemplatesByIndustry } from '@/modules/assessment/service/template-service';
+import { getAssessmentTemplateById } from '@/modules/knowledge-repository/service/content-service';
 import { AssessmentProgress, type AssessmentProgressRow } from '@/modules/assessment/ui/assessment-progress';
+import { AssessmentRunCard } from '@/modules/assessment/ui/assessment-run-card';
 import { engagementService } from '@/modules/engagement/service/engagement-service';
 
 import { LaunchAssessmentButton } from './launch-assessment-button';
@@ -37,6 +38,23 @@ export default async function AssessmentsPage({ params }: PageProps) {
 
   const requiredStakeholderIds = stakeholders.filter((s) => s.assessmentRequired).map((s) => s.id);
 
+  const runCards = await Promise.all(
+    runs.map(async (run) => {
+      const [template, completion] = await Promise.all([
+        getAssessmentTemplateById(run.assessmentTemplateId),
+        assessmentRunService.getCompletionStatus(run.id, ctx.tenantId),
+      ]);
+      return {
+        id: run.id,
+        templateName: template?.name ?? 'Assessment',
+        status: run.status,
+        submittedCount: completion.submittedCount,
+        totalStakeholders: completion.totalStakeholders,
+        launchedAt: run.launchedAt,
+      };
+    }),
+  );
+
   return (
     <div className="space-y-6">
       <EngagementBreadcrumb
@@ -56,16 +74,10 @@ export default async function AssessmentsPage({ params }: PageProps) {
         />
       )}
 
-      {runs.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {runs.map((run) => (
-            <Link
-              key={run.id}
-              href={`/engagements/${id}/assessments/${run.id}`}
-              className="rounded-md border px-3 py-1.5 text-sm hover:border-brand/50"
-            >
-              Run {run.id.slice(0, 8)} — {run.status}
-            </Link>
+      {runCards.length > 0 && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {runCards.map((run) => (
+            <AssessmentRunCard key={run.id} run={run} href={`/engagements/${id}/assessments/${run.id}`} />
           ))}
         </div>
       )}

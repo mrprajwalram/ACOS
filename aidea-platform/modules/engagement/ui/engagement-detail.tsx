@@ -13,6 +13,7 @@ export type ArtifactCardState = {
   href: string;
   enabled: boolean;
   disabledReason?: string;
+  badge?: string;
 };
 
 export function EngagementDetail({
@@ -44,8 +45,9 @@ export function EngagementDetail({
           card.enabled ? (
             <Link key={card.key} href={card.href}>
               <Card className="h-full transition-colors hover:border-brand/50">
-                <CardHeader>
+                <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0">
                   <CardTitle className="text-base">{card.title}</CardTitle>
+                  {card.badge ? <Badge variant="outline" className="border-green-500/50 text-green-700">{card.badge}</Badge> : null}
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground">{card.description}</CardContent>
               </Card>

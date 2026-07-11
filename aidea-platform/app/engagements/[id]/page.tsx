@@ -10,6 +10,7 @@ import { blueprintRepository } from '@/modules/blueprint/repository/blueprint-re
 import { engagementService } from '@/modules/engagement/service/engagement-service';
 import { EngagementDetail, type ArtifactCardState } from '@/modules/engagement/ui/engagement-detail';
 import { OrchestratorAdvisory } from '@/modules/engagement/ui/orchestrator-advisory';
+import { ReadyToScoreBanner } from '@/modules/maturity-index/ui/ready-to-score-banner';
 import { reportService } from '@/modules/reporting/service/report-service';
 import { ExecutiveDashboard } from '@/modules/reporting/ui/executive-dashboard';
 
@@ -29,6 +30,7 @@ export default async function EngagementHubPage({ params }: PageProps) {
   ]);
 
   const hasScoredRun = runs.some((r) => r.status === 'SCORED');
+  const hasSubmittedUnscoredRun = !hasScoredRun && runs.some((r) => r.status === 'SUBMITTED');
   const hasMaturityScore = Boolean(dashboard.maturityScore);
   const hasApprovedArtifact = dashboard.approvedArtifactCount > 0;
   const hasUseCases = dashboard.useCaseCount > 0;
@@ -53,10 +55,13 @@ export default async function EngagementHubPage({ params }: PageProps) {
     {
       key: 'maturity',
       title: 'Maturity Score',
-      description: 'Product 4.0 maturity index and dimension breakdown',
+      description: hasSubmittedUnscoredRun
+        ? 'Assessment submitted — open to calculate the maturity score'
+        : 'Product 4.0 maturity index and dimension breakdown',
       href: `/engagements/${id}/maturity`,
-      enabled: hasScoredRun,
+      enabled: hasScoredRun || hasSubmittedUnscoredRun,
       disabledReason: 'Complete and score an assessment run first',
+      ...(hasSubmittedUnscoredRun ? { badge: 'Ready to score' } : {}),
     },
     {
       key: 'frameworks',
@@ -180,6 +185,7 @@ export default async function EngagementHubPage({ params }: PageProps) {
         crumbs={[{ label: 'Engagements', href: '/engagements' }, { label: engagement.name }]}
       />
       {advisory ? <OrchestratorAdvisory advisory={advisory} /> : null}
+      {hasSubmittedUnscoredRun ? <ReadyToScoreBanner engagementId={id} /> : null}
       <Tabs defaultValue="modules">
         <TabsList>
           <TabsTrigger value="modules">Modules</TabsTrigger>

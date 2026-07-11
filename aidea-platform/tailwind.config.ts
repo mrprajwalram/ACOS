@@ -74,6 +74,16 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      keyframes: {
+        'loading-bar': {
+          '0%': { transform: 'scaleX(0)' },
+          '60%': { transform: 'scaleX(0.8)' },
+          '100%': { transform: 'scaleX(0.95)' },
+        },
+      },
+      animation: {
+        'loading-bar': 'loading-bar 8s cubic-bezier(0.15, 0.5, 0.5, 0.85) forwards',
+      },
     },
   },
   plugins: [require('tailwindcss-animate')],
