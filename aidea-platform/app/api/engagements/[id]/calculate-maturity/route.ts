@@ -19,7 +19,8 @@ type RouteParams = { params: Promise<{ id: string }> };
 export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const ctx = await checkApiAuth('create', 'maturityScore');
-    await checkAiRateLimit(ctx.userId);
+    // Skip Redis-backed rate limiting in demo mode (Redis may not be configured locally).
+    if (!isDemoMode()) await checkAiRateLimit(ctx.userId);
     const { id: engagementId } = await params;
     const { assessmentRunId } = CalculateMaturitySchema.parse(await req.json());
 

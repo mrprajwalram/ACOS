@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 
 import { checkApiAuth } from '@/lib/auth/with-auth';
 import { getRedis } from '@/lib/redis';
-import { handleApiError } from '@/lib/utils/api-response';
+import { apiError, handleApiError } from '@/lib/utils/api-response';
 import { workflowChannel, type WorkflowEvent } from '@/lib/workflow/events';
 
 type RouteParams = { params: Promise<{ id: string }> };
@@ -12,7 +12,16 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     await checkApiAuth('read', 'engagement');
     const { id } = await params;
 
-    const redis = getRedis();
+    // Redis is required for real-time workflow events. Return a graceful
+    // empty response so the UI doesn't show an error when Redis is not
+    // configured (demo / local dev without Upstash).
+    let redis: ReturnType<typeof getRedis>;
+    try {
+      redis = getRedis();
+    } catch {
+      return apiError('SERVICE_UNAVAILABLE', 'Workflow events require Redis — not configured in this environment', 503);
+    }
+
     const subscriber = redis.subscribe<WorkflowEvent>(workflowChannel(id));
     const encoder = new TextEncoder();
 

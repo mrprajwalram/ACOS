@@ -42,7 +42,9 @@ export default async function ReportsPage({ params }: PageProps) {
         ]}
       />
       <PageHeader title="Reports" subtitle="Assemble and export executive reports" />
-      <GenerateReportButton engagementId={id} approvedArtifactIds={approvedArtifacts.map((a) => a.id)} />
+      {can(ctx.role, 'create', 'report') && (
+        <GenerateReportButton engagementId={id} approvedArtifactIds={approvedArtifacts.map((a) => a.id)} />
+      )}
       {dashboard.latestReport ? (
         <div className="space-y-4">
           {dashboard.latestReport.status === 'GENERATED' && can(ctx.role, 'approve', 'report') && (
@@ -50,7 +52,7 @@ export default async function ReportsPage({ params }: PageProps) {
           )}
           <ReportPreview
             report={dashboard.latestReport}
-            canPublish={dashboard.latestReport.status === 'APPROVED' && can(ctx.role, 'export', 'report')}
+            canPublish={dashboard.latestReport.status === 'APPROVED' && can(ctx.role, 'approve', 'report')}
           />
         </div>
       ) : (

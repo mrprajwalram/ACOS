@@ -1,4 +1,11 @@
+import { runRiskOfInactionAgent } from '@/lib/agents/risk-of-inaction/run';
+import { isDemoMode } from '@/lib/auth/demo';
 import { inngest } from '@/lib/workflow/inngest';
+import { getAssessmentRun } from '@/modules/assessment/service/assessment-run-service';
+import { engagementRepository } from '@/modules/engagement/repository/engagement-repository';
+import { reviewTaskService } from '@/modules/expert-audit/service/review-task-service';
+import { getDimensionsByTemplateId } from '@/modules/knowledge-repository/service/content-service';
+import { maturityRepository } from '@/modules/maturity-index/repository/maturity-repository';
 
 import type { RiskOfInactionResult } from '../domain/types';
 import { riskRepository } from '../repository/risk-repository';
@@ -46,6 +53,58 @@ export const riskAssessmentService = {
     triggeredBy: string,
     timeHorizonYears?: number,
   ): Promise<{ workflowRunId: string | null }> {
+    if (isDemoMode()) {
+      const engagement = await engagementRepository.getEngagement(engagementId, tenantId);
+      if (!engagement) throw new Error(`Engagement not found: ${engagementId}`);
+
+      const maturityScoreRow = await maturityRepository.getLatestMaturityScore(engagementId, tenantId);
+      if (!maturityScoreRow) throw new Error('MATURITY_SCORE_REQUIRED');
+
+      const assessmentRun = await getAssessmentRun(maturityScoreRow.assessmentRunId, tenantId);
+      const dimensions = await getDimensionsByTemplateId(assessmentRun.assessmentTemplateId);
+      const topGaps = [...dimensions]
+        .map((d) => ({ name: d.name, score: maturityScoreRow.dimensionScoresJson[d.id] ?? 0 }))
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 3)
+        .map((d) => d.name);
+
+      const { artifactId, output } = await runRiskOfInactionAgent(
+        {
+          overall_maturity_score: maturityScoreRow.overallScore,
+          maturity_band: maturityScoreRow.maturityBand,
+          top_gaps: topGaps,
+          business_context: {
+            industry: engagement.client?.industry ?? 'OTHER',
+            company_size: engagement.client?.companySize ?? 'MID_MARKET',
+          },
+          time_horizon_years: timeHorizonYears ?? 3,
+        },
+        { engagementId, tenantId },
+      );
+
+      await riskRepository.saveRiskAnalysis({
+        engagementId,
+        tenantId,
+        riskSummary: output.risk_summary,
+        valueAtRiskLow: output.value_at_risk.low,
+        valueAtRiskHigh: output.value_at_risk.high,
+        currency: output.value_at_risk.currency,
+        riskCategoriesJson: output.risk_categories,
+        partialTransformationRisksJson: output.partial_transformation_risks,
+        status: 'GENERATED',
+        version: '1',
+      });
+
+      await reviewTaskService.createReviewTask({
+        engagementId,
+        tenantId,
+        artifactId,
+        assignedTo: triggeredBy,
+      });
+
+      return { workflowRunId: null };
+    }
+
     const { ids } = await inngest.send({
       name: 'aidea/risk-view.generate',
       data: { engagementId, tenantId, triggeredBy, timeHorizonYears },
