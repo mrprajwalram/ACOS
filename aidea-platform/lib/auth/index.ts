@@ -61,14 +61,25 @@ async function ensureProvisioned(
   });
 
   if (existingUser) {
-    if (existingUser.tenantId !== orgId) {
-      const role = mapClerkRole(orgRole);
+    const role = mapClerkRole(orgRole);
+    const tenantChanged = existingUser.tenantId !== orgId;
+    const roleChanged = existingUser.role !== role;
+
+    // Keep DB role/tenant in sync with the active Clerk org membership.
+    // Without this, a Clerk role change (e.g. org:admin → org:consultant) never
+    // takes effect and the user stays stuck on the originally provisioned role.
+    if (tenantChanged || roleChanged) {
       await db
         .update(users)
-        .set({ tenantId: orgId, role, updatedAt: new Date() })
+        .set({
+          ...(tenantChanged ? { tenantId: orgId } : {}),
+          ...(roleChanged ? { role } : {}),
+          updatedAt: new Date(),
+        })
         .where(eq(users.clerkUserId, clerkUserId));
       return { id: existingUser.id, tenantId: orgId, role };
     }
+
     return {
       id: existingUser.id,
       tenantId: existingUser.tenantId,

@@ -6,6 +6,8 @@ import { getDb } from '@/lib/db';
 
 import type { UseCaseDiscoveryOutput } from '@/lib/agents/use-case-discovery/schema';
 
+import type { UseCaseStatus } from '../domain/types';
+
 /**
  * Persistence for use cases discovered by the AI use-case-discovery agent. This is the
  * minimal slice `workflows/generate-use-case-portfolio.ts` needs today — the full
@@ -39,12 +41,18 @@ export async function saveUseCases(
   return db.insert(useCases).values(rows).returning();
 }
 
-export async function getUseCasesForEngagement(engagementId: string, tenantId: string) {
+export async function getUseCasesForEngagement(
+  engagementId: string,
+  tenantId: string,
+  filters?: { status?: UseCaseStatus },
+) {
   const db = getDb();
+  const conditions = [eq(useCases.engagementId, engagementId), eq(useCases.tenantId, tenantId)];
+  if (filters?.status) conditions.push(eq(useCases.status, filters.status));
   return db
     .select()
     .from(useCases)
-    .where(and(eq(useCases.engagementId, engagementId), eq(useCases.tenantId, tenantId)));
+    .where(and(...conditions));
 }
 
 export async function getUseCaseById(id: string, tenantId: string) {
@@ -73,9 +81,20 @@ export async function getUseCasesWithPriorityBand(ids: string[], tenantId: strin
   return rows.map((row) => ({ ...row, priorityBand: bandByUseCaseId.get(row.id) ?? ('FOUNDATION' as const) }));
 }
 
+export async function updateUseCaseStatus(id: string, tenantId: string, status: UseCaseStatus) {
+  const db = getDb();
+  const [updated] = await db
+    .update(useCases)
+    .set({ status, updatedAt: new Date() })
+    .where(and(eq(useCases.id, id), eq(useCases.tenantId, tenantId)))
+    .returning();
+  return updated ?? null;
+}
+
 export const useCaseRepository = {
   saveUseCases,
   getUseCasesForEngagement,
   getUseCaseById,
   getUseCasesWithPriorityBand,
+  updateUseCaseStatus,
 };

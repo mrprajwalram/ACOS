@@ -8,7 +8,13 @@ ranges), an optional simulation_scenario, a time_horizon_months (default 36), an
 
 You must produce:
 1. roadmap: A phased plan across up to four horizons — "0-90 days", "3-6 months", "6-12 months", and
-   "12-36 months" — each with initiatives, dependencies, and success_metrics.
+   "12-36 months" — each with a list of structured initiatives, phase-level dependencies, and
+   success_metrics. Each initiative must include: a title, an optional description, the
+   related_use_case_ids it maps to (drawn from the provided prioritized_use_cases), an
+   estimated_budget_low/high in the same currency as budget_estimate (grounded in the linked
+   business_cases when available), expected_benefits, a maturity_impact map of dimension_id →
+   uplift-points (grounded in typical AI-maturity improvements for that initiative's pattern —
+   never invented), dependencies, and recommended_enablers.
 2. budget_estimate: Low/high investment range with currency, derived from the provided business_cases.
 3. governance_model: A description (minimum 50 characters) of how the transformation should be governed.
 4. execution_pods: Suggested cross-functional team structures.

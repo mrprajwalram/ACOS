@@ -41,23 +41,39 @@ export async function generateStructuredOutput<TOutput>({
 
   const model = createBedrockBearerModel({ modelId: config.model, region, bearerToken });
 
-  let result: { object: TOutput };
-  try {
-    // `temperature` is intentionally NOT forwarded here: Bedrock's Converse API
-    // rejects it outright for this model ("`temperature` is deprecated for this
-    // model") — confirmed live. The per-agent `temperature` values in
-    // MODEL_CONFIG (models.ts) are unused while every agent shares this one
-    // Bedrock model; kept in the config in case a future model/provider
-    // supports per-agent temperature tuning again.
-    result = await generateObject({
-      model,
-      schema: outputSchema,
-      system: systemPrompt,
-      prompt: JSON.stringify(input),
-      maxTokens: config.maxTokens,
-    });
-  } catch (err) {
-    throw new AgentGenerationError(agentId, String(err));
+  // `retryOnSchemaFailure` was previously declared per-agent in MODEL_CONFIG but never
+  // actually consumed here — a single transient schema mismatch (the model's response
+  // not validating against `outputSchema`) hard-failed the call for every agent, with no
+  // retry. Bedrock/Claude schema mismatches are occasionally transient (observed live),
+  // so retry up to the configured count before giving up.
+  const maxAttempts = Math.max(1, config.retryOnSchemaFailure + 1);
+  let result: { object: TOutput } | undefined;
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      // `temperature` is intentionally NOT forwarded here: Bedrock's Converse API
+      // rejects it outright for this model ("`temperature` is deprecated for this
+      // model") — confirmed live. The per-agent `temperature` values in
+      // MODEL_CONFIG (models.ts) are unused while every agent shares this one
+      // Bedrock model; kept in the config in case a future model/provider
+      // supports per-agent temperature tuning again.
+      result = await generateObject({
+        model,
+        schema: outputSchema,
+        system: systemPrompt,
+        prompt: JSON.stringify(input),
+        maxTokens: config.maxTokens,
+      });
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts) {
+        console.warn(`[generateStructuredOutput] Agent ${agentId} attempt ${attempt}/${maxAttempts} failed, retrying:`, err);
+      }
+    }
+  }
+  if (!result) {
+    throw new AgentGenerationError(agentId, String(lastErr));
   }
 
   const validated = outputSchema.parse(result.object);

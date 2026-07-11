@@ -27,6 +27,9 @@ describe('permission-service', () => {
     it('CONSULTANT can create maturityScore', () => {
       expect(can('CONSULTANT', 'create', 'maturityScore')).toBe(true);
     });
+    it('CONSULTANT can create assessmentResponse for workshop facilitation', () => {
+      expect(can('CONSULTANT', 'create', 'assessmentResponse')).toBe(true);
+    });
     it('CONSULTANT cannot approve aiArtifact', () => {
       expect(can('CONSULTANT', 'approve', 'aiArtifact')).toBe(false);
     });

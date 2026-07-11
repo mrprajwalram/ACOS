@@ -91,7 +91,13 @@ export function EngagementWizard({
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error?.message ?? 'Failed to create client');
-        resolvedClientId = json.data.id;
+        // API returns { data: { client_id, client } } — not { data: { id } }
+        resolvedClientId = json.data?.client?.id ?? json.data?.client_id;
+        if (!resolvedClientId) throw new Error('Client created but no id returned');
+      }
+
+      if (!resolvedClientId) {
+        throw new Error('Select or create a client before creating the engagement');
       }
 
       const objectives = details.objectives
@@ -113,7 +119,9 @@ export function EngagementWizard({
       });
       const engagementJson = await engagementRes.json();
       if (!engagementRes.ok) throw new Error(engagementJson.error?.message ?? 'Failed to create engagement');
-      const engagementId = engagementJson.data.id;
+      // API returns { data: { engagement } }
+      const engagementId = engagementJson.data?.engagement?.id ?? engagementJson.data?.id;
+      if (!engagementId) throw new Error('Engagement created but no id returned');
 
       const validStakeholders = stakeholders.filter((s) => s.name && s.email);
       if (validStakeholders.length > 0) {

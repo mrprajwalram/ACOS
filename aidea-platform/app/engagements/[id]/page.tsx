@@ -24,6 +24,9 @@ export default async function EngagementHubPage({ params }: PageProps) {
   const hasScoredRun = runs.some((r) => r.status === 'SCORED');
   const hasMaturityScore = Boolean(dashboard.maturityScore);
   const hasApprovedArtifact = dashboard.approvedArtifactCount > 0;
+  const hasUseCases = dashboard.useCaseCount > 0;
+  const hasScoredUseCases = dashboard.scoredUseCaseCount > 0;
+  const hasRoadmapItems = dashboard.roadmapItemCount > 0;
 
   const cards: ArtifactCardState[] = [
     {
@@ -55,6 +58,62 @@ export default async function EngagementHubPage({ params }: PageProps) {
       href: `/engagements/${id}/frameworks`,
       enabled: hasMaturityScore,
       disabledReason: 'Calculate a maturity score first',
+    },
+    {
+      key: 'use-cases',
+      title: 'Use Case Discovery',
+      description: 'AI-generated use case portfolio for this engagement',
+      href: `/engagements/${id}/use-cases`,
+      enabled: hasMaturityScore,
+      disabledReason: 'Calculate a maturity score first',
+    },
+    {
+      key: 'hotspots',
+      title: 'Hotspots & Whitespaces',
+      description: 'Value leakage hotspots and growth whitespace map',
+      href: `/engagements/${id}/hotspots`,
+      enabled: hasUseCases,
+      disabledReason: 'Discover use cases first',
+    },
+    {
+      key: 'prioritization',
+      title: 'Prioritization',
+      description: 'Score and rank use cases into priority bands',
+      href: `/engagements/${id}/prioritization`,
+      enabled: hasUseCases,
+      disabledReason: 'Discover use cases first',
+    },
+    {
+      key: 'calculators',
+      title: 'Calculators',
+      description: 'Estimate investment, benefit, and payback for a use case',
+      href: `/engagements/${id}/calculators`,
+      enabled: hasScoredUseCases,
+      disabledReason: 'Prioritize a use case first',
+    },
+    {
+      key: 'risk',
+      title: 'Risk of Inaction',
+      description: 'Value-at-risk analysis if transformation is deferred',
+      href: `/engagements/${id}/risk`,
+      enabled: hasMaturityScore,
+      disabledReason: 'Calculate a maturity score first',
+    },
+    {
+      key: 'blueprint',
+      title: 'Blueprint & Roadmap',
+      description: 'Phased transformation roadmap and governance model',
+      href: `/engagements/${id}/blueprint`,
+      enabled: hasScoredUseCases,
+      disabledReason: 'Prioritize a use case first',
+    },
+    {
+      key: 'simulator',
+      title: 'Simulator',
+      description: 'Model maturity uplift scenarios from roadmap initiatives',
+      href: `/engagements/${id}/simulator`,
+      enabled: hasRoadmapItems,
+      disabledReason: 'Generate and approve a blueprint first',
     },
     {
       key: 'reports',

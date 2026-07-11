@@ -146,10 +146,11 @@ export async function completeReview(
     .where(and(eq(reviews.id, taskId), eq(reviews.tenantId, ctx.tenantId)))
     .returning();
 
-  await db
+  const [updatedArtifact] = await db
     .update(aiArtifacts)
     .set({ status: artifactStatus })
-    .where(and(eq(aiArtifacts.id, task.artifactId), eq(aiArtifacts.tenantId, ctx.tenantId)));
+    .where(and(eq(aiArtifacts.id, task.artifactId), eq(aiArtifacts.tenantId, ctx.tenantId)))
+    .returning();
 
   if (decision.decision === 'APPROVED') {
     // The review + artifact status are already committed above — a transient failure to
@@ -170,6 +171,17 @@ export async function completeReview(
       ctx,
       after: { reviewTaskId: taskId },
     });
+    // `BLUEPRINT_APPROVED` already exists in `AuditAction` specifically for this case —
+    // fire it in addition to the generic `ARTIFACT_APPROVED` above so it's not dead code.
+    if (updatedArtifact?.artifactType === 'BLUEPRINT') {
+      await logAuditEvent({
+        action: 'BLUEPRINT_APPROVED',
+        entityType: 'aiArtifact',
+        entityId: task.artifactId,
+        ctx,
+        after: { reviewTaskId: taskId },
+      });
+    }
   } else if (decision.decision === 'REJECTED') {
     await logAuditEvent({
       action: 'ARTIFACT_REJECTED',

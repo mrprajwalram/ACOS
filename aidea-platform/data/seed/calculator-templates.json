@@ -4,10 +4,10 @@
     "name": "Standard ROI Calculator",
     "type": "ROI",
     "inputsSchema": {
-      "totalInvestment": { "type": "number", "label": "Total Investment ($)", "required": true },
-      "annualBenefit": { "type": "number", "label": "Annual Benefit ($)", "required": true },
+      "totalInvestment": { "type": "currency", "label": "Total Investment ($)", "required": true },
+      "annualBenefit": { "type": "currency", "label": "Annual Benefit ($)", "required": true },
       "projectDurationYears": { "type": "number", "label": "Project Duration (years)", "required": true, "default": 3 },
-      "discountRate": { "type": "number", "label": "Discount Rate (%)", "required": false, "default": 10 }
+      "discountRate": { "type": "percentage", "label": "Discount Rate (%)", "required": false, "default": 10, "min": 0, "max": 100 }
     },
     "formula": {
       "netBenefit": "annualBenefit * projectDurationYears - totalInvestment",
@@ -34,9 +34,9 @@
     "type": "PRODUCTIVITY",
     "inputsSchema": {
       "headcount": { "type": "number", "label": "Affected Headcount", "required": true },
-      "avgSalary": { "type": "number", "label": "Average Fully-Loaded Salary ($)", "required": true },
-      "productivityGainPct": { "type": "number", "label": "Productivity Gain (%)", "required": true },
-      "implementationCost": { "type": "number", "label": "Implementation Cost ($)", "required": true }
+      "avgSalary": { "type": "currency", "label": "Average Fully-Loaded Salary ($)", "required": true },
+      "productivityGainPct": { "type": "percentage", "label": "Productivity Gain (%)", "required": true, "min": 0, "max": 100 },
+      "implementationCost": { "type": "currency", "label": "Implementation Cost ($)", "required": true }
     },
     "formula": {
       "annualLaborSavings": "headcount * avgSalary * (productivityGainPct / 100)",
@@ -64,10 +64,10 @@
     "name": "Cost Reduction Business Case",
     "type": "COST_REDUCTION",
     "inputsSchema": {
-      "currentProcessCost": { "type": "number", "label": "Current Annual Process Cost ($)", "required": true },
-      "costReductionPct": { "type": "number", "label": "Expected Cost Reduction (%)", "required": true },
-      "implementationCost": { "type": "number", "label": "Implementation Cost ($)", "required": true },
-      "annualRunCost": { "type": "number", "label": "Annual Run Cost ($)", "required": true, "default": 0 }
+      "currentProcessCost": { "type": "currency", "label": "Current Annual Process Cost ($)", "required": true },
+      "costReductionPct": { "type": "percentage", "label": "Expected Cost Reduction (%)", "required": true, "min": 0, "max": 100 },
+      "implementationCost": { "type": "currency", "label": "Implementation Cost ($)", "required": true },
+      "annualRunCost": { "type": "currency", "label": "Annual Run Cost ($)", "required": true, "default": 0 }
     },
     "formula": {
       "annualSavings": "currentProcessCost * (costReductionPct / 100)",

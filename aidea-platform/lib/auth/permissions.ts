@@ -67,7 +67,8 @@ const PERMISSIONS: Record<UserRole, Partial<Record<ResourceType, Action[]>>> = {
     stakeholder:         ['create', 'read', 'update', 'delete'],
     assessmentTemplate:  ['read'],
     assessmentRun:       ['create', 'read', 'update'],
-    assessmentResponse:  ['read'],
+    // Workshop facilitation — enter responses on behalf of invited stakeholders
+    assessmentResponse:  ['create', 'read', 'update'],
     maturityScore:       ['read'],
     frameworkResult:     ['read', 'create'],
     workshopInput:       ['create', 'read', 'update'],
@@ -89,7 +90,8 @@ const PERMISSIONS: Record<UserRole, Partial<Record<ResourceType, Action[]>>> = {
     stakeholder:         ['create', 'read', 'update', 'delete'],
     assessmentTemplate:  ['read'],
     assessmentRun:       ['create', 'read', 'update'],
-    assessmentResponse:  ['read'],
+    // Workshop facilitation — enter responses on behalf of invited stakeholders
+    assessmentResponse:  ['create', 'read', 'update'],
     maturityScore:       ['create', 'read'],
     frameworkResult:     ['create', 'read'],
     workshopInput:       ['create', 'read', 'update', 'delete'],

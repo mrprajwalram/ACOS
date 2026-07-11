@@ -1,10 +1,22 @@
+import { runSimulationAgent } from '@/lib/agents/simulation/run';
+import type { AuthContext } from '@/lib/auth';
+import { assertCan } from '@/lib/auth/permissions';
+import { logAuditEvent } from '@/lib/utils/audit';
 import { getAssessmentRun } from '@/modules/assessment/service/assessment-run-service';
 import { getDimensionsByTemplateId } from '@/modules/knowledge-repository/service/content-service';
 import { assignMaturityBand } from '@/modules/maturity-index/service/scoring-service';
 import { maturityRepository } from '@/modules/maturity-index/repository/maturity-repository';
 
 import { simulationRepository } from '../repository/simulation-repository';
-import type { SimulationUpliftResult } from '../domain/types';
+import type { BeforeAfterComparison, DimensionChange, SimulationScenario, SimulationUpliftResult } from '../domain/types';
+
+export class SimulationScenarioNotFoundError extends Error {
+  readonly code = 'NOT_FOUND';
+  constructor(scenarioId: string) {
+    super(`Simulation scenario not found: ${scenarioId}`);
+    this.name = 'SimulationScenarioNotFoundError';
+  }
+}
 
 export class MaturityScoreRequiredError extends Error {
   readonly code = 'MATURITY_SCORE_REQUIRED';
@@ -78,4 +90,143 @@ export async function calculateUplift(
   };
 }
 
-export const simulationService = { calculateUplift };
+/**
+ * Full scenario creation pipeline: deterministic uplift → AI narrative → persist → audit
+ * log. The AI narrative agent receives the pre-calculated scores and must not alter them
+ * — it only narrates. Extracted here from `workflows/run-simulation.ts` per the L.4 spec,
+ * which specs `createScenario` as a service method; the workflow now calls this directly.
+ */
+export async function createScenario(
+  engagementId: string,
+  tenantId: string,
+  name: string,
+  selectedInitiativeIds: string[],
+  createdBy: string,
+  ctx: AuthContext,
+): Promise<SimulationScenario> {
+  assertCan(ctx.role, 'create', 'simulationScenario');
+
+  const uplift = await calculateUplift(engagementId, selectedInitiativeIds, tenantId);
+
+  const agentResult = await runSimulationAgent(
+    {
+      scenario_name: name,
+      selected_initiatives: uplift.initiatives.map((i) => ({
+        id: i.id,
+        title: i.title,
+        maturity_impact: i.maturityImpact,
+      })),
+      maturity_score_before: uplift.maturityScoreBefore,
+      maturity_score_after: uplift.maturityScoreAfter,
+      engagement_context: '',
+    },
+    { engagementId, tenantId },
+  );
+
+  const saved = await simulationRepository.createScenario({
+    engagementId,
+    tenantId,
+    name,
+    selectedInitiativesJson: selectedInitiativeIds,
+    maturityScoreBefore: uplift.maturityScoreBefore,
+    maturityScoreAfter: uplift.maturityScoreAfter,
+    expectedOutcomesJson: agentResult.output.expected_outcomes.map((o) => ({
+      metric: o.metric,
+      direction: o.direction,
+      estimatedRange: o.estimated_range,
+    })),
+    operatingModelChangesJson: agentResult.output.operating_model_changes,
+    risksReducedJson: agentResult.output.risks_reduced,
+    createdBy,
+  });
+
+  await logAuditEvent({
+    action: 'SIMULATION_CREATED',
+    entityType: 'simulationScenario',
+    entityId: saved.id,
+    ctx,
+  });
+
+  return {
+    id: saved.id,
+    engagementId: saved.engagementId,
+    tenantId: saved.tenantId,
+    name: saved.name,
+    selectedInitiativesJson: saved.selectedInitiativesJson,
+    maturityScoreBefore: saved.maturityScoreBefore,
+    maturityScoreAfter: saved.maturityScoreAfter,
+    expectedOutcomesJson: saved.expectedOutcomesJson,
+    operatingModelChangesJson: saved.operatingModelChangesJson,
+    risksReducedJson: saved.risksReducedJson,
+    costBenefitSummaryJson: saved.costBenefitSummaryJson,
+    narrative: agentResult.output.narrative,
+    artifactId: agentResult.artifactId,
+    createdBy: saved.createdBy,
+    createdAt: saved.createdAt,
+  };
+}
+
+export async function listScenarios(engagementId: string, ctx: AuthContext): Promise<SimulationScenario[]> {
+  assertCan(ctx.role, 'read', 'simulationScenario');
+  const rows = await simulationRepository.listScenariosForEngagement(engagementId, ctx.tenantId);
+  return rows.map((row) => ({
+    id: row.id,
+    engagementId: row.engagementId,
+    tenantId: row.tenantId,
+    name: row.name,
+    selectedInitiativesJson: row.selectedInitiativesJson,
+    maturityScoreBefore: row.maturityScoreBefore,
+    maturityScoreAfter: row.maturityScoreAfter,
+    expectedOutcomesJson: row.expectedOutcomesJson,
+    operatingModelChangesJson: row.operatingModelChangesJson,
+    risksReducedJson: row.risksReducedJson,
+    costBenefitSummaryJson: row.costBenefitSummaryJson,
+    createdBy: row.createdBy,
+    createdAt: row.createdAt,
+  }));
+}
+
+/**
+ * `simulation_scenarios` only persists scalar before/after scores, not the per-dimension
+ * breakdown — recomputing via `calculateUplift` is cheap/deterministic/no-AI, so this
+ * recomputes rather than adding a new JSON column (out of scope for this phase).
+ */
+export async function getBeforeAfterComparison(scenarioId: string, tenantId: string): Promise<BeforeAfterComparison> {
+  const scenario = await simulationRepository.getScenario(scenarioId, tenantId);
+  if (!scenario) throw new SimulationScenarioNotFoundError(scenarioId);
+
+  const uplift = await calculateUplift(scenario.engagementId, scenario.selectedInitiativesJson, tenantId);
+
+  const dimensionChanges: DimensionChange[] = Object.entries(uplift.dimensionUpliftJson).map(
+    ([dimensionId, { before, after, uplift: up }]) => ({
+      dimensionId,
+      dimensionName: dimensionId,
+      scoreBefore: before,
+      scoreAfter: after,
+      uplift: up,
+    }),
+  );
+
+  const dimensionScoresBefore = Object.fromEntries(
+    Object.entries(uplift.dimensionUpliftJson).map(([d, v]) => [d, v.before]),
+  );
+  const dimensionScoresAfter = Object.fromEntries(
+    Object.entries(uplift.dimensionUpliftJson).map(([d, v]) => [d, v.after]),
+  );
+
+  return {
+    before: {
+      overallScore: scenario.maturityScoreBefore,
+      maturityBand: assignMaturityBand(scenario.maturityScoreBefore),
+      dimensionScores: dimensionScoresBefore,
+    },
+    after: {
+      overallScore: scenario.maturityScoreAfter,
+      maturityBand: assignMaturityBand(scenario.maturityScoreAfter),
+      dimensionScores: dimensionScoresAfter,
+    },
+    dimensionChanges,
+  };
+}
+
+export const simulationService = { calculateUplift, createScenario, listScenarios, getBeforeAfterComparison };

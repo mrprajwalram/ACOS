@@ -43,5 +43,25 @@ export function handleApiError(err: unknown) {
   if (err instanceof ZodError) {
     return apiError('VALIDATION_FAILED', 'Invalid request data', 422, err.flatten());
   }
+  // Generic fallback for the module-layer custom error classes (e.g.
+  // `CalculatorValidationError`, `NotFoundError`, `UseCasesRequiredError`) that all follow
+  // the `readonly code = '...'` convention — avoids a `lib/` → `modules/` import while
+  // still surfacing their intended status code instead of a misleading 500.
+  if (err instanceof Error && 'code' in err && typeof (err as { code: unknown }).code === 'string') {
+    const status = CODE_STATUS[(err as { code: string }).code] ?? 500;
+    return apiError((err as { code: string }).code, err.message, status);
+  }
   return apiError('INTERNAL_ERROR', 'An unexpected error occurred', 500);
 }
+
+const CODE_STATUS: Record<string, number> = {
+  NOT_FOUND: 404,
+  VALIDATION_FAILED: 422,
+  USE_CASES_REQUIRED: 422,
+  MATURITY_SCORE_REQUIRED: 422,
+  USE_CASE_SCORES_REQUIRED: 422,
+  CONFLICT: 409,
+  APPROVAL_REQUIRED: 409,
+  ARTIFACT_NOT_APPROVED: 409,
+  FORBIDDEN: 403,
+};

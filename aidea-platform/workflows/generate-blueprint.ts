@@ -1,7 +1,7 @@
 import { runBlueprintAgent } from '@/lib/agents/blueprint/run';
 import { emitWorkflowEvent } from '@/lib/workflow/events';
 import { inngest } from '@/lib/workflow/inngest';
-import { blueprintRepository } from '@/modules/blueprint/repository/blueprint-repository';
+import { blueprintService } from '@/modules/blueprint/service/blueprint-service';
 import { businessCaseRepository } from '@/modules/calculator/repository/calculator-repository';
 import { engagementRepository } from '@/modules/engagement/repository/engagement-repository';
 import { reviewTaskService } from '@/modules/expert-audit/service/review-task-service';
@@ -97,24 +97,12 @@ export const generateBlueprint = inngest.createFunction(
     });
 
     const blueprintId = await step.run('save-blueprint', async () => {
-      const saved = await blueprintRepository.saveBlueprint({
+      const { blueprintId: savedBlueprintId } = await blueprintService.saveBlueprintFromAgentOutput(
         engagementId,
         tenantId,
-        title: `${output.roadmap.length}-phase transformation blueprint`,
-        executiveSummary: output.governance_model,
-        roadmapJson: output.roadmap.map((r) => ({
-          phase: r.phase,
-          initiatives: r.initiatives,
-          dependencies: r.dependencies,
-          successMetrics: r.success_metrics,
-        })),
-        budgetJson: output.budget_estimate,
-        governanceJson: { governanceModel: output.governance_model, executionPods: output.execution_pods },
-        kpisJson: output.kpis,
-        status: 'GENERATED',
-        version: '1',
-      });
-      return saved.id;
+        output,
+      );
+      return savedBlueprintId;
     });
 
     const reviewTaskId = await step.run('create-review-task', async () => {

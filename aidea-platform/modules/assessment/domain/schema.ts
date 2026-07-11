@@ -17,4 +17,6 @@ export const SaveResponsesSchema = z.object({
     )
     .min(1),
   submit: z.boolean().default(false),
+  /** Required for facilitator entry when the caller is not linked as a stakeholder. */
+  stakeholderId: z.string().min(1).optional(),
 });

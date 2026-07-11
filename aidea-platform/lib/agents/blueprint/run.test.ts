@@ -21,7 +21,19 @@ const HAPPY_OUTPUT = {
   roadmap: [
     {
       phase: '0-90 days' as const,
-      initiatives: ['AI-assisted ticket triage'],
+      initiatives: [
+        {
+          title: 'AI-assisted ticket triage',
+          related_use_case_ids: ['uc_1'],
+          estimated_budget_low: 50000,
+          estimated_budget_high: 90000,
+          currency: 'USD',
+          expected_benefits: ['Faster resolution'],
+          maturity_impact: { dim_ai_adoption: 8 },
+          dependencies: [],
+          recommended_enablers: [],
+        },
+      ],
       dependencies: [],
       success_metrics: ['Time-to-resolution reduced by 20%'],
     },
@@ -59,7 +71,9 @@ describe('blueprint agent', () => {
   });
 
   it('a QUICK_WIN use case lands in the 0-90 days phase in the fixture', () => {
-    const quickWinPhase = HAPPY_OUTPUT.roadmap.find((r) => r.initiatives.includes('AI-assisted ticket triage'));
+    const quickWinPhase = HAPPY_OUTPUT.roadmap.find((r) =>
+      r.initiatives.some((i) => i.title === 'AI-assisted ticket triage'),
+    );
     expect(quickWinPhase?.phase).toBe('0-90 days');
   });
 });

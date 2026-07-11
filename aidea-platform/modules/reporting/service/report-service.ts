@@ -1,7 +1,7 @@
 import { and, count, eq, inArray } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 
-import { aiArtifacts, reviews, useCases } from '@/db/schema';
+import { aiArtifacts, blueprints, businessCases, riskAnalyses, roadmapItems, simulationScenarios, reviews, useCases, useCaseScores } from '@/db/schema';
 import type { AuthContext } from '@/lib/auth';
 import { assertCan } from '@/lib/auth/permissions';
 import { getDb } from '@/lib/db';
@@ -178,6 +178,55 @@ export async function getDashboardData(engagementId: string, ctx: AuthContext): 
     .where(and(eq(useCases.engagementId, engagementId), eq(useCases.tenantId, ctx.tenantId)));
   const useCaseCount = useCaseCountRows[0]?.value ?? 0;
 
+  const validatedUseCaseCountRows = await db
+    .select({ value: count() })
+    .from(useCases)
+    .where(
+      and(
+        eq(useCases.engagementId, engagementId),
+        eq(useCases.tenantId, ctx.tenantId),
+        eq(useCases.status, 'VALIDATED'),
+      ),
+    );
+  const validatedUseCaseCount = validatedUseCaseCountRows[0]?.value ?? 0;
+
+  const scoredUseCaseCountRows = await db
+    .select({ value: count() })
+    .from(useCaseScores)
+    .innerJoin(useCases, eq(useCaseScores.useCaseId, useCases.id))
+    .where(and(eq(useCases.engagementId, engagementId), eq(useCaseScores.tenantId, ctx.tenantId)));
+  const scoredUseCaseCount = scoredUseCaseCountRows[0]?.value ?? 0;
+
+  const businessCaseCountRows = await db
+    .select({ value: count() })
+    .from(businessCases)
+    .where(and(eq(businessCases.engagementId, engagementId), eq(businessCases.tenantId, ctx.tenantId)));
+  const businessCaseCount = businessCaseCountRows[0]?.value ?? 0;
+
+  const riskAnalysisCountRows = await db
+    .select({ value: count() })
+    .from(riskAnalyses)
+    .where(and(eq(riskAnalyses.engagementId, engagementId), eq(riskAnalyses.tenantId, ctx.tenantId)));
+  const riskAnalysisCount = riskAnalysisCountRows[0]?.value ?? 0;
+
+  const blueprintCountRows = await db
+    .select({ value: count() })
+    .from(blueprints)
+    .where(and(eq(blueprints.engagementId, engagementId), eq(blueprints.tenantId, ctx.tenantId)));
+  const blueprintCount = blueprintCountRows[0]?.value ?? 0;
+
+  const roadmapItemCountRows = await db
+    .select({ value: count() })
+    .from(roadmapItems)
+    .where(and(eq(roadmapItems.engagementId, engagementId), eq(roadmapItems.tenantId, ctx.tenantId)));
+  const roadmapItemCount = roadmapItemCountRows[0]?.value ?? 0;
+
+  const simulationScenarioCountRows = await db
+    .select({ value: count() })
+    .from(simulationScenarios)
+    .where(and(eq(simulationScenarios.engagementId, engagementId), eq(simulationScenarios.tenantId, ctx.tenantId)));
+  const simulationScenarioCount = simulationScenarioCountRows[0]?.value ?? 0;
+
   const approvedArtifactCountRows = await db
     .select({ value: count() })
     .from(aiArtifacts)
@@ -208,8 +257,15 @@ export async function getDashboardData(engagementId: string, ctx: AuthContext): 
     engagement,
     frameworkResults,
     useCaseCount,
+    validatedUseCaseCount,
+    scoredUseCaseCount,
     approvedArtifactCount,
     pendingReviewCount,
+    businessCaseCount,
+    riskAnalysisCount,
+    blueprintCount,
+    roadmapItemCount,
+    simulationScenarioCount,
     ...(maturityScore ? { maturityScore } : {}),
     ...(latestReportRow ? { latestReport: toGeneratedReport(latestReportRow) } : {}),
   };

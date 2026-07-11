@@ -1,5 +1,6 @@
-import { getCalculatorTemplateById } from '@/modules/knowledge-repository/service/content-service';
+import { getAllCalculatorTemplates, getCalculatorTemplateById } from '@/modules/knowledge-repository/service/content-service';
 
+import type { CalculatorTemplate } from '../domain/types';
 import { safeEvaluate } from './safe-evaluate';
 
 export type CalculatorResult = {
@@ -23,6 +24,14 @@ export class CalculatorTemplateNotFoundError extends Error {
   }
 }
 
+export class CalculatorValidationError extends Error {
+  readonly code = 'VALIDATION_FAILED';
+  constructor(missingFields: string[]) {
+    super(`Missing required calculator inputs: ${missingFields.join(', ')}`);
+    this.name = 'CalculatorValidationError';
+  }
+}
+
 type InputFieldDef = { required?: boolean; default?: number | string };
 
 /**
@@ -42,6 +51,12 @@ export async function runCalculator(
   if (!template) throw new CalculatorTemplateNotFoundError(calculatorTemplateId);
 
   const inputsSchema = template.inputsSchemaJson as Record<string, InputFieldDef>;
+
+  const missing = Object.entries(inputsSchema)
+    .filter(([key, field]) => field?.required && assumptions[key] === undefined && typeof field?.default !== 'number')
+    .map(([key]) => key);
+  if (missing.length > 0) throw new CalculatorValidationError(missing);
+
   const variables: Record<string, number> = {};
 
   for (const [key, field] of Object.entries(inputsSchema)) {
@@ -85,4 +100,22 @@ export async function runCalculator(
   };
 }
 
-export const calculatorTemplateService = { runCalculator };
+/**
+ * Lists all calculator templates for the picker UI, mapped from the raw DB row (untyped
+ * JSON columns) into the domain-typed shape with a real `type` discriminator per field.
+ */
+export async function listCalculatorTemplates(): Promise<CalculatorTemplate[]> {
+  const rows = await getAllCalculatorTemplates();
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    type: row.type,
+    inputsSchema: row.inputsSchemaJson as CalculatorTemplate['inputsSchema'],
+    formula: row.formulaJson as CalculatorTemplate['formula'],
+    assumptions: row.assumptionsJson,
+    outputSchema: row.outputSchemaJson as CalculatorTemplate['outputSchema'],
+    version: row.version,
+  }));
+}
+
+export const calculatorTemplateService = { runCalculator, listCalculatorTemplates };

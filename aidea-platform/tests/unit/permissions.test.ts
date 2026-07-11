@@ -24,6 +24,9 @@ describe('RBAC permissions matrix — can()', () => {
     it('can create use cases', () => {
       expect(can('CONSULTANT', 'create', 'useCase')).toBe(true);
     });
+    it('can create assessmentResponse for workshop facilitation', () => {
+      expect(can('CONSULTANT', 'create', 'assessmentResponse')).toBe(true);
+    });
     it('cannot approve aiArtifacts', () => {
       expect(can('CONSULTANT', 'approve', 'aiArtifact')).toBe(false);
     });

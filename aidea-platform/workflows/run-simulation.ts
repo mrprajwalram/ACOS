@@ -1,7 +1,6 @@
-import { runSimulationAgent } from '@/lib/agents/simulation/run';
+import type { AuthContext } from '@/lib/auth';
 import { emitWorkflowEvent } from '@/lib/workflow/events';
 import { inngest } from '@/lib/workflow/inngest';
-import { simulationRepository } from '@/modules/simulator/repository/simulation-repository';
 import { simulationService } from '@/modules/simulator/service/simulation-service';
 
 const WORKFLOW_NAME = 'run-simulation';
@@ -23,66 +22,38 @@ export const runSimulation = inngest.createFunction(
       createdBy: string;
     };
 
-    const calculationResult = await step.run('calculate-uplift', async () => {
+    const systemCtx: AuthContext = { userId: createdBy, tenantId, role: 'CONSULTANT', clerkUserId: '', orgId: '' };
+
+    const scenario = await step.run('create-scenario', async () => {
       await emitWorkflowEvent(engagementId, {
         type: 'workflow_step_started',
         workflowName: WORKFLOW_NAME,
-        step: 'calculate-uplift',
-        message: 'Calculating maturity uplift...',
+        step: 'create-scenario',
+        message: 'Calculating maturity uplift and generating narrative...',
       });
-      const result = await simulationService.calculateUplift(engagementId, selectedInitiativeIds, tenantId);
+      const result = await simulationService.createScenario(
+        engagementId,
+        tenantId,
+        scenarioName,
+        selectedInitiativeIds,
+        createdBy,
+        systemCtx,
+      );
       await emitWorkflowEvent(engagementId, {
         type: 'workflow_step_completed',
         workflowName: WORKFLOW_NAME,
-        step: 'calculate-uplift',
+        step: 'create-scenario',
         message: `Uplift: ${result.maturityScoreBefore} → ${result.maturityScoreAfter}`,
       });
       return result;
-    });
-
-    const { artifactId, output } = await step.run('run-simulation-agent', async () => {
-      return runSimulationAgent(
-        {
-          scenario_name: scenarioName,
-          selected_initiatives: calculationResult.initiatives.map((i) => ({
-            id: i.id,
-            title: i.title,
-            maturity_impact: i.maturityImpact,
-          })),
-          maturity_score_before: calculationResult.maturityScoreBefore,
-          maturity_score_after: calculationResult.maturityScoreAfter,
-          engagement_context: '',
-        },
-        { engagementId, tenantId },
-      );
-    });
-
-    const scenarioId = await step.run('save-scenario', async () => {
-      const saved = await simulationRepository.createScenario({
-        engagementId,
-        tenantId,
-        name: scenarioName,
-        selectedInitiativesJson: selectedInitiativeIds,
-        maturityScoreBefore: calculationResult.maturityScoreBefore,
-        maturityScoreAfter: calculationResult.maturityScoreAfter,
-        expectedOutcomesJson: output.expected_outcomes.map((o) => ({
-          metric: o.metric,
-          direction: o.direction,
-          estimatedRange: o.estimated_range,
-        })),
-        operatingModelChangesJson: output.operating_model_changes,
-        risksReducedJson: output.risks_reduced,
-        createdBy,
-      });
-      return saved.id;
     });
 
     await emitWorkflowEvent(engagementId, {
       type: 'workflow_completed',
       workflowName: WORKFLOW_NAME,
       message: 'Simulation scenario ready',
-      data: { resultId: scenarioId },
+      data: { resultId: scenario.id },
     });
-    return { status: 'complete', scenarioId, artifactId };
+    return { status: 'complete', scenarioId: scenario.id, artifactId: scenario.artifactId };
   },
 );

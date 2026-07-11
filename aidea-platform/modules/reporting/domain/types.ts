@@ -30,7 +30,14 @@ export type DashboardData = {
   maturityScore?: MaturityScoreResult;
   frameworkResults: QuadrantPlacement[];
   useCaseCount: number;
+  validatedUseCaseCount: number;
+  scoredUseCaseCount: number;
   approvedArtifactCount: number;
   pendingReviewCount: number;
+  businessCaseCount: number;
+  riskAnalysisCount: number;
+  blueprintCount: number;
+  roadmapItemCount: number;
+  simulationScenarioCount: number;
   latestReport?: GeneratedReport;
 };

@@ -1,6 +1,8 @@
 import { runHotspotsWhitespacesAgent } from '@/lib/agents/hotspots-whitespaces/run';
 import { runUseCaseDiscoveryAgent } from '@/lib/agents/use-case-discovery/run';
 import { runWorkshopSynthesisAgent } from '@/lib/agents/workshop-synthesis/run';
+import type { AuthContext } from '@/lib/auth';
+import { logAuditEvent } from '@/lib/utils/audit';
 import { emitWorkflowEvent } from '@/lib/workflow/events';
 import { inngest } from '@/lib/workflow/inngest';
 import { engagementRepository } from '@/modules/engagement/repository/engagement-repository';
@@ -21,10 +23,22 @@ export const generateUseCasePortfolio = inngest.createFunction(
   { id: WORKFLOW_NAME, concurrency: { limit: 3 }, retries: 2 },
   { event: 'aidea/use-case-portfolio.generate' },
   async ({ event, step }) => {
-    const { engagementId, tenantId, triggeredBy } = event.data as {
+    const {
+      engagementId,
+      tenantId,
+      triggeredBy,
+      focusStages,
+      prioritizeGaps = true,
+      useWorkshopNotes = true,
+      maxUseCases = 15,
+    } = event.data as {
       engagementId: string;
       tenantId: string;
       triggeredBy: string;
+      focusStages?: string[];
+      prioritizeGaps?: boolean;
+      useWorkshopNotes?: boolean;
+      maxUseCases?: number;
     };
 
     const context = await step.run('load-context', async () => {
@@ -34,7 +48,7 @@ export const generateUseCasePortfolio = inngest.createFunction(
 
       const maturityScoreRow = await maturityRepository.getLatestMaturityScore(engagementId, tenantId);
       let maturityGaps: Array<{ dimensionId: string; dimensionName: string; score: number; significance: 'low' | 'medium' | 'high' }> = [];
-      if (maturityScoreRow) {
+      if (maturityScoreRow && prioritizeGaps) {
         const assessmentRun = await getAssessmentRun(maturityScoreRow.assessmentRunId, tenantId);
         const dimensions = await getDimensionsByTemplateId(assessmentRun.assessmentTemplateId);
         const scored = dimensions.map((dim) => {
@@ -48,20 +62,27 @@ export const generateUseCasePortfolio = inngest.createFunction(
         }
       }
 
-      const workshopInputRows = await workshopRepository.listWorkshopInputsForEngagement(engagementId, tenantId);
+      const workshopInputRows = useWorkshopNotes
+        ? await workshopRepository.listWorkshopInputsForEngagement(engagementId, tenantId)
+        : [];
       const workshopNotes = workshopInputRows
         .map((w) => w.content)
         .filter((c): c is string => Boolean(c))
         .join('\n\n');
 
-      const existingPainPoints = await workshopRepository.listPainPointsForEngagement(engagementId, tenantId);
+      const existingPainPoints = useWorkshopNotes
+        ? await workshopRepository.listPainPointsForEngagement(engagementId, tenantId)
+        : [];
 
       const valueChainMap = await getValueChainMap(industry, industry);
-      const valueChainStages = (valueChainMap?.stagesJson ?? []).map((s) => ({
+      let valueChainStages = (valueChainMap?.stagesJson ?? []).map((s) => ({
         id: s.id,
         name: s.name,
         description: s.description,
       }));
+      if (focusStages?.length) {
+        valueChainStages = valueChainStages.filter((s) => focusStages.includes(s.id));
+      }
 
       const useCaseTemplates = await getUseCaseTemplatesByIndustryAndStage(industry);
       const availableEnablers = Array.from(
@@ -195,7 +216,19 @@ export const generateUseCasePortfolio = inngest.createFunction(
     });
 
     const useCaseIds = await step.run('save-use-cases', async () => {
-      const saved = await useCaseRepository.saveUseCases(engagementId, tenantId, useCaseArtifact.output.use_cases);
+      const saved = await useCaseRepository.saveUseCases(
+        engagementId,
+        tenantId,
+        useCaseArtifact.output.use_cases.slice(0, maxUseCases),
+      );
+      const systemCtx: AuthContext = { userId: triggeredBy, tenantId, role: 'CONSULTANT', clerkUserId: '', orgId: '' };
+      await logAuditEvent({
+        action: 'USE_CASE_CREATED',
+        entityType: 'engagement',
+        entityId: engagementId,
+        ctx: systemCtx,
+        after: { count: saved.length },
+      });
       return saved.map((u) => u.id);
     });
 
